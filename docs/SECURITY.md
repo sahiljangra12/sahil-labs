@@ -7,6 +7,6 @@
 - The build stops on anything that looks like a key, on a CNAME file, and on names that must stay private. Those names are stored as hashes only.
 - GitHub Actions are pinned to commits and get the least rights each job needs.
 - GitHub Pages cannot send custom headers, so `frame-ancestors` and similar rules are not possible here.
-- `npm audit` reports advisories in Astro's SVG tool chain (svgo, css-select, domutils). It runs only at build time on files from this repository, and nothing of it reaches visitors. Dependabot will offer the fix.
+- `package.json` overrides three packages in Astro's SVG tool chain (css-select, css-what, domutils) with patched versions. Remove the overrides once Astro ships them.
 
 Report a problem privately through **Security > Report a vulnerability** if it is enabled, or by the email on the contact page.
