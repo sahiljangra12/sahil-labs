@@ -1,0 +1,148 @@
+{
+ "schema": 1,
+ "sources": {
+  "asankh-orbit-sitemap": [
+   "https://sahillab.com/asankh-orbit/research/AO-2026-001/",
+   "https://sahillab.com/asankh-orbit/research/AO-2026-002/",
+   "https://sahillab.com/asankh-orbit/research/AO-2026-003/"
+  ],
+  "bodh-foundry-sitemap": [],
+  "naad-forge-productions": [
+   {
+    "id": "NF-0001",
+    "title": "The Wait That Almost Never Happens",
+    "url": "https://sahillab.com/naad-forge/shorts/the-average-wait/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0002",
+    "title": "Confident in What?",
+    "url": "https://sahillab.com/naad-forge/shorts/confident-in-what/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0003",
+    "title": "One Record, Three Stories",
+    "url": "https://sahillab.com/naad-forge/shorts/one-record-three-stories/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0004",
+    "title": "Three Ways to Be Misled",
+    "url": "https://sahillab.com/naad-forge/originals/three-ways-to-be-misled/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0005",
+    "title": "Three Ways to Count a Tonne",
+    "url": "https://sahillab.com/naad-forge/stories/three-ways-to-count-a-tonne/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0006",
+    "title": "The Seed Came Up 99",
+    "url": "https://sahillab.com/naad-forge/stories/the-seed-came-up-99/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0101",
+    "title": "Explore the Central Limit Theorem",
+    "url": "https://sahillab.com/naad-forge/visuals/central-limit-theorem/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0102",
+    "title": "Experience Simpson's Paradox",
+    "url": "https://sahillab.com/naad-forge/visuals/simpsons-paradox/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0103",
+    "title": "Change a Regression Line",
+    "url": "https://sahillab.com/naad-forge/visuals/regression-line/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0104",
+    "title": "Understand Forecast Uncertainty",
+    "url": "https://sahillab.com/naad-forge/visuals/forecast-uncertainty/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0105",
+    "title": "Investigate Selection Bias",
+    "url": "https://sahillab.com/naad-forge/visuals/selection-bias/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "NF-0106",
+    "title": "Explore Bayesian Updating",
+    "url": "https://sahillab.com/naad-forge/visuals/bayesian-updating/",
+    "publishedAt": "2026-12-29"
+   }
+  ],
+  "naad-forge-research": [
+   {
+    "id": "RD-0001",
+    "title": "Are top epidemiology journals misreading their statistics?",
+    "summary": "Four researchers read a random sample of papers from three leading journals, looking for wrong readings of p-values and confidence intervals. In the main results they found none.",
+    "url": "https://sahillab.com/naad-forge/research/are-epidemiology-journals-misreading-p-values/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "RD-0002",
+    "title": "Does admitting uncertainty cost you trust?",
+    "summary": "Five experiments with 5,780 people, one of them on the BBC News website, tested whether showing a number's uncertainty makes readers trust it less. The drop was small, and smaller still when the uncertainty was given as numbers.",
+    "url": "https://sahillab.com/naad-forge/research/does-admitting-uncertainty-cost-trust/",
+    "publishedAt": "2026-12-29"
+   },
+   {
+    "id": "RD-0003",
+    "title": "The confidence interval quiz that experts failed",
+    "summary": "Researchers and students in psychology judged six statements about a confidence interval. All six were false. Both groups endorsed more than three on average.",
+    "url": "https://sahillab.com/naad-forge/research/the-confidence-interval-quiz/",
+    "publishedAt": "2026-12-29"
+   }
+  ],
+  "naad-forge-sitemap": [
+   "https://sahillab.com/naad-forge/originals/three-ways-to-be-misled/",
+   "https://sahillab.com/naad-forge/research/are-epidemiology-journals-misreading-p-values/",
+   "https://sahillab.com/naad-forge/research/does-admitting-uncertainty-cost-trust/",
+   "https://sahillab.com/naad-forge/research/the-confidence-interval-quiz/",
+   "https://sahillab.com/naad-forge/shorts/confident-in-what/",
+   "https://sahillab.com/naad-forge/shorts/one-record-three-stories/",
+   "https://sahillab.com/naad-forge/shorts/the-average-wait/",
+   "https://sahillab.com/naad-forge/stories/the-seed-came-up-99/",
+   "https://sahillab.com/naad-forge/stories/three-ways-to-count-a-tonne/",
+   "https://sahillab.com/naad-forge/visuals/bayesian-updating/",
+   "https://sahillab.com/naad-forge/visuals/central-limit-theorem/",
+   "https://sahillab.com/naad-forge/visuals/forecast-uncertainty/",
+   "https://sahillab.com/naad-forge/visuals/regression-line/",
+   "https://sahillab.com/naad-forge/visuals/selection-bias/",
+   "https://sahillab.com/naad-forge/visuals/simpsons-paradox/"
+  ],
+  "proof-gravity-sitemap": [],
+  "strata-dynamo-sitemap": [
+   "https://sahillab.com/strata-dynamo/research/sd-001/",
+   "https://sahillab.com/strata-dynamo/research/sd-002/",
+   "https://sahillab.com/strata-dynamo/research/sd-003/"
+  ],
+  "tensor-ignition-sitemap": [
+   "https://sahillab.com/tensor-ignition/research/ti-2026-001/",
+   "https://sahillab.com/tensor-ignition/research/ti-2026-002/",
+   "https://sahillab.com/tensor-ignition/research/ti-2026-003/"
+  ],
+  "theorem-drive-sitemap": [
+   "https://sahillab.com/theorem-drive/research/td-2026-01/",
+   "https://sahillab.com/theorem-drive/research/td-2026-02/",
+   "https://sahillab.com/theorem-drive/research/td-2026-03/"
+  ],
+  "vital-parallax-sitemap": [
+   "https://sahillab.com/vital-parallax/research/VP-2026-001/",
+   "https://sahillab.com/vital-parallax/research/VP-2026-002/",
+   "https://sahillab.com/vital-parallax/research/VP-2026-003/",
+   "https://sahillab.com/vital-parallax/research/VP-2026-004/",
+   "https://sahillab.com/vital-parallax/research/VP-2026-005/"
+  ]
+ }
+}
