@@ -42,7 +42,7 @@ export function opening(done: () => void) {
     const W = Math.min(w * 0.84, 760), q = W / ww; g.save(); g.translate(cx - (W - 52 * q) / 2, cy + R * 1.28 + 20); g.scale(q, q); letters.forEach((l, i) => { const z = out(seg(t, 2.6 + i * 0.05, 2.95 + i * 0.05)); g.globalAlpha = z; g.fillStyle = '#F8FAFC'; g.save(); g.translate(0, 26 * (1 - z)); g.fill(l); g.restore(); }); void wstar; g.restore();
     tag.style.top = `${cy + R * 1.28 + 20 + 100 * q + 28}px`; tag.style.opacity = String(seg(t, 3.1, 3.45)); raf = requestAnimationFrame(tick);
   };
-  raf = requestAnimationFrame(tick);
+  raf = requestAnimationFrame(tick); setTimeout(() => end(), 4600); // a slow or throttled browser must not keep visitors waiting
 }
 
 export function hero(host: HTMLElement) {
