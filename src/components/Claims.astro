@@ -1,0 +1,6 @@
+---
+import { claimsFor, day, evidence } from '../lib/data'; const { id } = Astro.props as { id: string }; const cs = claimsFor(id);
+const f = (v: number) => (Math.abs(v) < 0.01 && v !== 0 ? v.toPrecision(3) : v.toLocaleString('en-US', { maximumFractionDigits: 3 }));
+---
+<div class="scroll" tabindex="0" role="region" aria-label="Evidence record"><table><thead><tr><th scope="col">Claim</th><th scope="col">Our recalculation</th><th scope="col">Kind of check</th></tr></thead><tbody>{cs.map((c) => <tr id={c.id.toLowerCase()}><td>{c.text}</td><td>{c.unit === 'true or false' ? (c.computed ? 'Confirmed' : 'Not confirmed') : `${f(c.computed)} ${c.unit}`}</td><td>{c.kind === 'recomputed' ? 'Worked out again' : 'Matches the result file'} (<a href={c.source}>source</a>)</td></tr>)}</tbody></table></div>
+<p class="small mute" style="margin-top:12px">Checked by script on {day(evidence.verified)}. This is not peer review.</p>

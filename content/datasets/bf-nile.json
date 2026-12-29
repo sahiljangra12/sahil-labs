@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "bf-nile",
+ "division": "bodh-foundry",
+ "title": "Annual flow of the Nile",
+ "description": "A century of river flow, used to look for a sudden change.",
+ "source": "Cobb (1978), as compiled in statsmodels",
+ "sourceUrl": "https://www.statsmodels.org/stable/datasets/generated/nile.html",
+ "coverage": "Aswan, 1871 to 1970",
+ "format": "CSV",
+ "license": "Public domain, as stated by the source",
+ "url": "https://sahillab.com/bodh-foundry/dataset/nile-flow/",
+ "downloadUrl": "https://sahillab.com/bodh-foundry/datasets/nile-flow.csv",
+ "updated": "2026-12-29",
+ "updatePolicy": "Fixed release",
+ "version": "1.0",
+ "relatedResearch": [],
+ "kind": "Public data",
+ "caution": null,
+ "approved": true
+}

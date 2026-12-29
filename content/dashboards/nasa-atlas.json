@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "id": "nasa-atlas",
+ "division": "strata-dynamo",
+ "title": "NASA Open Data Atlas",
+ "description": "Global temperature, asteroid flybys, fireballs, exoplanets, space weather and Earth events. Not an official NASA site.",
+ "url": "https://sahillab.com/nasa-open-data/",
+ "source": "NASA open data",
+ "updatePolicy": "Several times a day",
+ "maker": "Sahil Lab, independent project",
+ "checked": "2026-12-29",
+ "approved": true
+}

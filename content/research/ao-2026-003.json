@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "id": "AO-2026-003",
+ "division": "asankh-orbit",
+ "title": "What the world does not measure",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "Which development indicators have the biggest gaps, and whose data is missing?",
+ "abstract": "A fifth of the yearly values that could exist in a library of 177 development indicators do not. Poverty and inequality have the thinnest data, which matters because these are the subjects people most want to track.",
+ "finding": "21% of the yearly values that could exist for 2014 to 2023 are missing. Poverty and inequality data has the widest gaps.",
+ "method": "For each indicator and economy, the study counts how many of the ten years from 2014 to 2023 have a value. Series collected only in selected years are left out.",
+ "limitations": [
+  "The indicators are the ones in the AsankhOrbit library. Another selection would give another total.",
+  "Every indicator counts the same, although some matter more than others.",
+  "The study counts whether a number exists. It says nothing about its quality."
+ ],
+ "domain": "Data quality",
+ "topics": [
+  "missing data",
+  "poverty",
+  "statistical capacity"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Rerun from frozen data by two separate programs",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "World Bank, World Development Indicators",
+ "dataUrl": "https://github.com/sahiljangra12/asankh-orbit/blob/main/research/investigations/AO-2026-003/data.csv.gz",
+ "codeUrl": "https://github.com/sahiljangra12/asankh-orbit/blob/main/research/investigations/AO-2026-003/analyze.py",
+ "resultsUrl": "https://github.com/sahiljangra12/asankh-orbit/blob/main/research/investigations/AO-2026-003/results.json",
+ "url": "https://sahillab.com/asankh-orbit/research/AO-2026-003/",
+ "license": "CC BY 4.0",
+ "approved": true
+}

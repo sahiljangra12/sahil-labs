@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Lab from '../components/Lab.astro';
+import LabLogo from '../components/LabLogo.astro';
+import Chart from '../components/Chart.astro';
+import { abs, charts, claimsFor, dashboards, datasets, day, discoveries, divisions, education, isUp, media, mins, nb, research, slug, software, u } from '../lib/data';
+const feat = ['SD-001', 'AO-2026-001', 'TI-2026-001'].map((id) => research.find((r) => r.id === id)!);
+const latest = research.filter((r) => !feat.includes(r)).slice(0, 4);
+const films = media.filter((m) => m.poster), learn = ['datawise', 'bodh-courses', 'theorem-laboratories', 'ai-lab'].map((id) => education.find((e) => e.id === id)!);
+const principles = [['Evidence', 'A number is published only when it can be traced to its source and worked out again.'], ['Transparency', 'Every study shows its method, its limits and what was not checked.'], ['Reproducibility', 'Data and code are public wherever the source allows it, with the command that reruns them.'], ['Intellectual honesty', 'Automated checks are called automated checks. Nothing here is described as peer reviewed unless it was.'], ['Open communication', 'Findings are written for people outside the field, with the uncertainty left in.'], ['Responsible technology', 'Tools run in your browser where they can, and visitors are not tracked by this site.']];
+const ld = [{ '@type': 'Organization', '@id': abs('/#org'), name: 'Sahil Labs', url: abs('/'), logo: abs('/icon-512.png'), description: 'An independent research initiative with eight divisions in science, mathematics, artificial intelligence, open data, education and media.', founder: { '@type': 'Person', name: 'Sahil', url: abs('/founder/') }, sameAs: ['https://github.com/sahiljangra12'] }, { '@type': 'WebSite', name: 'Sahil Labs', url: abs('/'), publisher: { '@id': abs('/#org') } }];
+---
+<Base title="Sahil Labs: exploring the questions that shape tomorrow" description="An independent research ecosystem bringing together science, mathematics, artificial intelligence, open data and education." path="/" ld={ld} intro>
+  <div id="intro" slot="before" role="presentation"><canvas aria-hidden="true"></canvas><p class="tagline" aria-hidden="true">Research. Intelligence. Discovery.</p><button class="btn sm" type="button">Skip intro</button></div>
+
+  <section class="hero wrap" aria-labelledby="h-hero">
+    <div class="say">
+      <div class="word"><Logo kind="word" /></div>
+      <h1 id="h-hero"><span class="sr">Sahil Labs. </span>Exploring the questions that shape tomorrow.</h1>
+      <p class="lead">An independent research ecosystem bringing together science, mathematics, artificial intelligence, open data and education.</p>
+      <div class="row"><a class="btn main" href={u('/labs/')}>Explore our labs</a><a class="btn" href={u('/research/')}>Discover research</a></div>
+    </div>
+    <div class="struct" data-structure>
+      <div class="stage"><canvas aria-hidden="true"></canvas>
+        {divisions.map((d) => <a class="node" href={u(`/labs/${d.id}/`)} data-id={d.id} data-name={d.name} data-cat={d.category} data-related={d.related.join(' ')} aria-label={`${d.name}, ${d.category}`} draggable="false"><img class="lg d" src={u(`/logos/${d.id}-dark.svg`)} width="34" height="34" alt="" /><img class="lg l" src={u(`/logos/${d.id}-light.svg`)} width="34" height="34" alt="" /></a>)}
+      </div>
+      <p class="cap">Eight labs, one structure. Drag to turn it.</p>
+      <div class="ctl"><button class="btn sm" type="button" data-line>Line it up</button><button class="icon pp" type="button" data-pause aria-label="Pause the rotation"><svg class="a" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" /></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></button></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-feat">
+    <div class="shead"><h2 id="h-feat">Featured research</h2><a class="btn sm" href={u('/research/')}>All research</a></div>
+    {feat.map((r, i) => <article class:list={['feat', i === 0 && 'big']}>
+      <div class="viz"><Chart c={charts[r.chart!]!} plain /></div>
+      <div class="txt"><Lab id={r.division} /><h3><a href={u(`/research/${slug(r.id)}/`)}>{nb(r.title)}</a></h3><p>{nb(r.finding)}</p>
+        <dl><div><dt>Domain</dt><dd>{r.domain}</dd></div><div><dt>Status</dt><dd>{r.status}</dd></div><div><dt>Published</dt><dd>{day(r.date)}</dd></div><div><dt>Evidence</dt><dd><a href={r.dataUrl}>Data</a>, <a href={r.codeUrl}>code</a>, <a href={r.resultsUrl}>results</a>. {claimsFor(r.id).length} claims recalculated</dd></div></dl>
+        <a class="btn sm" href={u(`/research/${slug(r.id)}/`)} aria-label={`Read the study: ${r.title}`}>Read the study</a></div>
+    </article>)}
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-labs">
+    <div class="shead"><h2 id="h-labs">Our eight labs</h2><p>Each has its own website, tools and research. This is where they meet.</p></div>
+    <div class="labs">
+      <ul>{divisions.map((d, i) => <li class="labrow" data-i={i} style={`--ad:${d.accent.dark};--al:${d.accent.light}`}><LabLogo id={d.id} size={56} class="biglogo" /><div><h3><a href={u(`/labs/${d.id}/`)}>{d.name}</a></h3><p class="cat">{d.category}</p><p>{d.summary}</p></div></li>)}</ul>
+      <div class="peek" aria-hidden="true">{divisions.map((d, i) => <img src={u(`/images/labs/${d.id}.webp`)} width="1200" height="630" alt="" loading="lazy" decoding="async" class:list={[i === 0 && 'on']} />)}<p class="small mute">From the lab’s own site</p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-disc">
+    <div class="shead"><h2 id="h-disc">Latest discoveries</h2><a class="btn sm" href={u('/discoveries/')}>All discoveries</a></div>
+    <div class="disc"><div><h3 class="own">From our labs</h3><ul class="recs">{latest.map((r) => <li class="mini"><h4><a href={u(`/research/${slug(r.id)}/`)}>{nb(r.title)}</a></h4><p>{nb(r.finding)}</p><p class="small mute">{day(r.date)}. {r.status}</p></li>)}</ul></div>
+      <div><h3 class="own">By other researchers</h3><ul class="recs">{discoveries.slice(0, 4).map((r) => <li class="mini"><h4><a href={u(`/discoveries/${r.id}/`)}>{nb(r.title)}</a></h4><p>{nb(r.summary)}</p><p class="small mute">{r.publisher}, {r.date.slice(0, 4)}. {r.evidence}. Not our work</p></li>)}</ul></div></div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-data">
+    <div class="shead"><h2 id="h-data">Explore the data</h2><a class="btn sm" href={u('/intelligence/')}>All charts and dashboards</a></div>
+    <Chart c={charts['life-map']!} />
+    <ul class="dash three">{dashboards.slice(0, 6).map((d) => <li><a href={d.url}><b>{d.title}</b><span>{d.description}</span></a></li>)}</ul>
+  </section>
+
+  <section class="sec wrap open" aria-labelledby="h-open">
+    <div><h2 id="h-open">Take it apart yourself</h2><p class="lead" style="margin-top:18px">The data, code and methods behind the research are public wherever the original source allows it.</p><div class="row" style="margin-top:26px"><a class="btn" href={u('/open-science/')}>Open science center</a></div></div>
+    <ul class="shelf"><li><a href={u('/datasets/')}><b>{datasets.length} datasets</b><span>With source, coverage, license and cautions</span></a></li><li><a href={u('/software/')}><b>{software.length} research tools</b><span>Public code with the commands to run it</span></a></li><li><a href={u('/publications/')}><b>Citable records</b><span>Copy a citation or export BibTeX and RIS</span></a></li><li><a href={u('/methodology/')}><b>Methods</b><span>How a number earns its place on a page</span></a></li></ul>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-learn">
+    <div class="shead"><h2 id="h-learn">Learn and watch</h2><div class="row"><a class="btn sm" href={u('/learn/')}>All learning</a><a class="btn sm" href={u('/films/')}>All films</a></div></div>
+    <div class="films">{films.map((m, i) => <a class:list={['film', i === 0 && 'lead1']} href={u(`/films/${m.id}/`)}><img src={u(`/images/films/${m.poster}${i ? '-640' : ''}.webp`)} width={i ? 640 : 1200} height={i ? 360 : 676} alt="" loading="lazy" decoding="async" /><b>{m.title}</b><span>{m.kind}, {mins(m.seconds!)}</span></a>)}</div>
+    <ul class="dash">{learn.map((e) => <li><a href={u(`/learn/${e.id}/`)}><b>{e.title}</b><span>{e.description}</span></a></li>)}</ul>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="h-prin">
+    <div class="shead"><h2 id="h-prin">What we hold ourselves to</h2><a class="btn sm" href={u('/scientific-integrity/')}>Scientific integrity</a></div>
+    <dl class="prin">{principles.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  </section>
+
+  <section class="sec wrap founder" aria-labelledby="h-found">
+    <img src={u('/images/sahil.webp')} width="640" height="640" alt="Portrait of Sahil" loading="lazy" decoding="async" />
+    <div><h2 id="h-found">Founded by Sahil</h2><p class="lead" style="margin-top:18px">Sahil studies data science at Johns Hopkins University and works on statistics, climate and public data. He started Sahil Labs to put research, teaching and storytelling under one roof, with the evidence always in view.</p><p class="small mute" style="margin-top:14px">Sahil Labs is independent. Johns Hopkins University does not run, fund or endorse it.</p><div class="row" style="margin-top:26px"><a class="btn" href={u('/founder/')}>About the founder</a><a class="btn" href={u('/about/')}>Why Sahil Labs exists</a></div></div>
+  </section>
+  {divisions.some((d) => !isUp(d.id)) && <p class="wrap small mute">A lab that is offline keeps its page here until it returns.</p>}
+</Base>
+<script>
+  import { hero, opening } from '../scripts/structure';
+  const host = document.querySelector<HTMLElement>('[data-structure]')!;
+  if (document.documentElement.classList.contains('intro')) opening(() => {}); else document.getElementById('intro')?.remove();
+  hero(host);
+  const rows = [...document.querySelectorAll<HTMLElement>('.labrow')], pics = [...document.querySelectorAll('.peek img')];
+  const show = (r: HTMLElement) => { rows.forEach((x) => x.classList.toggle('on', x === r)); pics.forEach((p, i) => p.classList.toggle('on', i === Number(r.dataset.i))); };
+  rows.forEach((r) => { r.addEventListener('pointerenter', () => show(r)); r.addEventListener('focusin', () => show(r)); }); rows[0]?.classList.add('on');
+</script>
+<style>
+  #intro { display: none; } :global(html.intro) #intro, #intro.out { display: block; } #intro { position: fixed; inset: 0; z-index: 100; background: #05070A; transition: opacity .5s ease; animation: gone .4s 6s forwards; } #intro.out { opacity: 0; pointer-events: none; } #intro canvas { width: 100%; height: 100%; display: block; } #intro .tagline { position: absolute; left: 0; right: 0; margin: 0; text-align: center; color: #C9D2DF; opacity: 0; font-size: clamp(1rem, 2.2vw, 1.3rem); font-stretch: 112%; } #intro .btn { position: absolute; right: max(20px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); color: #F8FAFC; border-color: rgba(148, 163, 184, .5); }
+  @keyframes gone { to { opacity: 0; visibility: hidden; } }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 32px clamp(24px, 4vw, 64px); align-items: center; min-height: min(840px, calc(100svh - 68px)); padding-block: 36px 48px; }
+  .word { width: min(330px, 72%); margin-bottom: 34px; } .hero .lead { margin-top: 24px; max-width: 50ch; } .hero .say > .row { margin-top: 32px; }
+  .stage { position: relative; aspect-ratio: 1; max-height: 620px; margin-inline: auto; width: 100%; max-width: 620px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .stage:active { cursor: grabbing; } .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .node { position: absolute; left: 0; top: 0; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line2); transition: opacity .2s, border-color .2s; will-change: transform; } .node:hover, .node:focus-visible { border-color: var(--link); } .struct:not(.ready) .node { opacity: 0; }
+  :global(html:not(.js)) .stage { display: none; } :global(html:not(.js)) .ctl, :global(html:not(.js)) .cap { display: none; }
+  .cap { text-align: center; min-height: 1.6em; color: var(--mute); margin-top: 2px; } .cap :global(b) { color: var(--ink); } .ctl { display: flex; justify-content: center; gap: 8px; margin-top: 10px; } .pp { border-color: var(--line2); } .pp .b, .pp.off .a { display: none; } .pp.off .b { display: block; }
+  .shead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: clamp(28px, 4vw, 48px); } .shead p { max-width: 44ch; }
+  .feat { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 28px clamp(28px, 4vw, 60px); align-items: center; padding-block: clamp(28px, 4vw, 52px); border-top: 1px solid var(--line); } .feat:nth-of-type(even) { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); } .feat:nth-of-type(even) .viz { order: 2; } .feat h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.18; margin: 14px 0 12px; } .feat.big h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); } .feat h3 a { color: inherit; text-decoration: none; } .feat h3 a:hover { text-decoration: underline; } .feat dl { margin: 20px 0 22px; font-size: .95rem; } .feat dl div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 7px 0; } .feat dt { color: var(--mute); } .feat dd { margin: 0; color: var(--ink); }
+  .labs { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 80px); align-items: start; } .labrow { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 0 24px; padding: 24px 0 24px 18px; border-top: 1px solid var(--line); align-items: start; } .labrow:last-child { border-bottom: 1px solid var(--line); } .labrow::before { content: ''; position: absolute; left: 0; top: 24px; bottom: 24px; width: 3px; border-radius: 2px; background: var(--ad); transform: scaleY(0); transition: transform .3s var(--ease); } :global([data-theme='light']) .labrow::before { background: var(--al); } .labrow.on::before { transform: none; } .labrow :global(.biglogo) { width: 56px; height: 56px; } .labrow h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); font-stretch: 114%; } .labrow h3 a { color: inherit; text-decoration: none; } .labrow h3 a::after { content: ''; position: absolute; inset: 0; } .labrow h3 a:hover { text-decoration: underline; } .labrow p { margin-top: 6px; } .labrow .cat { color: var(--mute); margin-top: 2px; }
+  .peek { position: sticky; top: 100px; } .peek img { position: absolute; inset: 0 0 auto; width: 100%; border-radius: 18px; border: 1px solid var(--line); opacity: 0; transition: opacity .35s; } .peek img:first-child { position: relative; } .peek img.on { opacity: 1; } .peek p { margin-top: 12px; }
+  .disc { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 5vw, 80px); } .own { margin-bottom: 14px; } .mini { padding: 20px 0; border-bottom: 1px solid var(--line); } .mini h4 { font-size: 1.08rem; line-height: 1.35; } .mini h4 a { color: inherit; text-decoration: none; } .mini h4 a:hover { text-decoration: underline; } .mini p { margin-top: 7px; }
+  .dash { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 32px; margin-top: 28px; } .dash.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dash a { display: block; height: 100%; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--text); } .dash b { display: block; color: var(--ink); font-weight: 600; font-size: 1.08rem; margin-bottom: 4px; } .dash a:hover b { text-decoration: underline; }
+  .open { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px clamp(32px, 5vw, 80px); } .shelf a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding: 20px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--text); } .shelf li:last-child a { border-bottom: 1px solid var(--line); } .shelf b { color: var(--ink); font-size: 1.25rem; font-weight: 600; font-stretch: 108%; } .shelf a:hover b { text-decoration: underline; }
+  .films { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; } .film { text-decoration: none; color: var(--mute); display: block; } .film.lead1 { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 36px; align-items: center; } .film.lead1 img { grid-row: 1 / 3; } .film.lead1 b { font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.12; align-self: end; margin: 0 0 6px; font-stretch: 112%; } .film.lead1 span { align-self: start; } .film img { border-radius: 16px; border: 1px solid var(--line); width: 100%; transition: transform .4s var(--ease); } .film:hover img { transform: translateY(-4px); } .film b { display: block; color: var(--ink); font-weight: 600; margin-top: 14px; font-size: 1.1rem; line-height: 1.3; }
+  .prin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px clamp(28px, 4vw, 56px); margin: 0; } .prin dt { color: var(--ink); font-weight: 620; font-size: 1.15rem; font-stretch: 106%; margin-bottom: 6px; } .prin dd { margin: 0; }
+  .founder { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 90px); align-items: center; } .founder img { border-radius: 24px; width: 100%; }
+  @media (max-width: 1023px) { .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 44px; } .stage { max-width: 520px; } .labs { grid-template-columns: 1fr; } .peek { display: none; } .feat, .feat:nth-of-type(even), .open { grid-template-columns: minmax(0, 1fr); } .feat:nth-of-type(even) .viz { order: 0; } .prin { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) { .disc, .prin, .dash.three { grid-template-columns: minmax(0, 1fr); } .films { grid-template-columns: 1fr; } .film.lead1 { display: block; } .film.lead1 b { margin-top: 14px; } .founder { grid-template-columns: 1fr; } .founder img { max-width: 240px; } .node { width: 58px; height: 58px; } .node :global(img) { width: 29px; height: 29px; } .labrow { grid-template-columns: 44px 1fr; gap: 0 18px; padding-left: 0; } .labrow::before { display: none; } .labrow :global(.biglogo) { width: 44px; height: 44px; } .hero .row .btn { flex: 1 1 auto; } }
+</style>

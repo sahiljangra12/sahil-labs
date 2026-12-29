@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "id": "strata-earth",
+ "division": "strata-dynamo",
+ "title": "Earth globe",
+ "description": "Seventeen layers of climate, land, water and energy on a globe or flat map.",
+ "url": "https://sahillab.com/strata-dynamo/earth/",
+ "source": "NASA, NOAA, USGS and others",
+ "updatePolicy": "Sources checked daily",
+ "maker": "StrataDynamo",
+ "checked": "2026-12-29",
+ "approved": true
+}

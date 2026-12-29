@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "id": "TI-2026-002",
+ "division": "tensor-ignition",
+ "title": "When does a simple model beat a complex one?",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "How do linear regression, nearest neighbours, a random forest and a small neural network compare as the training set grows?",
+ "abstract": "Complex models need data to pay off. When the truth was a straight line, linear regression won at every size. When it was curved, the simple model still led up to about 125 rows.",
+ "finding": "On a straight-line truth the simple model always won. On a curved one it led up to about 125 rows.",
+ "method": "Simulated data with a linear and a curved truth, six sizes from 30 to 1,000 rows, 20 repeats and 1,000 fresh test rows each.",
+ "limitations": [
+  "Two artificial truths. Real data have other shapes, and the tipping point will move.",
+  "The settings were fixed, not tuned. A tuned model might win earlier.",
+  "The neural network was not checked with a second program."
+ ],
+ "domain": "Machine learning",
+ "topics": [
+  "model complexity",
+  "sample size",
+  "neural networks"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Computed twice in part",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "Simulated data",
+ "dataUrl": "https://github.com/sahiljangra12/tensor-ignition/blob/main/research/results/TI-2026-002.json",
+ "codeUrl": "https://github.com/sahiljangra12/tensor-ignition/tree/main/src/engine",
+ "resultsUrl": "https://github.com/sahiljangra12/tensor-ignition/blob/main/research/results/TI-2026-002.json",
+ "url": "https://sahillab.com/tensor-ignition/research/ti-2026-002/",
+ "license": "CC BY 4.0",
+ "approved": true
+}

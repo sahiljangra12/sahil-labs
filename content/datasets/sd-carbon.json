@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "id": "sd-carbon",
+ "division": "strata-dynamo",
+ "title": "Carbon dioxide by country",
+ "description": "Fossil CO₂ by country, counted where it is made and where goods are used.",
+ "source": "Global Carbon Budget, through Our World in Data",
+ "sourceUrl": "https://github.com/owid/co2-data",
+ "coverage": "Countries, 1850 to 2025",
+ "format": "CSV",
+ "license": "CC BY 4.0",
+ "url": "https://sahillab.com/strata-dynamo/dataset/carbon/",
+ "downloadUrl": "https://sahillab.com/strata-dynamo/data/carbon.csv",
+ "updated": "2026-12-29",
+ "updatePolicy": "Checked daily by StrataDynamo",
+ "version": "1.0",
+ "relatedResearch": [
+  "SD-003"
+ ],
+ "kind": "Public data",
+ "caution": null,
+ "approved": true
+}

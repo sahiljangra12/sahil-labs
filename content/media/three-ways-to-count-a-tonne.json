@@ -1,0 +1,19 @@
+{
+ "schema": 1,
+ "id": "three-ways-to-count-a-tonne",
+ "division": "naad-forge",
+ "title": "Three Ways to Count a Tonne",
+ "kind": "Story",
+ "description": "Who emits the most carbon dioxide? One dataset gives three different, true answers.",
+ "url": "https://sahillab.com/naad-forge/stories/three-ways-to-count-a-tonne/",
+ "seconds": null,
+ "poster": null,
+ "sources": [
+  "Our World in Data CO₂ dataset"
+ ],
+ "topic": "Climate",
+ "captions": false,
+ "date": "2026-12-29",
+ "license": "CC BY 4.0",
+ "approved": true
+}

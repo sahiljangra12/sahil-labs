@@ -1,0 +1,8 @@
+---
+/** A list row for anything that is not a study. */
+import Lab from './Lab.astro';
+interface Props { title: string; href: string; text: string; lab?: string; side?: string[]; ext?: boolean; attrs?: Record<string, string> }
+const { title, href, text, lab, side = [], ext = false, attrs = {} } = Astro.props;
+---
+<li class="rec" {...attrs}><div><h2 class="t2"><a href={href} {...(ext ? { rel: 'noopener' } : {})}>{title}</a></h2><p>{text}</p><slot /></div><div class="side">{lab && <div><Lab id={lab} /></div>}{side.map((s) => <div>{s}</div>)}</div></li>
+<style>.t2 { font-size: 1.28rem; line-height: 1.3; font-stretch: 106%; letter-spacing: -.006em; } .t2 a { color: var(--ink); text-decoration: none; } .t2 a:hover { text-decoration: underline; }</style>

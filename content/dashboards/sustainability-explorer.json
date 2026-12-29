@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "id": "sustainability-explorer",
+ "division": "asankh-orbit",
+ "title": "Global Sustainability Explorer",
+ "description": "Progress on the 17 Sustainable Development Goals by country.",
+ "url": "https://sahillab.com/global-sustainability-explorer/",
+ "source": "UN, World Bank and Our World in Data",
+ "updatePolicy": "Updated automatically",
+ "maker": "Sahil Lab, independent project",
+ "checked": "2026-12-29",
+ "approved": true
+}

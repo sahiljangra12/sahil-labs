@@ -1,0 +1,41 @@
+{
+ "id": "flu",
+ "record": "VP-2026-003",
+ "type": "bars",
+ "title": "Flu forecast error grows with every week ahead",
+ "unit": "weighted interval score, lower is better",
+ "xLabel": "Weeks ahead",
+ "yLabel": "Mean weighted interval score",
+ "groups": [
+  "This week",
+  "1 week",
+  "2 weeks",
+  "3 weeks"
+ ],
+ "series": [
+  {
+   "name": "CDC ensemble",
+   "values": [
+    36.1,
+    56.0,
+    72.6,
+    86.9
+   ]
+  },
+  {
+   "name": "Simple baseline",
+   "values": [
+    49.8,
+    80.7,
+    107.7,
+    131.4
+   ]
+  }
+ ],
+ "coverage": "50 states, DC, Puerto Rico and the national total, October 2023 to December 2026",
+ "source": "CDC FluSight Forecast Hub, scored by VitalParallax",
+ "license": "CC BY 4.0 for forecasts",
+ "method": "Every forecast is scored against the final data for its own target week.",
+ "limits": "Teams saw early reports that were later revised. Past accuracy does not promise future accuracy.",
+ "uncertainty": "Errors in neighboring weeks and states are related, so the scores rest on fewer independent tests than the 4,992 forecasts per bar suggest."
+}

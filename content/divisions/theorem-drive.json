@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "id": "theorem-drive",
+ "order": 6,
+ "name": "TheoremDrive",
+ "category": "Mathematics and scientific research",
+ "tagline": "Accelerating scientific discovery.",
+ "summary": "Turns mathematics, statistics and scientific method into things you can test.",
+ "mission": "TheoremDrive pairs formal statements with experiments. It separates four things that are easily confused: demonstrations, established results, conjectures and original contributions. Its three working papers followed protocols fixed before the runs, and it makes no claim of novelty for them.",
+ "role": "It provides the mathematical foundations the other labs rely on, from interval coverage to numerical accuracy.",
+ "areas": [
+  "Applied mathematics",
+  "Probability",
+  "Statistics",
+  "Optimization",
+  "Mathematical modeling",
+  "Numerical methods",
+  "Scientific reasoning"
+ ],
+ "capabilities": [
+  "25 concept pages and 21 theorem pages",
+  "11 laboratories and 48 small experiments",
+  "12 notebooks in Python, each repeated in R",
+  "Three simulation studies with PDF, LaTeX and data"
+ ],
+ "related": [
+  "proof-gravity",
+  "tensor-ignition",
+  "bodh-foundry"
+ ],
+ "accent": {
+  "dark": "#8B7FFF",
+  "light": "#4B3FC4"
+ },
+ "url": "https://sahillab.com/theorem-drive/",
+ "repository": "https://github.com/sahiljangra12/theorem-drive",
+ "links": [
+  {
+   "label": "Laboratories",
+   "url": "https://sahillab.com/theorem-drive/laboratories/"
+  },
+  {
+   "label": "Theorems",
+   "url": "https://sahillab.com/theorem-drive/theorems/"
+  },
+  {
+   "label": "Experiments",
+   "url": "https://sahillab.com/theorem-drive/experiments/"
+  }
+ ],
+ "status": "Operational",
+ "founded": "2026-12-29",
+ "approved": true
+}

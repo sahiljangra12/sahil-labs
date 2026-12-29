@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "id": "forecast-uncertainty",
+ "division": "naad-forge",
+ "title": "Understand Forecast Uncertainty",
+ "kind": "Interactive visual",
+ "description": "Forecast NASA’s temperature record from any year, then reveal what happened.",
+ "url": "https://sahillab.com/naad-forge/visuals/forecast-uncertainty/",
+ "seconds": null,
+ "poster": null,
+ "sources": [],
+ "topic": "Statistics",
+ "captions": false,
+ "date": "2026-12-29",
+ "license": "CC BY 4.0",
+ "approved": true
+}

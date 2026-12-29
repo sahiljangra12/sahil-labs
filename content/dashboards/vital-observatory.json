@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "id": "vital-observatory",
+ "division": "vital-parallax",
+ "title": "Health observatory",
+ "description": "Health indicators on a globe, map and table, with intervals where they are published.",
+ "url": "https://sahillab.com/vital-parallax/observatory/",
+ "source": "World Bank, WHO and Eurostat",
+ "updatePolicy": "Sources checked by schedule",
+ "maker": "VitalParallax",
+ "checked": "2026-12-29",
+ "approved": true
+}

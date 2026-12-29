@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'; import Lab from '../../components/Lab.astro'; import { day, education, media, u, type Education } from '../../lib/data';
+export const getStaticPaths = () => education.map((e) => ({ params: { id: e.id }, props: { e } }));
+const { e } = Astro.props as { e: Education }; const more = education.filter((x) => x.id !== e.id && (x.division === e.division || x.level === e.level)).slice(0, 4);
+---
+<Base title={e.title} description={e.description} path={`/learn/${e.id}/`} crumbs={[['Learn', '/learn/']]}>
+  <header class="phead wrap"><Lab id={e.division} /><h1 class="long" style="margin-top:14px">{e.title}</h1><p class="lead">{e.description}</p><div class="row"><a class="btn main" href={e.url}>Start</a></div></header>
+  <div class="wrap two" style="padding-bottom:var(--sec)"><div class="stack"><section><h2>Go on from here</h2><ul class="ticks">{more.map((m) => <li><a href={u(`/learn/${m.id}/`)}>{m.title}</a>. {m.description}</li>)}</ul></section><section><h2>See it move</h2><ul class="ticks">{media.filter((m) => m.kind === 'Interactive visual').slice(0, 3).map((m) => <li><a href={u(`/films/${m.id}/`)}>{m.title}</a>. {m.description}</li>)}</ul></section></div>
+    <aside><h2 style="font-size:1.5rem;margin-bottom:18px">Details</h2><dl class="facts"><dt>Kind</dt><dd>{e.kind}</dd><dt>Level</dt><dd>{e.level}</dd><dt>Cost</dt><dd>Free, no account needed</dd><dt>Listed</dt><dd>{day(e.updated)}</dd></dl></aside></div>
+</Base>

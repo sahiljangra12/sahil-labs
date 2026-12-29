@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "id": "data-ai-studio",
+ "division": "tensor-ignition",
+ "title": "Data AI Studio",
+ "description": "Upload a table and ask a question. Calculations, charts, checks and exports run in the browser.",
+ "license": "See repository",
+ "version": "See repository",
+ "language": "JavaScript",
+ "url": "https://studio.sahillab.com/",
+ "repository": "https://github.com/sahiljangra12/data-ai-studio",
+ "reproduce": [],
+ "citation": null,
+ "maker": "Sahil Lab, independent product",
+ "updated": "2026-12-29",
+ "approved": true
+}

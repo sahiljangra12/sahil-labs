@@ -1,0 +1,12 @@
+---
+import Text from '../layouts/Text.astro'; import { divisions, u } from '../lib/data';
+---
+<Text title="About Sahil Labs" path="/about/" description="Why Sahil Labs exists, how it works and what it is not." lead="Sahil Labs brings together scientific research, open data, mathematics, artificial intelligence, education and visual storytelling to advance understanding of the world around us.">
+  <h2>Why it exists</h2><p>Good questions rarely stay inside one subject. Why a neighborhood is hot is a question about satellites, trees, poverty and statistics at the same time. Sahil Labs was set up so that data, method, teaching and storytelling could work on the same question side by side.</p>
+  <h2>How it is organized</h2><p>There are eight divisions, each with its own website and code. AsankhOrbit, StrataDynamo and VitalParallax study the world through public data. TheoremDrive and TensorIgnition work on the methods. ProofGravity tests claims. BodhFoundry teaches, and NaadForge makes films and visual stories. This website is their shared front door.</p><p><a href={u('/labs/')}>Meet all {divisions.length} labs</a></p>
+  <h2>How we think about research</h2><p>We prefer a small question answered completely to a large one answered loosely. A result comes with its data, its code and its limits. When an analysis fails or turns out to be uninformative, the report says so.</p>
+  <h2>Open by default</h2><p>Data and code are public wherever the original source allows it. Anyone can rerun a study, disagree with it and <a href={u('/corrections/')}>tell us what is wrong</a>.</p>
+  <h2>Responsible technology</h2><p>Our tools run in your own browser where they can, so files stay with you. We say what a system can do today, and we do not describe an automated check as expert review.</p>
+  <h2>Science for people outside it</h2><p>Research that only specialists can read has done half its job. That is why teaching and film are labs here in their own right.</p>
+  <h2>What Sahil Labs is not</h2><p>It is an independent research initiative run by its founder. It is not a university department, a registered charity or a journal. It has no institutional partners, and no university or agency endorses it. Its studies have not been peer reviewed. If any of this changes, this page will say so.</p>
+</Text>

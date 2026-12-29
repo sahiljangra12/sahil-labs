@@ -1,0 +1,27 @@
+---
+/** Filters over a list that is already on the page. Works from the keyboard, keeps its state in the address, and shows everything without JavaScript. */
+interface F { key: string; label: string; options: [string, string][] }
+interface Props { main: F[]; more?: F[]; target: string; noun: string; text?: string }
+const { main, more = [], target, noun, text = 'Keyword' } = Astro.props;
+---
+<form class="flt" data-filter={target} data-noun={noun} role="search" aria-label={`Filter ${noun}`}>
+  <div class="filters"><label class="field">{text}<input type="search" name="q" autocomplete="off" /></label>{main.map((f) => <label class="field">{f.label}<select name={f.key}><option value="">All</option>{f.options.map(([v, n]) => <option value={v}>{n}</option>)}</select></label>)}</div>
+  {more.length > 0 && <details class="more"><summary>More filters</summary><div class="filters">{more.map((f) => <label class="field">{f.label}<select name={f.key}><option value="">All</option>{f.options.map(([v, n]) => <option value={v}>{n}</option>)}</select></label>)}</div></details>}
+  <div class="fbar"><p role="status" class="count"></p><button class="btn sm" type="reset" hidden>Clear filters</button></div>
+</form>
+<style>:global(html:not(.js)) .flt { display: none; }</style>
+<script>
+  import { norm, words, near } from '../scripts/search-core';
+  document.querySelectorAll<HTMLFormElement>('form[data-filter]').forEach((form) => {
+    const list = document.getElementById(form.dataset.filter!)!, items = [...list.querySelectorAll<HTMLElement>('[data-f]')].map((el) => ({ el, f: JSON.parse(el.dataset.f!) as Record<string, string | string[]>, w: words(el.textContent! + ' ' + (el.dataset.words ?? '')) }));
+    const count = form.querySelector('.count')!, reset = form.querySelector<HTMLButtonElement>('[type=reset]')!, more = form.querySelector('details'), none = document.createElement('p'); none.className = 'empty'; none.textContent = `No ${form.dataset.noun} match these filters. Clear one of them to see more.`; none.hidden = true; list.after(none);
+    const apply = (push = true) => {
+      const v = [...new FormData(form)].filter(([, x]) => String(x).trim()) as [string, string][], q = words(v.find(([k]) => k === 'q')?.[1] ?? ''); let n = 0;
+      for (const it of items) { const ok = v.every(([k, x]) => k === 'q' || ([] as string[]).concat(it.f[k] ?? []).includes(x)) && q.every((a) => it.w.some((b) => b.startsWith(a) || (a.length > 4 && near(a, b)))); it.el.hidden = !ok; if (ok) n++; }
+      count.textContent = v.length ? `${n} of ${items.length} ${form.dataset.noun}` : `${items.length} ${form.dataset.noun}`; reset.hidden = !v.length; none.hidden = n > 0;
+      if (push) { const p = new URLSearchParams(v); history.replaceState(null, '', location.pathname + (p.size ? '?' + p : '') + location.hash); }
+    };
+    const p = new URLSearchParams(location.search); p.forEach((x, k) => { const el = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null; if (!el) return; el.value = x; if (more && el.closest('details')) more.open = true; });
+    form.addEventListener('input', () => apply()); form.addEventListener('submit', (e) => e.preventDefault()); form.addEventListener('reset', () => setTimeout(apply)); apply(false); void norm;
+  });
+</script>

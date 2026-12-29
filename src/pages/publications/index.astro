@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Filter from '../../components/Filter.astro'; import Lab from '../../components/Lab.astro';
+import { day, nb, divisions, publications, slug, u } from '../../lib/data'; const types = [...new Set(publications.map((p) => p.type))];
+---
+<Base title="Publications" description="Working papers, technical reports, research briefs and software releases from Sahil Labs, with citations in plain text, BibTeX and RIS." path="/publications/">
+  <Head title="Publications" lead="Working papers, reports, briefs and software you can cite. None of them has been peer reviewed or accepted by a journal, and none has a DOI yet." />
+  <section class="wrap" style="padding-bottom:var(--sec)" aria-label="Publications"><Filter target="plist" noun="publications" main={[{ key: 'type', label: 'Type', options: types.map((t) => [t, t]) }, { key: 'division', label: 'Lab', options: divisions.filter((d) => publications.some((p) => p.division === d.id)).map((d) => [d.id, d.name]) }]} />
+    <ul class="recs" id="plist">{publications.map((p) => <li class="rec" id={slug(p.id)} data-f={JSON.stringify({ type: p.type, division: p.division })}><div><h2 class="t2"><a href={u(`/publications/${slug(p.id)}/`)}>{nb(p.title)}</a></h2><p>{nb(p.abstract)}</p><div class="row" style="margin-top:14px">{p.pdf && <a class="btn sm" href={p.pdf} aria-label={`PDF of ${p.title}`}>PDF</a>}<a class="btn sm" href={u(`/publications/${slug(p.id)}.bib`)} download aria-label={`BibTeX for ${p.title}`}>BibTeX</a><a class="btn sm" href={u(`/publications/${slug(p.id)}.ris`)} download aria-label={`RIS for ${p.title}`}>RIS</a></div></div><div class="side"><div><Lab id={p.division} /></div><div>{p.type}</div><div>{day(p.date)}</div></div></li>)}</ul></section>
+</Base>
+<style>.t2 { font-size: 1.28rem; line-height: 1.3; font-stretch: 106%; } .t2 a { color: var(--ink); text-decoration: none; } .t2 a:hover { text-decoration: underline; }</style>

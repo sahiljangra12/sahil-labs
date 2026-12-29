@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "id": "vitalparallax-platform",
+ "division": "vital-parallax",
+ "title": "VitalParallax health statistics platform",
+ "description": "Reads official health sources, validates every series and keeps the last good version.",
+ "license": "See repository",
+ "version": "1.0.0",
+ "language": "Python and TypeScript",
+ "url": "https://sahillab.com/vital-parallax/",
+ "repository": "https://github.com/sahiljangra12/vital-parallax",
+ "reproduce": [
+  "npm ci && pip install -r pipeline/requirements.txt",
+  "make reproduce RESEARCH_ID=VP-2026-001"
+ ],
+ "citation": true,
+ "maker": "Sahil Labs division",
+ "updated": "2026-12-29",
+ "approved": true
+}

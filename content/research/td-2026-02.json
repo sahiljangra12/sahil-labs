@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "TD-2026-02",
+ "division": "theorem-drive",
+ "title": "When does adjusting for a pre-treatment variable increase bias? A crossover formula with numerical checks",
+ "authors": [
+  "TheoremDrive, Sahil Lab"
+ ],
+ "question": "With an unmeasured confounder, when does adjusting for a pre-treatment variable make the estimate worse?",
+ "abstract": "Adjusting for everything measured before treatment sounds safe. In a simple model with one unmeasured cause, adjusting for a variable that mainly affects who gets treated makes the answer worse. The note derives exactly when. The mechanism is known, and no novelty is claimed.",
+ "finding": "All 40 large-sample comparisons agree with the formula to within 0.0005.",
+ "method": "A derivation for one linear model, checked by simulation in 60 settings with 20,000 repeats each, following a protocol fixed in advance.",
+ "limitations": [
+  "One linear model with one unmeasured confounder and non-negative effects.",
+  "In practice the strengths are unknown, so the crossover cannot be computed from data.",
+  "Earlier work found the harm small in most realistic settings."
+ ],
+ "domain": "Causal inference",
+ "topics": [
+  "confounding",
+  "bias amplification",
+  "causal inference"
+ ],
+ "type": "Working paper",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Repeated in a second implementation",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "Simulated data",
+ "dataUrl": "https://github.com/sahiljangra12/theorem-drive/blob/main/research/results/TD-2026-02.json",
+ "codeUrl": "https://github.com/sahiljangra12/theorem-drive/tree/main/research/notebooks",
+ "resultsUrl": "https://github.com/sahiljangra12/theorem-drive/blob/main/research/results/TD-2026-02.json",
+ "url": "https://sahillab.com/theorem-drive/research/td-2026-02/",
+ "license": "CC BY 4.0",
+ "approved": true,
+ "pdf": "https://sahillab.com/theorem-drive/research/TD-2026-02.pdf"
+}

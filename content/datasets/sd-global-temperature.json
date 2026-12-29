@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "id": "sd-global-temperature",
+ "division": "strata-dynamo",
+ "title": "Global surface temperature",
+ "description": "Monthly and yearly temperature compared with the 1951–1980 average.",
+ "source": "NASA GISS, GISTEMP v4",
+ "sourceUrl": "https://data.giss.nasa.gov/gistemp/",
+ "coverage": "Global, 1880 to 2026",
+ "format": "CSV",
+ "license": "US public domain",
+ "url": "https://sahillab.com/strata-dynamo/dataset/global-temperature/",
+ "downloadUrl": "https://sahillab.com/strata-dynamo/data/temperature_annual.csv",
+ "updated": "2026-12-29",
+ "updatePolicy": "Checked daily by StrataDynamo",
+ "version": "1.0",
+ "relatedResearch": [
+  "SD-001"
+ ],
+ "kind": "Public data",
+ "caution": null,
+ "approved": true
+}

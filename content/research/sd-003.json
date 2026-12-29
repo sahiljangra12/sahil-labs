@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "SD-003",
+ "division": "strata-dynamo",
+ "title": "Counting imports reshuffles the emissions table",
+ "authors": [
+  "Sahil"
+ ],
+ "question": "How do territorial and consumption-based measures change international comparisons of CO₂ per person?",
+ "abstract": "Emissions can be counted where fuel is burned or where goods are used. Most countries in the study use more carbon than they make, and the ranking per person changes with the method. Neither count is the right one. They answer different questions.",
+ "finding": "76 of 97 countries use more CO₂ than they make.",
+ "method": "Every country with at least 5 million people and both measures in 2024: 97 countries that make 93% of the world’s fossil CO₂.",
+ "limitations": [
+  "Consumption figures are modelled from trade tables, and no interval is published per country.",
+  "Fossil and cement CO₂ only. Land use and other gases are left out.",
+  "Many small and low-income countries have no consumption figure."
+ ],
+ "domain": "Carbon accounting",
+ "topics": [
+  "carbon dioxide",
+  "trade",
+  "consumption emissions"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Rerun from published data by script",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "Global Carbon Budget, through Our World in Data",
+ "dataUrl": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/carbon.csv",
+ "codeUrl": "https://github.com/sahiljangra12/strata-dynamo/blob/main/research/run.py",
+ "resultsUrl": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/research/SD-003.json",
+ "url": "https://sahillab.com/strata-dynamo/research/sd-003/",
+ "license": "CC BY 4.0",
+ "approved": true,
+ "chart": "carbon"
+}

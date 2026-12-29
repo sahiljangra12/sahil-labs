@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "id": "AO-2026-001",
+ "division": "asankh-orbit",
+ "title": "Where people without electricity live now",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "How has access to electricity changed since 2000, and where do people without it live?",
+ "abstract": "The number of people without electricity has more than halved since 2000. South Asia nearly closed its gap. In sub-Saharan Africa the share with access more than doubled, but population grew faster than connections, so more people there live without electricity than in 2000.",
+ "finding": "The number of people without electricity fell from 1,329 to 629 million between 2000 and 2024. In sub-Saharan Africa it rose.",
+ "method": "For 211 economies with a value in every year from 2000 to 2024, the number without access is the share without access times the population. Regions are sums over their economies.",
+ "limitations": [
+  "Many yearly values are model estimates that fill the years between household surveys.",
+  "Access means a connection. It says nothing about hours of supply, outages or cost.",
+  "Small solar kits may or may not be counted, depending on the survey."
+ ],
+ "domain": "Energy and infrastructure",
+ "topics": [
+  "electricity",
+  "energy access",
+  "population",
+  "sub-Saharan Africa"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Rerun from frozen data by two separate programs",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "World Bank, World Development Indicators",
+ "dataUrl": "https://github.com/sahiljangra12/asankh-orbit/blob/main/research/investigations/AO-2026-001/data.csv.gz",
+ "codeUrl": "https://github.com/sahiljangra12/asankh-orbit/blob/main/research/investigations/AO-2026-001/analyze.py",
+ "resultsUrl": "https://github.com/sahiljangra12/asankh-orbit/blob/main/research/investigations/AO-2026-001/results.json",
+ "url": "https://sahillab.com/asankh-orbit/research/AO-2026-001/",
+ "license": "CC BY 4.0",
+ "approved": true,
+ "chart": "electricity"
+}

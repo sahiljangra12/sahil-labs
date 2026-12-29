@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "theorem-notebooks",
+ "division": "theorem-drive",
+ "title": "Open notebooks",
+ "kind": "Notebooks",
+ "description": "Twelve executed notebooks in Python, each repeated in R.",
+ "url": "https://sahillab.com/theorem-drive/notebooks/",
+ "level": "Advanced",
+ "updated": "2026-12-29",
+ "approved": true
+}

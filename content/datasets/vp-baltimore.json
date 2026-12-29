@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "id": "vp-baltimore",
+ "division": "vital-parallax",
+ "title": "Baltimore health access by census tract",
+ "description": "Insurance, vehicles, shortage areas and distance to care by tract, with survey margins of error.",
+ "source": "US Census Bureau, CDC, HRSA and CMS",
+ "sourceUrl": "https://www.census.gov/programs-surveys/acs",
+ "coverage": "Baltimore and Maryland, 2020 to 2026 releases",
+ "format": "CSV and JSON",
+ "license": "US public domain",
+ "url": "https://sahillab.com/vital-parallax/dataset/baltimore/",
+ "downloadUrl": null,
+ "updated": "2026-12-29",
+ "updatePolicy": "Checked by VitalParallax",
+ "version": "1.0",
+ "relatedResearch": [
+  "VP-2026-004"
+ ],
+ "kind": "Public data",
+ "caution": "Area values describe places, never a person or household.",
+ "approved": true
+}

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "id": "tensorignition-engine",
+ "division": "tensor-ignition",
+ "title": "TensorIgnition engine",
+ "description": "Statistics, simple models and small neural networks in plain TypeScript, without dependencies on the page.",
+ "license": "MIT",
+ "version": "0.1.0",
+ "language": "TypeScript",
+ "url": "https://sahillab.com/tensor-ignition/",
+ "repository": "https://github.com/sahiljangra12/tensor-ignition",
+ "reproduce": [
+  "make setup",
+  "make reproduce EXPERIMENT=TI-2026-001"
+ ],
+ "citation": true,
+ "maker": "Sahil Labs division",
+ "updated": "2026-12-29",
+ "approved": true
+}

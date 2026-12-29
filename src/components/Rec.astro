@@ -1,0 +1,8 @@
+---
+/** One research record in a list. */
+import { day, nb, u, slug, type Research } from '../lib/data';
+import Lab from './Lab.astro';
+const { r, h = 'h3' } = Astro.props as { r: Research; h?: 'h2' | 'h3' }; const H = h;
+---
+<li class="rec" id={slug(r.id)}><div><H class="t3"><a href={u(`/research/${slug(r.id)}/`)}>{nb(r.title)}</a></H><p>{nb(r.finding)}</p></div><div class="side"><div><Lab id={r.division} /></div><div>{r.domain}. {r.type}</div><div>{day(r.date)}</div></div></li>
+<style>.t3 { font-size: 1.28rem; line-height: 1.3; font-stretch: 106%; letter-spacing: -.006em; }</style>

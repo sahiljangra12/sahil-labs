@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "id": "naad-forge",
+ "order": 8,
+ "name": "NaadForge",
+ "category": "Scientific media and storytelling",
+ "tagline": "Engineering the art of storytelling.",
+ "summary": "Makes films and visual stories that show the evidence behind every claim.",
+ "mission": "NaadForge turns checked research into films, interactive pictures and articles. While a film plays, marks on the timeline show each claim, and opening one shows its source, calculation and limits. The site cannot be built if a published number does not match its raw data.",
+ "role": "It carries the work of the other labs to people who would never open a dataset.",
+ "areas": [
+  "Scientific documentaries",
+  "Short science videos",
+  "Visual journalism",
+  "Mathematical animation",
+  "Research communication",
+  "Interactive storytelling",
+  "Educational media"
+ ],
+ "capabilities": [
+  "Three short films and one longer film, all captioned",
+  "Six interactive visuals",
+  "Two data stories",
+  "Summaries of published studies by other researchers"
+ ],
+ "related": [
+  "bodh-foundry",
+  "strata-dynamo",
+  "theorem-drive"
+ ],
+ "accent": {
+  "dark": "#FF7A45",
+  "light": "#B53A0A"
+ },
+ "url": "https://sahillab.com/naad-forge/",
+ "repository": "https://github.com/sahiljangra12/naad-forge",
+ "links": [
+  {
+   "label": "Films",
+   "url": "https://sahillab.com/naad-forge/originals/"
+  },
+  {
+   "label": "Interactive visuals",
+   "url": "https://sahillab.com/naad-forge/visuals/"
+  },
+  {
+   "label": "Stories",
+   "url": "https://sahillab.com/naad-forge/stories/"
+  }
+ ],
+ "status": "Operational",
+ "founded": "2026-12-29",
+ "approved": true
+}

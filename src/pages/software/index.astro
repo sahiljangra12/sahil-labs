@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Row from '../../components/Row.astro'; import { software, u } from '../../lib/data';
+---
+<Base title="Research software" description="Public research software from Sahil Labs, with licenses, versions and the commands that rerun it." path="/software/">
+  <Head title="Research software" lead="The engines, pipelines and tools behind the labs. The code is public, so a result can be traced to the line that made it." />
+  <section class="wrap" style="padding-bottom:var(--sec)" aria-label="Software"><ul class="recs">{software.map((s) => <Row title={s.title} href={u(`/software/${s.id}/`)} text={s.description} lab={s.division} side={[s.language, `License: ${s.license}`, s.maker]} />)}</ul></section>
+</Base>

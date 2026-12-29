@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "proof-library",
+ "division": "proof-gravity",
+ "title": "Library of research methods",
+ "kind": "Reference",
+ "description": "Short articles on p-values, intervals, reporting and transparency.",
+ "url": "https://sahillab.com/proof-gravity/library/",
+ "level": "Beginner",
+ "updated": "2026-12-29",
+ "approved": true
+}

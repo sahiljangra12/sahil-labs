@@ -1,0 +1,89 @@
+name: Scheduled checks
+# Two runs a day in New York time, daylight saving included. The morning run does the work planned for 5 to 8 AM in one go.
+# It never publishes new research: finds go to data/review/queue.json and wait for a person.
+on:
+  schedule:
+    - { cron: "41 4 * * *", timezone: America/New_York }
+    - { cron: "41 17 * * *", timezone: America/New_York }
+  workflow_dispatch:
+    inputs:
+      task: { description: "What to run", type: choice, options: [morning, evening, weekly-directory, corrections, quality, health-report, monthly], default: morning }
+permissions: { contents: read }
+concurrency: { group: operations, cancel-in-progress: false }
+defaults: { run: { shell: bash } }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs: { tasks: "${{ steps.p.outputs.tasks }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: p
+        run: python3 -m scripts.synchronization.plan "${{ inputs.task }}" "${{ github.event.schedule }}" >> "$GITHUB_OUTPUT"
+  morning:
+    needs: plan
+    if: contains(needs.plan.outputs.tasks, 'morning') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: write, actions: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements.txt }
+      - run: pip install -q -r requirements.txt
+      - name: Read the labs, recompute the numbers, keep the last good state on failure
+        id: sync
+        run: python3 -m scripts.synchronization.sync --write --report report.json
+        continue-on-error: true
+      - name: Citations
+        id: cite
+        run: python3 -m scripts.verification.citations
+        continue-on-error: true
+      - name: Publication gate
+        run: python3 -m scripts.validation.content
+      - name: Save approved changes and publish only if something changed
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "Nothing changed. No release."; exit 0; fi
+          git config user.name "sahil-labs automation"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Daily check: update public status and evidence" && git pull -q --rebase origin main && git push -q origin HEAD:main
+          if git diff --name-only HEAD~1 | grep -qE '^data/(approved|snapshots/divisions)'; then gh workflow run site.yml --ref main; else echo "Only the internal queue changed. No release."; fi
+      - name: Summary
+        if: always()
+        run: python3 -m scripts.synchronization.summary report.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Report failures
+        if: steps.sync.outcome == 'failure' || steps.cite.outcome == 'failure'
+        run: echo "::error::A check failed. The last approved content stays online. See the summary."; exit 1
+  checks:
+    needs: plan
+    if: contains(needs.plan.outputs.tasks, 'site')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements.txt }
+      - run: npm ci --no-audit --no-fund && pip install -q -r requirements.txt && npm run build
+      - name: Links, assets and freshness
+        if: contains(needs.plan.outputs.tasks, 'evening')
+        run: python3 -m scripts.validation.links --report links.json && node scripts/live-check.mjs https://sahillab.com/sahil-labs/ && python3 -m scripts.validation.freshness
+      - name: Weekly review of the research directory
+        if: always() && contains(needs.plan.outputs.tasks, 'weekly-directory')
+        run: python3 -m scripts.synchronization.sync | tee report.json; python3 -m scripts.synchronization.summary report.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Corrections and retractions
+        if: always() && contains(needs.plan.outputs.tasks, 'corrections')
+        run: python3 -m scripts.verification.citations
+      - name: Accessibility, speed and dependencies
+        if: always() && contains(needs.plan.outputs.tasks, 'quality')
+        run: npx playwright install --with-deps chromium && npx playwright test a11y && node scripts/lighthouse.mjs; npm audit --omit=dev || echo "::warning::npm audit reports known problems in build tools"
+      - name: Health report
+        if: always() && (contains(needs.plan.outputs.tasks, 'health-report') || contains(needs.plan.outputs.tasks, 'monthly'))
+        run: python3 -m scripts.validation.divisions; npm run -s validate; npm run -s science; python3 -m scripts.validation.freshness
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ !cancelled() }}
+        with: { name: checks, path: "links.json\nreport.json\n.cache/lh/summary.json", retention-days: 30, if-no-files-found: ignore }

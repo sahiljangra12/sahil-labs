@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "one-dataset-six-tools",
+ "division": "bodh-foundry",
+ "title": "One dataset, six tools",
+ "kind": "Comparison",
+ "description": "The same question answered in Python, R, SQL, Excel, Stata and SPSS.",
+ "url": "https://sahillab.com/bodh-foundry/one-dataset-six-tools/",
+ "level": "Intermediate",
+ "updated": "2026-12-29",
+ "approved": true
+}

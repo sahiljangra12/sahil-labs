@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Filter from '../../components/Filter.astro'; import Lab from '../../components/Lab.astro';
+import { day, nb, discoveries, divisions, research, slug, u } from '../../lib/data';
+type Item = { id: string; href: string; title: string; text: string; division: string; domain: string; year: string; status: string; type: string; data: string; code: string; repro: string; authors: string[]; date: string; ext: boolean; words: string; pub?: string };
+const own: Item[] = research.map((r) => ({ id: r.id, href: u(`/research/${slug(r.id)}/`), title: r.title, text: r.finding, division: r.division, domain: r.domain, year: r.date.slice(0, 4), status: r.status, type: r.type, data: 'yes', code: 'yes', repro: r.reproducibility, authors: r.authors, date: r.date, ext: false, words: [r.id, ...r.topics, r.question].join(' ') }));
+const ext: Item[] = discoveries.map((d) => ({ id: d.id, href: u(`/discoveries/${d.id}/`), title: d.title, text: d.summary, division: '', domain: d.domain, year: d.date.slice(0, 4), status: 'Published by others', type: 'External research summary', data: 'no', code: 'no', repro: 'Not checked by us', authors: d.authors, date: d.date, ext: true, words: d.publisher, pub: d.publisher }));
+const all = [...own, ...ext], uniq = (f: (i: Item) => string | string[]) => [...new Set(all.flatMap(f))].filter(Boolean).sort().map((x) => [x, x] as [string, string]), yn: [string, string][] = [['yes', 'Available'], ['no', 'Not listed']];
+const F = (i: Item) => JSON.stringify({ division: i.division, domain: i.domain, year: i.year, status: i.status, type: i.type, data: i.data, code: i.code, repro: i.repro, author: i.authors, origin: i.ext ? 'external' : 'own' });
+---
+<Base title="Research directory" description="Every public study by the eight labs of Sahil Labs, with method, data, code and limits, plus summaries of work by other researchers, clearly marked." path="/research/">
+  <Head title="Research directory" lead="Our own studies, and a few by other researchers that we have read closely. The two are always labelled apart." />
+  <section class="wrap" style="padding-bottom:var(--sec)" aria-label="Studies">
+    <Filter target="rlist" noun="records" main={[{ key: 'origin', label: 'Whose work', options: [['own', 'Sahil Labs'], ['external', 'Other researchers']] }, { key: 'division', label: 'Lab', options: divisions.filter((d) => own.some((r) => r.division === d.id)).map((d) => [d.id, d.name]) }, { key: 'domain', label: 'Domain', options: uniq((i) => i.domain) }]}
+      more={[{ key: 'type', label: 'Type', options: uniq((i) => i.type) }, { key: 'status', label: 'Status', options: uniq((i) => i.status) }, { key: 'year', label: 'Year', options: uniq((i) => i.year).reverse() }, { key: 'data', label: 'Data', options: yn }, { key: 'code', label: 'Code', options: yn }, { key: 'repro', label: 'Reproducibility', options: uniq((i) => i.repro) }, { key: 'author', label: 'Author', options: uniq((i) => i.authors) }]} />
+    <ul class="recs" id="rlist">{all.map((i) => <li class="rec" id={slug(i.id)} data-f={F(i)} data-words={i.words}><div><h2 class="t2"><a href={i.href}>{nb(i.title)}</a></h2><p>{nb(i.text)}</p></div><div class="side">{i.ext ? <div><span class="tag ext">Not our work</span></div> : <div><Lab id={i.division} /></div>}<div>{i.domain}. {i.ext ? i.pub : i.type}</div><div>{i.ext ? i.year : day(i.date)}</div></div></li>)}</ul>
+    <p class="note" style="margin-top:36px">No study by Sahil Labs has been peer reviewed. Each one was calculated twice or rerun from published files, and says so on its page. <a href={u('/scientific-integrity/')}>How we check our work</a></p>
+  </section>
+</Base>
+<style>.t2 { font-size: 1.28rem; line-height: 1.3; font-stretch: 106%; letter-spacing: -.006em; } .t2 a { color: var(--ink); text-decoration: none; } .t2 a:hover { text-decoration: underline; }</style>

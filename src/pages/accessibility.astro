@@ -1,0 +1,10 @@
+---
+import Text from '../layouts/Text.astro'; import { u } from '../lib/data';
+---
+<Text title="Accessibility" path="/accessibility/" description="How Sahil Labs is built for keyboard, screen reader, zoom and reduced motion users, and how to report a barrier." lead="We aim for WCAG 2.2 level AA. If something gets in your way, we want to know.">
+  <h2>What we do</h2><ul><li>Everything works from the keyboard, with a visible focus outline.</li><li>Text and controls meet AA contrast in the dark and light appearance.</li><li>If your device asks for less motion, the opening animation is skipped and the structure on the home page stays still.</li><li>Every chart has a text description and a table with the same numbers. Charts can also be read with the arrow keys.</li><li>Pages reflow at 320 pixels wide and at 400% zoom.</li></ul>
+  <h2>Keyboard shortcuts</h2><ul><li><strong>/</strong> or <strong>Ctrl K</strong> (<strong>Command K</strong> on a Mac) opens search.</li><li><strong>Escape</strong> closes menus and dialogs, and skips the opening animation.</li><li><strong>Left</strong> and <strong>Right</strong> move through the values of a chart in focus.</li></ul>
+  <h2>How it is tested</h2><p>Every page is checked with axe-core before release, in both appearances. Keyboard paths are tested in Chromium, Firefox and WebKit.</p>
+  <h2>Known gaps</h2><ul><li>The site has not yet been tested by people who use screen readers every day.</li><li>On the world map, single countries cannot be reached with the keyboard. The table below it has every value.</li><li>The labs’ own websites and older projects are tested separately and may differ.</li></ul>
+  <h2>Report a barrier</h2><p>Tell us the page and what happened. <a href={u('/contact/')}>Contact us</a></p>
+</Text>

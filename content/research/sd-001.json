@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "SD-001",
+ "division": "strata-dynamo",
+ "title": "Averaging every map pixel equally exaggerates global warming",
+ "authors": [
+  "Sahil"
+ ],
+ "question": "What goes wrong if you average a global temperature map without weighting by area?",
+ "abstract": "A world map stretched to a rectangle gives the poles far too many pixels. Counting each one equally overstates recent warming, because the Arctic is warming fastest. Weighted by area, the same grid matches NASA’s published figure.",
+ "finding": "Counting every map pixel equally gives 1.50 °C for 2025. NASA’s figure is 1.18 °C.",
+ "method": "The monthly GISTEMP grid, averaged for each year twice: once weighted by the cosine of latitude and once unweighted. Trends allow for year-to-year persistence.",
+ "limitations": [
+  "One dataset. NOAA, the Hadley Centre and Berkeley Earth are not compared here.",
+  "The interval leaves out measurement uncertainty, about 0.05 °C for recent years.",
+  "1880–1900 is not the usual pre-industrial baseline."
+ ],
+ "domain": "Climate",
+ "topics": [
+  "global temperature",
+  "area weighting",
+  "GISTEMP"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Rerun from published data by script",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "NASA GISS Surface Temperature Analysis (GISTEMP v4)",
+ "dataUrl": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/temperature_annual.csv",
+ "codeUrl": "https://github.com/sahiljangra12/strata-dynamo/blob/main/research/run.py",
+ "resultsUrl": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/research/SD-001.json",
+ "url": "https://sahillab.com/strata-dynamo/research/sd-001/",
+ "license": "US public domain",
+ "approved": true,
+ "chart": "temperature"
+}

@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import font from '../assets/fonts/mona-sans.woff2?url';
+import { abs, divisions, u } from '../lib/data';
+import Logo from '../components/Logo.astro';
+import LabLogo from '../components/LabLogo.astro';
+interface Props { title: string; description: string; path: string; type?: 'website' | 'article'; ld?: object[]; crumbs?: [string, string][]; image?: string; noindex?: boolean; intro?: boolean }
+const { title, description, path, type = 'website', ld = [], crumbs = [], image = '/og.png', noindex = false, intro = false } = Astro.props;
+const full = path === '/' ? title : `${title} | Sahil Labs`;
+const canonical = abs(path);
+const graph = [...ld, ...(crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs, [title, path]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(p!) })) }] : [])];
+const discover = [['/discoveries/', 'Latest research', 'Our studies, and work by others we have read'], ['/intelligence/', 'Charts and dashboards', 'Interactive data with sources and limits'], ['/learn/', 'Learn', 'Courses, laboratories and notebooks'], ['/films/', 'Films', 'Films, visuals and data stories'], ['/calendar/', 'Research calendar', 'Released work and planned studies']];
+const active = (p: string) => (path.startsWith(p) ? { 'aria-current': (path === p ? 'page' : 'true') as 'page' | 'true' } : {});
+const foot: [string, [string, string][]][] = [
+  ['Research', [['/research/', 'Research directory'], ['/publications/', 'Publications'], ['/discoveries/', 'Discoveries'], ['/intelligence/', 'Charts and dashboards'], ['/calendar/', 'Calendar']]],
+  ['Open science', [['/open-science/', 'Open science center'], ['/datasets/', 'Datasets'], ['/software/', 'Software'], ['/learn/', 'Learn'], ['/films/', 'Films']]],
+  ['Sahil Labs', [['/about/', 'About'], ['/founder/', 'Founder'], ['/methodology/', 'Methodology'], ['/scientific-integrity/', 'Scientific integrity'], ['/corrections/', 'Corrections'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy'], ['/accessibility/', 'Accessibility']]],
+];
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{full}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta name="theme-color" content="#05070A" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta property="og:type" content={type} /><meta property="og:site_name" content="Sahil Labs" /><meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={abs(image)} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Sahil Labs. Research. Intelligence. Discovery." />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={full} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={abs(image)} />
+<link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" /><link rel="icon" href={u('/favicon-48.png')} sizes="48x48" /><link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} /><link rel="manifest" href={u('/site.webmanifest')} />
+<link rel="alternate" type="application/rss+xml" title="Sahil Labs research" href={u('/feed.xml')} /><link rel="alternate" type="application/atom+xml" title="Sahil Labs research" href={u('/atom.xml')} />
+<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+<script is:inline>(function(){var d=document.documentElement;try{var t=localStorage.getItem('sl-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}d.classList.add('js')})()</script>
+{intro && <script is:inline>(function(){var d=document.documentElement,s;try{s=sessionStorage.getItem('sl-intro')}catch(e){s='1'}if(!s&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro')})()</script>}
+{graph.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />}
+</head>
+<body data-base={u('/')}>
+<a class="skip" href="#main">Skip to content</a>
+<slot name="before" />
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href={u('/')} aria-label="Sahil Labs, home"><Logo /></a>
+    <nav class="nav" aria-label="Main">
+      <a href={u('/research/')} {...active('/research/')}>Research</a>
+      <details name="nav" data-active={path.startsWith('/labs/') || undefined}>
+        <summary>Our labs <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></summary>
+        <div class="menu labs">{divisions.map((d) => <a href={u(`/labs/${d.id}/`)} {...active(`/labs/${d.id}/`)}><LabLogo id={d.id} /><span><b>{d.name}</b>{d.category}</span></a>)}<a class="all" href={u('/labs/')}>See all labs</a></div>
+      </details>
+      <a href={u('/open-science/')} {...active('/open-science/')}>Open science</a>
+      <details name="nav" data-active={discover.some(([p]) => path.startsWith(p!)) || undefined}>
+        <summary>Discover <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></summary>
+        <div class="menu disc">{discover.map(([p, n, t]) => <a href={u(p)} {...active(p!)}><b>{n}</b><span>{t}</span></a>)}</div>
+      </details>
+      <a href={u('/about/')} {...active('/about/')}>About</a>
+    </nav>
+    <a class="icon" href={u('/search/')} data-find aria-label="Search" title="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M16.5 16.5L21 21" /></svg></a>
+    <button class="icon" type="button" data-theme-toggle aria-label="Switch to light appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5" /></svg></button>
+    <button class="icon burger" type="button" data-drawer aria-label="Open menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
+  </div>
+</header>
+<dialog id="drawer" aria-label="Menu">
+  <div class="top"><a class="brand" href={u('/')} aria-label="Sahil Labs, home"><Logo /></a><button class="icon" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+  <nav aria-label="Mobile">
+    <a href={u('/research/')}>Research</a><a href={u('/publications/')}>Publications</a><a href={u('/open-science/')}>Open science</a><a href={u('/about/')}>About</a><a href={u('/search/')}>Search</a>
+    <h2>Our labs</h2>{divisions.map((d) => <a href={u(`/labs/${d.id}/`)}><LabLogo id={d.id} size={28} />{d.name}</a>)}
+    <h2>Discover</h2>{discover.map(([p, n]) => <a href={u(p)}>{n}</a>)}
+  </nav>
+</dialog>
+{crumbs.length > 0 && <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href={u('/')}>Home</a></li>{crumbs.map(([n, p]) => <li><a href={u(p)}>{n}</a></li>)}</ol></nav>}
+<main id="main" tabindex="-1"><slot /></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div class="who"><a class="brand mark" href={u('/')} aria-label="Sahil Labs, home"><Logo /></a><p class="small" style="margin-top:14px;max-width:34ch">Research. Intelligence. Discovery.<br />An independent research initiative founded by Sahil.</p>
+        <ul class="tags" style="margin-top:20px"><li><a class="btn sm" href="https://github.com/sahiljangra12" rel="noopener me">GitHub</a></li><li><a class="btn sm" href="https://www.linkedin.com/in/sahil-j-3b5322261/" rel="noopener me">LinkedIn</a></li><li><a class="btn sm" href="https://www.instagram.com/research.sahil/" rel="noopener me">Instagram</a></li></ul></div>
+      <div><h2>Our labs</h2><ul>{divisions.map((d) => <li><a href={u(`/labs/${d.id}/`)}>{d.name}</a></li>)}</ul></div>
+      {foot.map(([h, l]) => <div><h2>{h}</h2><ul>{l.map(([p, n]) => <li><a href={u(p)}>{n}</a></li>)}</ul></div>)}
+    </div>
+    <p class="base"><span>Studies here are not peer reviewed unless a page says so.</span><span>Not affiliated with or endorsed by any university or agency.</span><a href={u('/feed.xml')}>RSS</a><a href="https://sahillab.com/">Sahil Lab</a></p>
+  </div>
+</footer>
+<dialog class="find" id="find" aria-label="Search Sahil Labs">
+  <form action={u('/search/')} role="search"><label class="sr" for="find-q">Search research, labs, datasets, films and more</label><input id="find-q" name="q" type="search" placeholder="Search research, labs, data" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="find-hits" aria-autocomplete="list" /><button class="icon" type="button" data-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></form>
+  <div class="hits" id="find-hits" role="listbox" aria-label="Suggestions"></div><p class="sr" role="status" id="find-n"></p>
+</dialog>
+<script>import '../scripts/shell';</script>
+</body>
+</html>

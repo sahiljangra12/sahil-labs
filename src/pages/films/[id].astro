@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'; import Lab from '../../components/Lab.astro'; import { abs, day, isUp, media, mins, u, type Media } from '../../lib/data';
+export const getStaticPaths = () => media.map((m) => ({ params: { id: m.id }, props: { m } }));
+const { m } = Astro.props as { m: Media }; const verb = m.poster ? 'Watch on NaadForge' : m.kind === 'Story' ? 'Read on NaadForge' : 'Open on NaadForge', more = media.filter((x) => x.id !== m.id && x.kind === m.kind).slice(0, 4);
+---
+<Base title={m.title} description={m.description} path={`/films/${m.id}/`} crumbs={[['Films', '/films/']]} ld={m.poster ? [{ '@type': 'VideoObject', name: m.title, description: m.description, thumbnailUrl: abs(`/images/films/${m.poster}.webp`), uploadDate: m.date, duration: `PT${m.seconds}S`, url: m.url, contentUrl: `https://sahillab.com/naad-forge/media/${m.poster}/landscape-720p.mp4` }] : []}>
+  <header class="phead wrap"><Lab id="naad-forge" /><h1 class="long" style="margin-top:14px">{m.title}</h1><p class="lead">{m.description}</p><div class="row">{isUp('naad-forge') && <a class="btn main" href={m.url}>{verb}</a>}</div></header>
+  <div class="wrap two" style="padding-bottom:var(--sec)"><div>{m.poster && <a href={m.url} tabindex="-1" aria-hidden="true"><img class="still" src={u(`/images/films/${m.poster}.webp`)} width="1200" height="676" alt="" /></a>}{more.length > 0 && <><h2 style="margin:44px 0 16px;font-size:1.6rem">More like this</h2><ul class="ticks">{more.map((x) => <li><a href={u(`/films/${x.id}/`)}>{x.title}</a>. {x.description}</li>)}</ul></>}</div>
+    <aside><h2 style="font-size:1.5rem;margin-bottom:18px">Details</h2><dl class="facts"><dt>Kind</dt><dd>{m.kind}</dd>{m.seconds && <><dt>Length</dt><dd>{mins(m.seconds)}</dd><dt>Captions</dt><dd>English, with a transcript</dd></>}<dt>Topic</dt><dd>{m.topic}</dd><dt>Published</dt><dd>{day(m.date)}</dd><dt>License</dt><dd>{m.license}</dd>{m.sources.length > 0 && <><dt>Sources</dt><dd>{m.sources.join('; ')}</dd></>}</dl></aside></div>
+</Base>
+<style>.still { width: 100%; border-radius: 20px; border: 1px solid var(--line); }</style>

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "three-ways-to-be-misled",
+ "division": "naad-forge",
+ "title": "Three Ways to Be Misled",
+ "kind": "Film",
+ "description": "An average, an interval and a chart. Each one is correct, and each one can still fool you.",
+ "url": "https://sahillab.com/naad-forge/originals/three-ways-to-be-misled/",
+ "seconds": 177,
+ "poster": "three-ways-to-be-misled",
+ "sources": [
+  "Old Faithful eruption record",
+  "Hoekstra and colleagues, 2014",
+  "NASA GISTEMP v4"
+ ],
+ "topic": "Statistics",
+ "captions": true,
+ "date": "2026-12-29",
+ "license": "CC BY 4.0",
+ "approved": true
+}

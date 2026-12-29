@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "VP-2026-005",
+ "division": "vital-parallax",
+ "title": "The health data the world does not have",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "How do missing observations affect international health comparisons?",
+ "abstract": "World health maps look complete because models fill the gaps. Indicators that must be measured have a recent value for only about 38% of countries, and leaving the others out would make the world look safer than it is.",
+ "finding": "Measured indicators have a recent value for about 38% of countries. Modelled ones reach nearly every country.",
+ "method": "194 countries and 14 indicators, 4 modelled and 10 measured. A country counts as covered if it has at least one value from 2021 to 2025.",
+ "limitations": [
+  "The indicators were chosen by this project. Another list would give other averages.",
+  "“Modelled” and “measured” are simple labels. Many series mix both.",
+  "The maternal mortality values are themselves modelled."
+ ],
+ "domain": "Data quality",
+ "topics": [
+  "missing data",
+  "global health"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Expert review pending",
+ "reproducibility": "Rerun from frozen data by two separate programs",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "World Bank and World Health Organization",
+ "dataUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-005/data.csv.gz",
+ "codeUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-005/analyze.py",
+ "resultsUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-005/results.json",
+ "url": "https://sahillab.com/vital-parallax/research/VP-2026-005/",
+ "license": "CC BY 4.0",
+ "approved": true
+}

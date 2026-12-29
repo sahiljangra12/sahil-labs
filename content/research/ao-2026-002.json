@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "AO-2026-002",
+ "division": "asankh-orbit",
+ "title": "Richer countries live longer, but growth alone does not explain the gains",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "How does average income relate to life expectancy across countries?",
+ "abstract": "Across 197 economies, higher income goes with longer life, and each doubling matters about as much as the last. Yet countries that grew faster since 1990 did not clearly gain more years, and the same income now goes with a longer life than it did then.",
+ "finding": "Twice the income goes with about 3.7 more years of life across countries. Faster growth since 1990 did not clearly bring more years.",
+ "method": "Life expectancy in 2023 is set against the logarithm of GDP per person at purchasing power parity, by least squares with robust standard errors. Each economy counts once.",
+ "limitations": [
+  "Life expectancy is modelled in countries without full death registration, and some models use income as an input.",
+  "Neighboring countries share conditions, so the true uncertainty is larger than the intervals suggest.",
+  "National averages hide differences inside countries."
+ ],
+ "domain": "Development and health",
+ "topics": [
+  "income",
+  "life expectancy",
+  "economic growth"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Rerun from frozen data by two separate programs",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "World Bank, World Development Indicators",
+ "dataUrl": "https://github.com/sahiljangra12/asankh-orbit/blob/main/research/investigations/AO-2026-002/data.csv.gz",
+ "codeUrl": "https://github.com/sahiljangra12/asankh-orbit/blob/main/research/investigations/AO-2026-002/analyze.py",
+ "resultsUrl": "https://github.com/sahiljangra12/asankh-orbit/blob/main/research/investigations/AO-2026-002/results.json",
+ "url": "https://sahillab.com/asankh-orbit/research/AO-2026-002/",
+ "license": "CC BY 4.0",
+ "approved": true,
+ "chart": "life-map"
+}

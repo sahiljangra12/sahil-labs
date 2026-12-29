@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro'; import LabLogo from '../../components/LabLogo.astro'; import Rec from '../../components/Rec.astro'; import Lab from '../../components/Lab.astro'; import Chart from '../../components/Chart.astro';
+import { abs, charts, dashboards, datasets, day, divisions, education, isUp, live, media, publications, research, slug, software, statusOf, u, type Division } from '../../lib/data';
+export const getStaticPaths = () => divisions.map((d) => ({ params: { id: d.id }, props: { d } }));
+const { d } = Astro.props as { d: Division }; const mine = <T extends { division: string }>(l: T[]) => l.filter((x) => x.division === d.id);
+const rs = mine(research), dt = mine(datasets), pb = mine(publications).filter((p) => p.type !== 'Research brief'), ed = mine(education), md = mine(media), sw = mine(software), db = mine(dashboards), up = isUp(d.id), ch = rs.find((r) => r.chart)?.chart, status = statusOf(d.id);
+---
+<Base title={d.name} description={`${d.name}, the ${d.category.toLowerCase()} division of Sahil Labs. ${d.summary}`} path={`/labs/${d.id}/`} crumbs={[['Labs', '/labs/']]} ld={[{ '@type': 'Organization', name: d.name, url: d.url, description: d.summary, parentOrganization: { '@id': abs('/#org'), '@type': 'Organization', name: 'Sahil Labs' } }]}>
+  <div class="tone" style={`--ad:${d.accent.dark};--al:${d.accent.light}`}>
+  <header class="wrap top"><div><LabLogo id={d.id} size={84} class="xl" /><h1>{d.name}</h1><p class="cat">{d.category}</p><p class="lead">{d.tagline}</p>
+      <div class="row">{up && <a class="btn main" href={d.url}>Visit {d.name}</a>}<a class="btn" href={d.repository}>Source code</a></div>
+      <p class="small mute st"><i class:list={['dot', up && 'ok']}></i>{status}. Checked {day(live.divisions[d.id]?.checked ?? live.checked)}{live.divisions[d.id]?.note ? `. ${live.divisions[d.id]!.note}` : ''}</p></div>
+    <a class="plate" href={up ? d.url : d.repository} tabindex="-1" aria-hidden="true"><img src={u(`/images/labs/${d.id}.webp`)} srcset={`${u(`/images/labs/${d.id}-640.webp`)} 640w, ${u(`/images/labs/${d.id}.webp`)} 1200w`} sizes="(max-width: 1023px) 92vw, 560px" width="1200" height="630" alt="" fetchpriority="high" /></a></header>
+  <div class="wrap two" style="padding-bottom:var(--sec)">
+    <div class="stack">
+      <section><h2>Mission</h2><p class="lead">{d.mission}</p></section>
+      <section><h2>What works today</h2><ul class="ticks">{d.capabilities.map((c) => <li>{c}</li>)}</ul>{up && <div class="row" style="margin-top:22px">{d.links.map((l) => <a class="btn sm" href={l.url}>{l.label}</a>)}</div>}</section>
+      {ch && <section><h2>From the research</h2><Chart c={charts[ch]!} /></section>}
+      {rs.length > 0 && <section><h2>Research</h2><ul class="recs">{rs.map((r) => <Rec r={r} />)}</ul><p style="margin-top:18px"><a href={u(`/research/?division=${d.id}`)}>See this lab in the research directory</a></p></section>}
+      {md.length > 0 && <section><h2>Films and visuals</h2><ul class="list">{md.map((m) => <li><a href={u(`/films/${m.id}/`)}>{m.title}</a><span>{m.kind}</span></li>)}</ul></section>}
+      {db.length > 0 && <section><h2>Dashboards</h2><ul class="list">{db.map((m) => <li><a href={m.url}>{m.title}</a><span>{m.maker === d.name ? m.updatePolicy : 'Independent Sahil Lab project'}</span></li>)}</ul></section>}
+      {ed.length > 0 && <section><h2>Learn</h2><ul class="list">{ed.map((m) => <li><a href={u(`/learn/${m.id}/`)}>{m.title}</a><span>{m.kind}</span></li>)}</ul></section>}
+      {dt.length > 0 && <section><h2>Datasets</h2><ul class="list">{dt.map((m) => <li><a href={u(`/datasets/${m.id}/`)}>{m.title}</a><span>{m.license}</span></li>)}</ul></section>}
+      {pb.length + sw.length > 0 && <section><h2>Publications and software</h2><ul class="list">{pb.map((p) => <li><a href={u(`/publications/${slug(p.id)}/`)}>{p.title}</a><span>{p.type}</span></li>)}{sw.filter((s) => !s.citation).map((s) => <li><a href={u(`/software/${s.id}/`)}>{s.title}</a><span>Software</span></li>)}</ul></section>}
+    </div>
+    <aside class="stack">
+      <section><h2>Subjects</h2><ul class="tags">{d.areas.map((a) => <li class="tag">{a}</li>)}</ul></section>
+      <section><h2>Its part in Sahil Labs</h2><p>{d.role}</p></section>
+      <section><h2>Related labs</h2><ul class="rel">{d.related.map((r) => <li><Lab id={r} /></li>)}</ul></section>
+    </aside>
+  </div></div>
+</Base>
+<style>
+  .tone { --acc: var(--ad); } :global([data-theme='light']) .tone { --acc: var(--al); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(28px, 5vw, 80px); align-items: center; padding-block: clamp(28px, 4vw, 56px) clamp(52px, 7vw, 96px); } .top :global(.xl) { width: 84px; height: 84px; margin-bottom: 22px; } .cat { font-size: 1.15rem; color: var(--acc); margin-top: 8px; font-weight: 560; } .top .lead { margin-top: 16px; } .top .row { margin-top: 28px; } .st { margin-top: 18px; display: flex; align-items: center; gap: 9px; } .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--mute); flex: none; } .dot.ok { background: var(--good); }
+  .plate img { width: 100%; border-radius: 22px; border: 1px solid var(--line2); }
+  .list li { display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; padding: 13px 0; border-bottom: 1px solid var(--line); } .list li:first-child { border-top: 1px solid var(--line); } .list a { color: var(--ink); font-weight: 560; } .list span { color: var(--mute); font-size: .94rem; } .rel li { padding: 8px 0; }
+  .stack :global(.rec) { grid-template-columns: 1fr; } .stack :global(.rec .side) { display: flex; flex-wrap: wrap; gap: 4px 18px; } .stack :global(.rec .side > * + *) { margin-top: 0; }
+  @media (max-width: 1023px) { .top { grid-template-columns: 1fr; } }
+</style>

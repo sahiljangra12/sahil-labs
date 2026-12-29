@@ -1,0 +1,71 @@
+{
+ "id": "leakage",
+ "record": "TI-2026-001",
+ "type": "bars",
+ "title": "How to score 94% on pure noise",
+ "unit": "percent accuracy",
+ "xLabel": "Random features to choose from",
+ "yLabel": "Cross-validated accuracy (%)",
+ "groups": [
+  "20",
+  "100",
+  "1,000",
+  "5,000"
+ ],
+ "series": [
+  {
+   "name": "Features chosen on all rows",
+   "values": [
+    51.3,
+    72.4,
+    88.3,
+    94.0
+   ],
+   "lo": [
+    50.2,
+    71.4,
+    87.7,
+    93.5
+   ],
+   "hi": [
+    52.4,
+    73.4,
+    89.0,
+    94.5
+   ]
+  },
+  {
+   "name": "Features chosen inside each fold",
+   "values": [
+    51.3,
+    49.5,
+    49.8,
+    50.1
+   ],
+   "lo": [
+    50.2,
+    48.3,
+    48.6,
+    48.9
+   ],
+   "hi": [
+    52.4,
+    50.7,
+    50.9,
+    51.4
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "y": 50,
+   "label": "True accuracy: 50%"
+  }
+ ],
+ "coverage": "Simulated. 200 data sets of 60 rows for each bar",
+ "source": "Simulation by TensorIgnition, study TI-2026-001",
+ "license": "CC BY 4.0",
+ "method": "Logistic regression on the 20 features most correlated with a random label, scored with 5-fold cross-validation.",
+ "limits": "One sample size, one model, one way of choosing. Larger samples shrink the effect.",
+ "uncertainty": "Whiskers are 95% intervals for the average over simulated data sets."
+}

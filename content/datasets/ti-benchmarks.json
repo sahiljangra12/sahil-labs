@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "ti-benchmarks",
+ "division": "tensor-ignition",
+ "title": "Benchmark questions",
+ "description": "130 questions in six suites on numbers, statistics, data, research, code and trust.",
+ "source": "Original work by TensorIgnition",
+ "sourceUrl": "https://github.com/sahiljangra12/tensor-ignition/tree/main/benchmarks",
+ "coverage": "Six suites",
+ "format": "JSON",
+ "license": "CC BY 4.0",
+ "url": "https://sahillab.com/tensor-ignition/benchmarks/",
+ "downloadUrl": null,
+ "updated": "2026-12-29",
+ "updatePolicy": "Fixed release",
+ "version": "1.0",
+ "relatedResearch": [],
+ "kind": "Benchmark",
+ "caution": "No AI model has been scored on it yet. Judgement questions still await human review.",
+ "approved": true
+}

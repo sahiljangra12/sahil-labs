@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "id": "simpsons-paradox",
+ "division": "naad-forge",
+ "title": "Experience Simpson’s Paradox",
+ "kind": "Interactive visual",
+ "description": "Berkeley’s 1973 admissions point one way overall and the other way in most departments.",
+ "url": "https://sahillab.com/naad-forge/visuals/simpsons-paradox/",
+ "seconds": null,
+ "poster": null,
+ "sources": [],
+ "topic": "Statistics",
+ "captions": false,
+ "date": "2026-12-29",
+ "license": "CC BY 4.0",
+ "approved": true
+}

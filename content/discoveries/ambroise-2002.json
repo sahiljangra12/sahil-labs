@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "ambroise-2002",
+ "title": "Selection bias in gene extraction on the basis of microarray gene-expression data",
+ "authors": [
+  "C. Ambroise",
+  "G. J. McLachlan"
+ ],
+ "moreAuthors": 0,
+ "institution": "CNRS, France, and others",
+ "publisher": "Proceedings of the National Academy of Sciences",
+ "date": "2002-04-30",
+ "domain": "Machine learning",
+ "evidence": "Peer-reviewed publication",
+ "doi": "10.1073/pnas.102102699",
+ "url": "https://doi.org/10.1073/pnas.102102699",
+ "pmid": "11983868",
+ "openAccess": "PMC124442",
+ "question": "Were near-perfect cancer classifiers as good as reported?",
+ "summary": "The authors reanalysed two published gene datasets. Once gene selection was repeated inside each validation step, the error rate was no longer zero. The paper is an early warning about what is now called data leakage.",
+ "limitations": [
+  "Two datasets, both from cancer research.",
+  "The remedy costs more computing."
+ ],
+ "access": "Abstract only",
+ "relatedResearch": [
+  "TI-2026-001"
+ ],
+ "coverage": null,
+ "origin": "External",
+ "checked": "2026-12-29",
+ "approved": true
+}

@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "sd-methane",
+ "division": "strata-dynamo",
+ "title": "Methane in the atmosphere",
+ "description": "Global monthly mean methane since 1983.",
+ "source": "NOAA Global Monitoring Laboratory",
+ "sourceUrl": "https://gml.noaa.gov/ccgg/trends_ch4/",
+ "coverage": "Global, 1983 to 2026",
+ "format": "CSV",
+ "license": "US public domain",
+ "url": "https://sahillab.com/strata-dynamo/dataset/methane/",
+ "downloadUrl": "https://sahillab.com/strata-dynamo/data/ch4_monthly.csv",
+ "updated": "2026-12-29",
+ "updatePolicy": "Checked daily by StrataDynamo",
+ "version": "1.0",
+ "relatedResearch": [],
+ "kind": "Public data",
+ "caution": null,
+ "approved": true
+}

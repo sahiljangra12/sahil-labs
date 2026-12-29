@@ -1,0 +1,4 @@
+import { charts, datasets, discoveries, divisions, education, media, publications, research, slug, software } from './data';
+/** Every public page. The sitemap and the tests both read this list. */
+export const routes = ['/', '/labs/', '/research/', '/discoveries/', '/intelligence/', '/publications/', '/open-science/', '/datasets/', '/software/', '/learn/', '/films/', '/calendar/', '/about/', '/founder/', '/methodology/', '/scientific-integrity/', '/corrections/', '/contact/', '/privacy/', '/accessibility/',
+  ...divisions.map((d) => `/labs/${d.id}/`), ...research.map((r) => `/research/${slug(r.id)}/`), ...discoveries.map((d) => `/discoveries/${d.id}/`), ...Object.keys(charts).map((c) => `/intelligence/${c}/`), ...publications.map((p) => `/publications/${slug(p.id)}/`), ...datasets.map((d) => `/datasets/${d.id}/`), ...software.map((s) => `/software/${s.id}/`), ...education.map((e) => `/learn/${e.id}/`), ...media.map((m) => `/films/${m.id}/`)];

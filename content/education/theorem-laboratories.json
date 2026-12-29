@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "theorem-laboratories",
+ "division": "theorem-drive",
+ "title": "Mathematics laboratories",
+ "kind": "Interactive labs",
+ "description": "Eleven laboratories where you change the assumptions and watch a result hold or fail.",
+ "url": "https://sahillab.com/theorem-drive/laboratories/",
+ "level": "Intermediate",
+ "updated": "2026-12-29",
+ "approved": true
+}

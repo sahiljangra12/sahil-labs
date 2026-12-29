@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Chart from '../../components/Chart.astro'; import Row from '../../components/Row.astro';
+import { charts, dashboards } from '../../lib/data';
+const order = ['life-map', 'electricity', 'temperature', 'aging', 'zoning', 'flu', 'leakage', 'carbon', 'digits'];
+---
+<Base title="Charts and dashboards" description="Nine interactive charts with sources, units, limits and downloadable data, and verified links to live dashboards." path="/intelligence/">
+  <Head title="Charts and dashboards" lead="Nine charts you can read closely here, then live dashboards on their own sites. Every chart has its source, limits and numbers attached."><div class="row"><a class="btn" href="#dashboards">Go to the dashboards</a></div></Head>
+  <section class="wrap grid" aria-label="Charts">{order.map((id) => <Chart c={charts[id]!} h="h2" />)}</section>
+  <section class="wrap sec" id="dashboards" aria-labelledby="hd"><h2 id="hd">Live dashboards</h2><p class="lead" style="margin:14px 0 28px">These open on their own sites, run by our labs or by Sahil Lab as independent projects.</p><ul class="recs">{dashboards.map((d) => <Row title={d.title} href={d.url} text={d.description} side={[d.maker, `Source: ${d.source}`, d.updatePolicy]} />)}</ul></section>
+</Base>
+<style>.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; } .grid > :global(:first-child) { grid-column: 1 / -1; } @media (max-width: 1023px) { .grid { grid-template-columns: minmax(0, 1fr); } }</style>

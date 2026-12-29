@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "bodh-labs",
+ "division": "bodh-foundry",
+ "title": "Learning laboratories",
+ "kind": "Interactive labs",
+ "description": "30 experiments calculated live in the browser, with seeds and settings you can share.",
+ "url": "https://sahillab.com/bodh-foundry/laboratories/",
+ "level": "All levels",
+ "updated": "2026-12-29",
+ "approved": true
+}

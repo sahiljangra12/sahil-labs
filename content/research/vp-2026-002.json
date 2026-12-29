@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "VP-2026-002",
+ "division": "vital-parallax",
+ "title": "Why Japan has a higher death rate than Kenya",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "How does population aging change comparisons of the crude death rate?",
+ "abstract": "A crude death rate mixes two things: how risky life is and how old people are. In 87 economies life expectancy and the crude death rate rose together, which sounds impossible until aging is taken into account.",
+ "finding": "Between 2000 and 2019, 87 of 217 economies saw life expectancy and the crude death rate rise together. Aging explains the contradiction.",
+ "method": "Rank correlations and a simple two-variable model for 217 countries and economies in 2024, and changes from 2000 to 2019. Stopping in 2019 keeps the pandemic out.",
+ "limitations": [
+  "Values are UN estimates, and rest on models where deaths are not fully registered.",
+  "The share aged 65 and over is a rough summary of an age structure.",
+  "Migration changes the age mix and can change who is counted."
+ ],
+ "domain": "Demography",
+ "topics": [
+  "aging",
+  "mortality",
+  "crude death rate"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Expert review pending",
+ "reproducibility": "Rerun from frozen data by two separate programs",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "World Bank, from UN World Population Prospects",
+ "dataUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-002/data.csv.gz",
+ "codeUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-002/analyze.py",
+ "resultsUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-002/results.json",
+ "url": "https://sahillab.com/vital-parallax/research/VP-2026-002/",
+ "license": "CC BY 4.0",
+ "approved": true,
+ "chart": "aging"
+}

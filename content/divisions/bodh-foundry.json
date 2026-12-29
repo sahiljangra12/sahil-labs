@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "id": "bodh-foundry",
+ "order": 7,
+ "name": "BodhFoundry",
+ "category": "Education and learning technologies",
+ "tagline": "Where human intelligence is forged.",
+ "summary": "Teaches data science, statistics and research with real data and live experiments.",
+ "mission": "BodhFoundry turns the work of the labs into lessons. Each one starts with a question, builds the formal idea, uses real data and names the common mistakes. Datawise, the earlier film course, stays independent and is linked from here. No outside expert has reviewed the lessons yet.",
+ "role": "It teaches the methods the other labs use, so readers can check the research for themselves.",
+ "areas": [
+  "Data science education",
+  "Statistics",
+  "Artificial intelligence",
+  "Research methodology",
+  "Programming",
+  "Mathematics",
+  "Interactive learning",
+  "Practical experimentation"
+ ],
+ "capabilities": [
+  "36 lessons in 14 schools",
+  "30 live laboratories",
+  "Python, R and SQL in the browser",
+  "Ten research projects and three capstones"
+ ],
+ "related": [
+  "theorem-drive",
+  "tensor-ignition",
+  "naad-forge"
+ ],
+ "accent": {
+  "dark": "#F2B84B",
+  "light": "#8F5E08"
+ },
+ "url": "https://sahillab.com/bodh-foundry/",
+ "repository": "https://github.com/sahiljangra12/bodh-foundry",
+ "links": [
+  {
+   "label": "Courses",
+   "url": "https://sahillab.com/bodh-foundry/courses/"
+  },
+  {
+   "label": "Laboratories",
+   "url": "https://sahillab.com/bodh-foundry/laboratories/"
+  },
+  {
+   "label": "Code playground",
+   "url": "https://sahillab.com/bodh-foundry/playground/"
+  }
+ ],
+ "status": "Operational",
+ "founded": "2026-12-29",
+ "approved": true
+}

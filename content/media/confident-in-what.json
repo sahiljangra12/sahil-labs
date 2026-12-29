@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "id": "confident-in-what",
+ "division": "naad-forge",
+ "title": "Confident in What?",
+ "kind": "Short film",
+ "description": "What the 95 percent in a confidence interval really describes.",
+ "url": "https://sahillab.com/naad-forge/shorts/confident-in-what/",
+ "seconds": 59,
+ "poster": "confident-in-what",
+ "sources": [
+  "Hoekstra and colleagues, 2014",
+  "NaadForge simulation"
+ ],
+ "topic": "Statistics",
+ "captions": true,
+ "date": "2026-12-29",
+ "license": "CC BY 4.0",
+ "approved": true
+}

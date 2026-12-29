@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "id": "trio-flu",
+ "division": "vital-parallax",
+ "title": "Trio flu forecast",
+ "description": "Weekly forecasts of US flu hospital admissions, submitted to the CDC FluSight challenge.",
+ "url": "https://sahillab.com/flu-forecast/",
+ "source": "CDC hospital admissions data",
+ "updatePolicy": "Weekly in flu season",
+ "maker": "Sahil Lab, independent project",
+ "checked": "2026-12-29",
+ "approved": true
+}

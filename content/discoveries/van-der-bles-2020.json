@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "van-der-bles-2020",
+ "title": "The effects of communicating uncertainty on public trust in facts and numbers",
+ "authors": [
+  "A. M. van der Bles",
+  "S. van der Linden",
+  "A. L. J. Freeman",
+  "D. J. Spiegelhalter"
+ ],
+ "moreAuthors": 0,
+ "institution": "University of Cambridge",
+ "publisher": "Proceedings of the National Academy of Sciences",
+ "date": "2020-03-23",
+ "domain": "Science communication",
+ "evidence": "Peer-reviewed publication",
+ "doi": "10.1073/pnas.1913678117",
+ "url": "https://doi.org/10.1073/pnas.1913678117",
+ "pmid": "32205438",
+ "openAccess": "PMC7149229",
+ "question": "Do readers trust a number less when its uncertainty is shown?",
+ "summary": "Five experiments with 5,780 people found that showing uncertainty lowered trust only slightly, and that words did more of the damage than numeric ranges.",
+ "limitations": [
+  "The uncertainty was about present or past facts, not forecasts.",
+  "Participants were in the United Kingdom."
+ ],
+ "access": "Abstract, results and stated limitations read",
+ "relatedResearch": [],
+ "coverage": "https://sahillab.com/naad-forge/research/does-admitting-uncertainty-cost-trust/",
+ "origin": "External",
+ "checked": "2026-12-29",
+ "approved": true
+}

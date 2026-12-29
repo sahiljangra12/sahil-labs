@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "id": "sd-baltimore-heat",
+ "division": "strata-dynamo",
+ "title": "Baltimore summer ground heat by census tract",
+ "description": "Satellite ground temperature, tree cover and poverty for Baltimore census tracts.",
+ "source": "Baltimore Heat Atlas, from Landsat and the US Census Bureau",
+ "sourceUrl": "https://sahillab.com/baltimore-heat-atlas/",
+ "coverage": "Baltimore, summers 2019 to 2025",
+ "format": "CSV",
+ "license": "See the source repository",
+ "url": "https://sahillab.com/strata-dynamo/dataset/baltimore-heat/",
+ "downloadUrl": "https://sahillab.com/strata-dynamo/data/baltimore_tracts.csv",
+ "updated": "2026-12-29",
+ "updatePolicy": "Fixed release",
+ "version": "1.0",
+ "relatedResearch": [
+  "SD-002"
+ ],
+ "kind": "Public data",
+ "caution": "Ground temperature is not air temperature.",
+ "approved": true
+}

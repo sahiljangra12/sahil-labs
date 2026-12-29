@@ -1,0 +1,10 @@
+---
+import Text from '../layouts/Text.astro'; import { u } from '../lib/data';
+---
+<Text title="Contact" path="/contact/" description="How to reach Sahil Labs about research, corrections, data or collaboration." lead="Messages go to Sahil, the founder. There is no form here, so nothing you write passes through this website.">
+  <h2>Email</h2><p>For research questions, collaboration or press.</p><p class="row"><a class="btn main" href="mailto:vikaramadityasahil@gmail.com?subject=Sahil%20Labs">vikaramadityasahil@gmail.com</a></p>
+  <h2>Errors and corrections</h2><p>A public issue is best, because others can follow what happens to it. It needs a free GitHub account. You can also use email.</p><p class="row"><a class="btn" href="https://github.com/sahiljangra12/sahil-labs/issues/new">Open an issue</a><a class="btn" href={u('/corrections/')}>Corrections policy</a></p>
+  <h2>A question for one lab</h2><p>Each lab has its own repository, where questions about its data and code are answered. <a href={u('/labs/')}>Find the lab</a></p>
+  <h2>Elsewhere</h2><p class="row"><a class="btn" href="https://www.linkedin.com/in/sahil-j-3b5322261/">LinkedIn</a><a class="btn" href="https://www.instagram.com/research.sahil/">Instagram</a><a class="btn" href="https://github.com/sahiljangra12">GitHub</a></p>
+  <h2>Please do not send</h2><p>Personal health information, patient data or confidential files. We cannot give medical advice.</p>
+</Text>

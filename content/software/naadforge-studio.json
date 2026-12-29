@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "id": "naadforge-studio",
+ "division": "naad-forge",
+ "title": "NaadForge studio",
+ "description": "Builds films from data and stops if a published number cannot be recomputed.",
+ "license": "MIT for code",
+ "version": "See repository",
+ "language": "TypeScript and Python",
+ "url": "https://sahillab.com/naad-forge/",
+ "repository": "https://github.com/sahiljangra12/naad-forge",
+ "reproduce": [
+  "npm ci && pip install -r requirements.txt",
+  "npm run gate"
+ ],
+ "citation": null,
+ "maker": "Sahil Labs division",
+ "updated": "2026-12-29",
+ "approved": true
+}

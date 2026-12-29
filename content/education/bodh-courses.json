@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "bodh-courses",
+ "division": "bodh-foundry",
+ "title": "BodhFoundry courses",
+ "kind": "Lessons",
+ "description": "36 lessons in 14 schools, from mathematics to research method. Each has a question, real data, common mistakes and limits.",
+ "url": "https://sahillab.com/bodh-foundry/courses/",
+ "level": "All levels",
+ "updated": "2026-12-29",
+ "approved": true
+}

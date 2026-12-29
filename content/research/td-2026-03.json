@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "id": "TD-2026-03",
+ "division": "theorem-drive",
+ "title": "How many digits survive polynomial least squares? A demonstration with exact answers",
+ "authors": [
+  "TheoremDrive, Sahil Lab"
+ ],
+ "question": "How many correct digits do common least-squares algorithms return as the polynomial degree rises?",
+ "abstract": "The textbook formula for regression looks harmless and can return numbers that look reasonable and are wrong. Compared with exact fractions, it became unusable at degree 6. The method most software uses lasted until degree 10.",
+ "finding": "The textbook formula falls below three correct digits at degree 6, Cholesky at 7 and QR at 10.",
+ "method": "Polynomials of degree 1 to 12 fitted with four algorithms and compared with exact rational arithmetic.",
+ "limitations": [
+  "One set of x values and noise-free responses.",
+  "One machine and one linear algebra library.",
+  "A planned measure of prediction accuracy proved uninformative, and the report says why."
+ ],
+ "domain": "Numerical methods",
+ "topics": [
+  "numerical accuracy",
+  "least squares",
+  "linear algebra"
+ ],
+ "type": "Technical report",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Repeated in a second implementation",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "Constructed numbers",
+ "dataUrl": "https://github.com/sahiljangra12/theorem-drive/blob/main/research/results/TD-2026-03.json",
+ "codeUrl": "https://github.com/sahiljangra12/theorem-drive/tree/main/research/notebooks",
+ "resultsUrl": "https://github.com/sahiljangra12/theorem-drive/blob/main/research/results/TD-2026-03.json",
+ "url": "https://sahillab.com/theorem-drive/research/td-2026-03/",
+ "license": "CC BY 4.0",
+ "approved": true,
+ "chart": "digits",
+ "pdf": "https://sahillab.com/theorem-drive/research/TD-2026-03.pdf"
+}

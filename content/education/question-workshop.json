@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "question-workshop",
+ "division": "bodh-foundry",
+ "title": "Question workshop",
+ "kind": "Tool",
+ "description": "Turn a broad interest into a question that data could answer.",
+ "url": "https://sahillab.com/bodh-foundry/question-workshop/",
+ "level": "Beginner",
+ "updated": "2026-12-29",
+ "approved": true
+}

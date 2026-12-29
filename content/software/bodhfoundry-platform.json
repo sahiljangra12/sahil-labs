@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "id": "bodhfoundry-platform",
+ "division": "bodh-foundry",
+ "title": "BodhFoundry learning platform",
+ "description": "Lessons, laboratories and answer keys that are recomputed whenever the site is built.",
+ "license": "MIT",
+ "version": "1.0.0",
+ "language": "TypeScript and Python",
+ "url": "https://sahillab.com/bodh-foundry/",
+ "repository": "https://github.com/sahiljangra12/bodh-foundry",
+ "reproduce": [
+  "npm ci && pip install -r requirements.txt",
+  "npm run verify"
+ ],
+ "citation": true,
+ "maker": "Sahil Labs division",
+ "updated": "2026-12-29",
+ "approved": true
+}

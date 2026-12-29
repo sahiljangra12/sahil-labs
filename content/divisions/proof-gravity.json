@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "id": "proof-gravity",
+ "order": 2,
+ "name": "ProofGravity",
+ "category": "Scientific verification",
+ "tagline": "Bringing claims back to evidence.",
+ "summary": "Checks whether the numbers, data, references and methods in a paper hold together.",
+ "mission": "ProofGravity recomputes printed test results, audits datasets, looks up references and reads replication packages for gaps. It runs in the browser, so files are not uploaded. It shows whether printed numbers agree with each other. It cannot show that a study is true, and a mismatch is not evidence of misconduct.",
+ "role": "It gives the other labs a shared way to test statistics and references before anything is published. Its checks are automated and are not peer review.",
+ "areas": [
+  "Research verification",
+  "Statistical validation",
+  "Reproducibility",
+  "Research methodology",
+  "Citation integrity",
+  "Evidence assessment",
+  "Computational replication"
+ ],
+ "capabilities": [
+  "Recalculation of printed t, F, χ², r and z results",
+  "Fourteen calculators with formulas and limits",
+  "Dataset audits for CSV, Excel, JSON and Parquet",
+  "Reference checks against Crossref, DataCite and Europe PMC, after the reader agrees"
+ ],
+ "related": [
+  "theorem-drive",
+  "tensor-ignition",
+  "bodh-foundry"
+ ],
+ "accent": {
+  "dark": "#C4CCD8",
+  "light": "#475569"
+ },
+ "url": "https://sahillab.com/proof-gravity/",
+ "repository": "https://github.com/sahiljangra12/proof-gravity",
+ "links": [
+  {
+   "label": "Statistics lab",
+   "url": "https://sahillab.com/proof-gravity/statistics/"
+  },
+  {
+   "label": "Data audit",
+   "url": "https://sahillab.com/proof-gravity/data-audit/"
+  },
+  {
+   "label": "Reference check",
+   "url": "https://sahillab.com/proof-gravity/citations/"
+  }
+ ],
+ "status": "Operational",
+ "founded": "2026-12-29",
+ "approved": true
+}

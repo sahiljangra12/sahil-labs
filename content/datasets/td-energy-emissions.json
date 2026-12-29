@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "td-energy-emissions",
+ "division": "theorem-drive",
+ "title": "Energy use, GDP and CO₂ by country",
+ "description": "3,760 country-years for regression and panel methods.",
+ "source": "Our World in Data",
+ "sourceUrl": "https://github.com/owid/co2-data",
+ "coverage": "164 countries and territories, 2000 to 2022",
+ "format": "CSV",
+ "license": "CC BY 4.0",
+ "url": "https://sahillab.com/theorem-drive/datasets/energy-emissions/",
+ "downloadUrl": null,
+ "updated": "2026-12-29",
+ "updatePolicy": "Fixed release",
+ "version": "1.0",
+ "relatedResearch": [],
+ "kind": "Public data",
+ "caution": null,
+ "approved": true
+}

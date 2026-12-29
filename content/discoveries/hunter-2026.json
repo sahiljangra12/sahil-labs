@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "id": "hunter-2026",
+ "title": "Exploring the proper use of p-values and confidence intervals in leading epidemiology journals",
+ "authors": [
+  "M. K. Hunter",
+  "A. J. Russell",
+  "G. Maldonado",
+  "I. Burstyn"
+ ],
+ "moreAuthors": 0,
+ "institution": "Quinnipiac University and others",
+ "publisher": "Global Epidemiology",
+ "date": "2026-01-13",
+ "domain": "Research methodology",
+ "evidence": "Peer-reviewed publication",
+ "doi": "10.1016/j.gloepi.2026.100247",
+ "url": "https://doi.org/10.1016/j.gloepi.2026.100247",
+ "pmid": "41608312",
+ "openAccess": "PMC12834938",
+ "question": "Are leading epidemiology journals still misreading their statistics?",
+ "summary": "Two reviewers read 64 randomly chosen papers from three top journals. They found no outright misreading of p-values or confidence intervals in the main results, though some papers still leaned on cut-offs.",
+ "limitations": [
+  "Three journals and one year, so the result may not hold elsewhere.",
+  "Choices made before publication could not be seen."
+ ],
+ "access": "Main text read. Supplementary tables not read",
+ "relatedResearch": [
+  "PG-2026-EV1"
+ ],
+ "coverage": "https://sahillab.com/naad-forge/research/are-epidemiology-journals-misreading-p-values/",
+ "origin": "External",
+ "checked": "2026-12-29",
+ "approved": true
+}

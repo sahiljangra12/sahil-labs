@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "id": "PG-2026-EV1",
+ "division": "proof-gravity",
+ "title": "How often is the verification engine right?",
+ "authors": [
+  "Sahil"
+ ],
+ "question": "How many reporting errors does ProofGravity catch, and how often does it raise a false alarm?",
+ "abstract": "Before a checker is trusted, it should be checked. ProofGravity was tested on 800 invented sentences, half with an error that rounding cannot explain. It made no mistake on them. Real papers are messier, and that has not been measured yet.",
+ "finding": "The engine flagged 400 of 400 errors and raised no false alarm in 400 correct sentences.",
+ "method": "800 generated sentences with a printed test result. SciPy, not ProofGravity, decided which ones were wrong.",
+ "limitations": [
+  "Invented sentences, not real papers. Tables and unusual notation will lower these figures.",
+  "With no misses in 400, the true miss rate could still be up to about 0.7%.",
+  "It tests arithmetic consistency only, not whether a study is true."
+ ],
+ "domain": "Research integrity",
+ "topics": [
+  "validation",
+  "statistical reporting",
+  "false alarms"
+ ],
+ "type": "Technical report",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Generator, sentences and test are public",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "Generated sentences",
+ "dataUrl": "https://github.com/sahiljangra12/proof-gravity/tree/main/validation",
+ "codeUrl": "https://github.com/sahiljangra12/proof-gravity/tree/main/src/engine",
+ "resultsUrl": "https://github.com/sahiljangra12/proof-gravity/blob/main/src/data/detection.json",
+ "url": "https://sahillab.com/proof-gravity/research/",
+ "license": "MIT",
+ "approved": true
+}

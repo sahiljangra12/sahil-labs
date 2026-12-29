@@ -1,0 +1,8 @@
+---
+const { text, code = false, label = 'Copy citation' } = Astro.props as { text: string; code?: boolean; label?: string };
+---
+<div class="copy">{code ? <pre tabindex="0"><code>{text}</code></pre> : <p class="ct">{text}</p>}<button class="btn sm" type="button" data-copy={text}>{label}</button><span class="sr" role="status"></span></div>
+<style>.ct { overflow-wrap: anywhere; } button { margin-top: 14px; } :global(html:not(.js)) button { display: none; }</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => { if (b.dataset.on) return; b.dataset.on = '1'; const t = b.textContent!; b.addEventListener('click', async () => { let ok = true; try { await navigator.clipboard.writeText(b.dataset.copy!); } catch { const a = document.createElement('textarea'); a.value = b.dataset.copy!; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); b.focus(); } b.textContent = ok ? 'Copied' : 'Select the text to copy it'; b.parentElement!.querySelector('[role=status]')!.textContent = b.textContent; setTimeout(() => (b.textContent = t), 2000); }); });
+</script>

@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "id": "baltimore-air",
+ "division": "strata-dynamo",
+ "title": "Baltimore Air",
+ "description": "Live air quality from the city’s monitors, with a five-day outlook.",
+ "url": "https://sahillab.com/Baltimore-air/",
+ "source": "US EPA AirNow",
+ "updatePolicy": "Live",
+ "maker": "Sahil Lab, independent project",
+ "checked": "2026-12-29",
+ "approved": true
+}

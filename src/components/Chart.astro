@@ -1,0 +1,28 @@
+---
+import { draw, isOther, table, type ChartData } from '../lib/chart';
+import { day, evidence, u, slug } from '../lib/data';
+import { mapPaths } from '../lib/map';
+interface Props { c: ChartData; h?: 'h2' | 'h3'; link?: boolean; plain?: boolean }
+const { c, h = 'h3', link = true, plain = false } = Astro.props; const H = h, t = table(c);
+const vals = c.type === 'map' ? c.rows!.map((r) => r[2] as number) : []; const lo = Math.min(...vals), hi = Math.max(...vals); const m = c.type === 'map' ? mapPaths(c) : null;
+const summary = c.type === 'map' ? `World map. ${c.rows!.length} economies, from ${lo} to ${hi} ${c.unit}.` : `${c.series ? c.series.map((s) => s.name).join(', ') + '. ' : ''}All values are in the table below the chart.`;
+---
+<figure class="chart" data-chart={c.type === 'map' ? undefined : c.id} data-map={c.type === 'map' ? c.id : undefined} aria-labelledby={`c-${c.id}`}>
+  <H id={`c-${c.id}`} style="font-size:1.3rem;font-stretch:106%;line-height:1.3">{link ? <a href={u(`/intelligence/${c.id}/`)} style="color:inherit;text-decoration:none">{c.title}</a> : c.title}</H>
+  <p class="unit">{c.unit.charAt(0).toUpperCase() + c.unit.slice(1)}. {c.coverage}</p>
+  {((c.series?.length ?? 0) > 1 || c.refs) && <ul class="legend">{(c.series ?? []).map((s, i) => <li><i class={isOther(s.name) ? 'fo' : `f${i + 1}`} />{s.name}</li>)}{(c.refs ?? []).map((r) => <li><i class={r.y === undefined ? 'rx' : 'ry'} />{r.label}</li>)}</ul>}
+  <div class="canvas" role="img" aria-label={`${c.title}. ${summary}`} style={m ? 'min-height:0;aspect-ratio:900/440' : ''}>
+    {m ? <svg class="map" viewBox="0 0 900 440" aria-hidden="true">{m.map((p) => <path d={p.d} class={p.v === null ? 'na' : ''} data-n={p.n} data-v={p.v ?? undefined} style={p.v === null ? undefined : `fill:color-mix(in oklab, var(--map1) ${Math.round((100 * (p.v - lo)) / (hi - lo))}%, var(--map0))`} />)}</svg> : <Fragment set:html={draw(c, 760)} />}
+    <div class="tip" hidden></div>
+  </div>
+  {m && <div class="scale"><span>{lo}</span><i></i><span>{hi} {c.unit}</span><i class="na"></i><span>No value</span></div>}
+  {!plain && <>
+  <div class="meta"><p>Source: {c.source}. {c.license}.</p><p>Limits: {c.limits}</p></div>
+  <details><summary>Method, uncertainty and data table</summary>
+    <div class="prose small"><p>{c.method}</p><p>{c.uncertainty}</p><p>Recalculated by Sahil Labs on {day(evidence.verified)} for study <a href={u(`/research/${slug(c.record)}/`)}>{c.record}</a>.</p></div>
+    <div class="scroll" style="margin-top:16px" tabindex="0" role="region" aria-label={`Data for ${c.title}`}><table><thead><tr>{t.head.map((x) => <th scope="col">{x}</th>)}</tr></thead><tbody>{t.rows.map((r) => <tr>{r.map((v, i) => i === 0 ? <th scope="row">{v}</th> : <td>{v}</td>)}</tr>)}</tbody></table></div>
+  </details>
+  <div class="row"><a class="btn sm" href={u(`/data/${c.id}.csv`)} download>Download CSV</a><slot /></div></>}
+</figure>
+{c.type !== 'map' && <script is:inline type="application/json" data-for={c.id} set:html={JSON.stringify(c).replace(/</g, '\\u003c')} />}
+<script>import '../scripts/charts';</script>

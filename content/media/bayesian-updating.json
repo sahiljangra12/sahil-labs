@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "id": "bayesian-updating",
+ "division": "naad-forge",
+ "title": "Explore Bayesian Updating",
+ "kind": "Interactive visual",
+ "description": "An alarm goes off. Count the cases and see how worried to be.",
+ "url": "https://sahillab.com/naad-forge/visuals/bayesian-updating/",
+ "seconds": null,
+ "poster": null,
+ "sources": [],
+ "topic": "Statistics",
+ "captions": false,
+ "date": "2026-12-29",
+ "license": "CC BY 4.0",
+ "approved": true
+}

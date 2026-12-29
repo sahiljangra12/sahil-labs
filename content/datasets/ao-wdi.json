@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "id": "ao-wdi",
+ "division": "asankh-orbit",
+ "title": "World development indicators, verified library",
+ "description": "The World Bank series published by AsankhOrbit, with the licence of each series read at every refresh.",
+ "source": "World Bank, World Development Indicators",
+ "sourceUrl": "https://datatopics.worldbank.org/world-development-indicators/",
+ "coverage": "217 economies",
+ "format": "CSV and JSON",
+ "license": "CC BY 4.0",
+ "url": "https://sahillab.com/asankh-orbit/dataset/wdi/",
+ "downloadUrl": null,
+ "updated": "2026-12-29",
+ "updatePolicy": "Checked daily by AsankhOrbit",
+ "version": "1.0",
+ "relatedResearch": [
+  "AO-2026-001",
+  "AO-2026-002",
+  "AO-2026-003"
+ ],
+ "kind": "Public data",
+ "caution": null,
+ "approved": true
+}

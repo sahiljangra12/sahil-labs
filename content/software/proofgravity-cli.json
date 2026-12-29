@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "id": "proofgravity-cli",
+ "division": "proof-gravity",
+ "title": "ProofGravity engine and command line",
+ "description": "Recomputes printed statistics, audits data files and checks references. Works offline except for reference look-ups.",
+ "license": "MIT",
+ "version": "1.0.1",
+ "language": "TypeScript",
+ "url": "https://sahillab.com/proof-gravity/",
+ "repository": "https://github.com/sahiljangra12/proof-gravity",
+ "reproduce": [
+  "npm ci",
+  "node cli/proofgravity.mjs check-statistics examples/sample-paper.txt"
+ ],
+ "citation": true,
+ "maker": "Sahil Labs division",
+ "updated": "2026-12-29",
+ "approved": true
+}

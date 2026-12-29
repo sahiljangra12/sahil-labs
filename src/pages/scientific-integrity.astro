@@ -1,0 +1,11 @@
+---
+import Text from '../layouts/Text.astro'; import { u } from '../lib/data';
+---
+<Text title="Scientific integrity" path="/scientific-integrity/" description="What Sahil Labs commits to: evidence, transparency, reproducibility, honest status labels and public corrections." lead="Our commitments, written so you can hold us to them.">
+  <h2>Status labels mean what they say</h2><ul><li><strong>Computed and rechecked.</strong> A second calculation agreed with the first. No outside expert has reviewed it.</li><li><strong>Expert review pending.</strong> Used for health studies. A qualified person has not yet read them.</li><li><strong>Working paper.</strong> Finished enough to share. Not submitted to or accepted by a journal.</li><li><strong>Peer-reviewed publication.</strong> Used only for papers by other researchers, published in a journal.</li></ul>
+  <h2>We will not</h2><ul><li>invent data, citations, authors, partners or awards</li><li>call an automated check peer review</li><li>present another team’s study as ours</li><li>hide a failed or uninformative analysis</li><li>publish something to fill a calendar</li></ul>
+  <h2>Health and safety</h2><p>Our health pages describe populations. They give no diagnosis, treatment or personal risk. A study that draws a medical conclusion is not published until a qualified person has reviewed it.</p>
+  <h2>Use of artificial intelligence</h2><p>Software and text in Sahil Labs are produced with the help of AI tools. Numbers do not come from a language model: they are calculated by code that you can read. The founder is responsible for what is published.</p>
+  <h2>Conflicts of interest and money</h2><p>Sahil Labs has no outside funding, sells nothing on this site and carries no advertising.</p>
+  <h2>If we are wrong</h2><p>Errors are corrected in public, with the date and the reason. <a href={u('/corrections/')}>See corrections or report one</a></p>
+</Text>

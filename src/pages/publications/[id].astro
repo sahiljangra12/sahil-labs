@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro'; import Copy from '../../components/Copy.astro'; import Lab from '../../components/Lab.astro';
+import { corrections, datasets, day, publications, slug, u, type Pub } from '../../lib/data'; import { bibtex, plain } from '../../lib/cite';
+export const getStaticPaths = () => publications.map((p) => ({ params: { id: slug(p.id) }, props: { p } }));
+const { p } = Astro.props as { p: Pub }; const s = slug(p.id), cs = corrections.entries.filter((c) => c.page === p.id), ds = datasets.filter((d) => d.relatedResearch.includes(p.id));
+const ld = p.software ? { '@type': 'SoftwareSourceCode', name: p.title, description: p.abstract, codeRepository: p.code, programmingLanguage: p.software.language, version: p.version, url: p.url } : null;
+---
+<Base title={`Cite: ${p.title}`} description={`Citation, versions and files for ${p.title}. ${p.status}.`} path={`/publications/${s}/`} crumbs={[['Publications', '/publications/']]} ld={ld ? [ld] : []}>
+  <header class="phead wrap"><Lab id={p.division} /><h1 class="long" style="margin-top:14px">{p.title}</h1><p class="lead">{p.abstract}</p><div class="row"><a class="btn main" href={p.research ? u(`/research/${s}/`) : p.url}>{p.research ? 'Open the study' : 'Open the software'}</a>{p.pdf && <a class="btn" href={p.pdf}>PDF</a>}{p.data && <a class="btn" href={p.data}>Data</a>}{p.code && <a class="btn" href={p.code}>Code</a>}</div></header>
+  <div class="wrap two" style="padding-bottom:var(--sec)"><div class="stack"><section><h2>Citation</h2><Copy text={plain(p)} /></section><section><h2>BibTeX</h2><Copy text={bibtex(p)} code label="Copy BibTeX" /><div class="row" style="margin-top:14px"><a class="btn sm" href={u(`/publications/${s}.bib`)} download>Download BibTeX</a><a class="btn sm" href={u(`/publications/${s}.ris`)} download>Download RIS</a></div></section>
+      <section><h2>Versions and corrections</h2><ul class="ticks"><li>Version {p.version}, {day(p.date)}. First publication.</li>{cs.map((c) => <li>{day(c.date)}. {c.what}</li>)}</ul>{!cs.length && <p style="margin-top:14px">No corrections so far. <a href={u('/corrections/')}>Report an error</a></p>}</section></div>
+    <aside><h2 style="font-size:1.5rem;margin-bottom:18px">Record</h2><dl class="facts"><dt>Identifier</dt><dd>{p.id}</dd><dt>Type</dt><dd>{p.type}</dd><dt>Status</dt><dd>{p.status}</dd><dt>Authors</dt><dd>{p.authors.join(', ')}</dd><dt>Date</dt><dd>{day(p.date)}</dd><dt>DOI</dt><dd>None assigned</dd><dt>Original page</dt><dd><a href={p.url}>{p.url.replace('https://', '')}</a></dd>{ds.length > 0 && <><dt>Datasets</dt><dd>{ds.map((d, i) => <>{i > 0 && ', '}<a href={u(`/datasets/${d.id}/`)}>{d.title}</a></>)}</dd></>}</dl></aside></div>
+</Base>

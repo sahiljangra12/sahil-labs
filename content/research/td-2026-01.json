@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "id": "TD-2026-01",
+ "division": "theorem-drive",
+ "title": "Does a preliminary variance test protect the two-sample t-test? An educational replication",
+ "authors": [
+  "TheoremDrive, Sahil Lab"
+ ],
+ "question": "Does choosing between the pooled and the Welch t-test by a preliminary variance test hold the 5% error rate better than always using Welch?",
+ "abstract": "A common two-step rule tests for equal variances first and then picks a t-test. The first test misses real differences most often in small samples, exactly where they do the most harm. Always using the Welch test needs no first step and kept its promise in every normal-data setting.",
+ "finding": "The two-step rule kept its 5% error rate in 17 of 24 settings. Always using Welch kept it in all 24.",
+ "method": "24 normal-data settings with 40,000 simulated studies each, following a protocol committed before the run. A robustness check used skewed data.",
+ "limitations": [
+  "Two-sided tests at one level, six pairs of sizes, two data shapes.",
+  "Rank-based, permutation and bootstrap alternatives were not studied.",
+  "With small, unequal and skewed samples Welch also exceeded the range."
+ ],
+ "domain": "Statistics",
+ "topics": [
+  "t-test",
+  "Welch",
+  "Type I error",
+  "simulation"
+ ],
+ "type": "Working paper",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Repeated in a second implementation",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "Simulated data",
+ "dataUrl": "https://github.com/sahiljangra12/theorem-drive/blob/main/research/results/TD-2026-01.json",
+ "codeUrl": "https://github.com/sahiljangra12/theorem-drive/tree/main/research/notebooks",
+ "resultsUrl": "https://github.com/sahiljangra12/theorem-drive/blob/main/research/results/TD-2026-01.json",
+ "url": "https://sahillab.com/theorem-drive/research/td-2026-01/",
+ "license": "CC BY 4.0",
+ "approved": true,
+ "pdf": "https://sahillab.com/theorem-drive/research/TD-2026-01.pdf"
+}

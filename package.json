@@ -1,0 +1,49 @@
+{
+  "name": "sahil-labs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-dist.mjs",
+    "preview": "node scripts/serve.mjs",
+    "check": "astro check && tsc --noEmit -p tsconfig.json",
+    "brand": "python3 brand/build.py",
+    "sync": "python3 -m scripts.synchronization.sync",
+    "divisions": "python3 -m scripts.validation.divisions",
+    "science": "python3 -m scripts.verification.recompute --check",
+    "citations": "python3 -m scripts.verification.citations",
+    "validate": "python3 -m scripts.validation.content",
+    "search-index": "astro build && node -e \"const n=JSON.parse(require('fs').readFileSync('dist/search-index.json')).length;console.log(n+' entries in dist/search-index.json')\"",
+    "test:unit": "vitest run",
+    "test:py": "python3 -m pytest -q tests/integration",
+    "test:e2e": "playwright test",
+    "test": "npm run validate && npm run check && npm run test:unit && npm run test:py && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.5.5",
+    "d3-geo": "^3.1.2",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "i18n-iso-countries": "^7.14.0",
+    "topojson-client": "^3.1.0",
+    "typescript": "^6.0.3",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/node": "^26.6.12",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "vitest": "^5.1.2"
+  }
+}

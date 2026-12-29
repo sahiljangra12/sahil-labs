@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Rec from '../../components/Rec.astro';
+import { day, nb, discoveries, research, u } from '../../lib/data';
+---
+<Base title="Discoveries" description="New findings from Sahil Labs, and studies by other researchers that we have read, with evidence status and limits." path="/discoveries/">
+  <Head title="Discoveries" lead="What our labs have found, and published work by others that shaped how we think. We never present someone else’s study as ours." />
+  <section class="wrap" aria-labelledby="own"><h2 id="own" style="margin-bottom:24px">From our labs</h2><ul class="recs">{research.slice(0, 8).map((r) => <Rec r={r} />)}</ul><p style="margin-top:22px"><a class="btn sm" href={u('/research/')}>All {research.length} studies</a></p></section>
+  <section class="wrap sec" aria-labelledby="ext"><h2 id="ext">By other researchers</h2><p class="lead" style="margin:14px 0 28px">Summaries in our own words. Each says how much of the paper we read. Bibliographic details come from PubMed and Crossref.</p>
+    <ul class="recs">{discoveries.map((d) => <li class="rec" id={d.id}><div><h3><a href={u(`/discoveries/${d.id}/`)}>{nb(d.title)}</a></h3><p>{nb(d.summary)}</p></div><div class="side"><div><span class="tag ext">Not our work</span></div><div>{d.publisher}, {day(d.date)}</div><div>{d.evidence}</div></div></li>)}</ul></section>
+</Base>

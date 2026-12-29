@@ -1,0 +1,7 @@
+---
+import { division, u } from '../lib/data';
+import LabLogo from './LabLogo.astro';
+const { id, link = true } = Astro.props as { id: string; link?: boolean };
+const d = division(id); const T = link ? 'a' : 'span';
+---
+<T class="lab" {...(link ? { href: u(`/labs/${id}/`) } : {})}><LabLogo id={id} size={22} />{d.name}</T>

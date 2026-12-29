@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'; import Chart from '../../components/Chart.astro'; import Head from '../../components/Head.astro';
+import { charts, research, slug, u } from '../../lib/data'; import type { ChartData } from '../../lib/chart';
+export const getStaticPaths = () => Object.values(charts).map((c) => ({ params: { id: c!.id }, props: { c } }));
+const { c } = Astro.props as { c: ChartData }; const r = research.find((x) => x.id === c.record)!;
+---
+<Base title={c.title} description={`Interactive chart. ${c.coverage}. Source: ${c.source}.`} path={`/intelligence/${c.id}/`} crumbs={[['Charts and dashboards', '/intelligence/']]}>
+  <Head title={c.title} lead={r.finding} long><div class="row"><a class="btn" href={u(`/research/${slug(r.id)}/`)}>Read the study</a></div></Head>
+  <section class="wrap" style="padding-bottom:var(--sec)"><Chart c={c} h="h2" link={false} /></section>
+</Base>

@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "id": "SD-002",
+ "division": "strata-dynamo",
+ "title": "The poverty and heat link in Baltimore depends on how you draw the neighborhoods",
+ "authors": [
+  "Sahil"
+ ],
+ "question": "How sensitive are neighborhood heat estimates to population weighting and to the lines used to group people?",
+ "abstract": "Neighborhood statistics depend on where the borders run. Redrawing Baltimore’s neighborhoods at random a thousand times moved the link between poverty and ground heat from weak to moderate, with no change in the city or the data.",
+ "finding": "Across 1,000 random zonings of the same city, the correlation between poverty and heat runs from 0.14 to 0.55.",
+ "method": "197 census tracts with summer ground temperature from Landsat, merged at random into 55 connected zones 1,000 times. Intervals resample whole community areas.",
+ "limitations": [
+  "Ground temperature at one time of day. It is not air temperature, exposure or health.",
+  "Survey error in tract poverty is not carried through.",
+  "These are associations. They do not show that poverty causes heat."
+ ],
+ "domain": "Urban heat",
+ "topics": [
+  "Baltimore",
+  "urban heat",
+  "poverty",
+  "modifiable areal unit problem"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Rerun from published data by script",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "Landsat, American Community Survey and city data",
+ "dataUrl": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/baltimore_tracts.csv",
+ "codeUrl": "https://github.com/sahiljangra12/strata-dynamo/blob/main/research/run.py",
+ "resultsUrl": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/research/SD-002.json",
+ "url": "https://sahillab.com/strata-dynamo/research/sd-002/",
+ "license": "US public domain",
+ "approved": true,
+ "chart": "zoning"
+}

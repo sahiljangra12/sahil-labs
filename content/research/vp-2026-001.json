@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "VP-2026-001",
+ "division": "vital-parallax",
+ "title": "Countries that spend more live longer, but spending growth tells us little",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "How do health spending and life expectancy vary across countries, and does the pattern hold over time?",
+ "abstract": "Countries that spend twice as much on health live about three years longer on average. National income explains most of that pattern. Countries whose spending grew faster gained barely more years than the rest.",
+ "finding": "Across 192 countries, twice the spending goes with about 3.0 more years of life. National income explains most of that.",
+ "method": "Current health spending per person and life expectancy for 2023, with spending on a base-2 logarithm. A second model adds income. Intervals allow for unequal spread.",
+ "limitations": [
+  "These are country averages. They do not show what happens to a person who gets more care.",
+  "Spending and income move so closely together that the model can hardly separate them.",
+  "Growth in spending includes inflation."
+ ],
+ "domain": "Health economics",
+ "topics": [
+  "health spending",
+  "life expectancy"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Expert review pending",
+ "reproducibility": "Rerun from frozen data by two separate programs",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "World Bank and World Health Organization",
+ "dataUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-001/data.csv.gz",
+ "codeUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-001/analyze.py",
+ "resultsUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-001/results.json",
+ "url": "https://sahillab.com/vital-parallax/research/VP-2026-001/",
+ "license": "CC BY 4.0",
+ "approved": true
+}

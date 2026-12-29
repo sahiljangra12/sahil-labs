@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "id": "stratadynamo-platform",
+ "division": "strata-dynamo",
+ "title": "StrataDynamo pipeline and maps",
+ "description": "Refreshes climate and energy data, checks it twice and reruns three studies.",
+ "license": "MIT",
+ "version": "1.0.0",
+ "language": "Python and JavaScript",
+ "url": "https://sahillab.com/strata-dynamo/",
+ "repository": "https://github.com/sahiljangra12/strata-dynamo",
+ "reproduce": [
+  "pip install -r pipeline/requirements.txt",
+  "python research/run.py --check"
+ ],
+ "citation": true,
+ "maker": "Sahil Labs division",
+ "updated": "2026-12-29",
+ "approved": true
+}

@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "id": "strata-urban-heat",
+ "division": "strata-dynamo",
+ "title": "Baltimore urban heat",
+ "description": "Summer ground heat, trees and poverty, tract by tract.",
+ "url": "https://sahillab.com/strata-dynamo/urban-heat/",
+ "source": "Landsat and US Census Bureau",
+ "updatePolicy": "Fixed release",
+ "maker": "StrataDynamo",
+ "checked": "2026-12-29",
+ "approved": true
+}

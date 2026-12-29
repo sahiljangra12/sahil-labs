@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "ai-lab",
+ "division": "tensor-ignition",
+ "title": "AI lab",
+ "kind": "Interactive labs",
+ "description": "Nineteen small experiments on how models learn, fail and are scored.",
+ "url": "https://sahillab.com/tensor-ignition/ai-lab/",
+ "level": "Intermediate",
+ "updated": "2026-12-29",
+ "approved": true
+}

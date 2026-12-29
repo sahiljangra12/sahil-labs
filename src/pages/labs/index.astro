@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Row from '../../components/Row.astro'; import LabLogo from '../../components/LabLogo.astro';
+import { abs, divisions, live, research, statusOf, u, day } from '../../lib/data';
+const n = (id: string) => research.filter((r) => r.division === id).length;
+---
+<Base title="Our eight labs" description="The eight divisions of Sahil Labs: data, verification, Earth and climate, population health, artificial intelligence, mathematics, education and media." path="/labs/" crumbs={[]} ld={[{ '@type': 'ItemList', name: 'Sahil Labs divisions', itemListElement: divisions.map((d) => ({ '@type': 'ListItem', position: d.order, name: d.name, url: abs(`/labs/${d.id}/`) })) }]}>
+  <Head title="Our eight labs" lead="Eight independent divisions, each with its own website and its own way of working. Together they collect data, test claims, build tools, teach and tell the story." />
+  <section class="wrap" style="padding-bottom:var(--sec)">
+    <ul class="recs">{divisions.map((d) => <Row title={d.name} href={u(`/labs/${d.id}/`)} text={d.summary} side={[d.category, n(d.id) ? `${n(d.id)} ${n(d.id) === 1 ? 'study' : 'studies'} listed here` : 'Teaching and media', statusOf(d.id)]}><div style="margin-top:16px"><LabLogo id={d.id} size={52} class="big" /></div></Row>)}</ul>
+    <p class="small mute" style="margin-top:20px">Availability last confirmed on {day(live.checked)}. “Operational” means the public website answered, over HTTPS, as the right lab.</p>
+  </section>
+</Base>
+<style>:global(.big) { width: 52px; height: 52px; }</style>

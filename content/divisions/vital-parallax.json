@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "id": "vital-parallax",
+ "order": 4,
+ "name": "VitalParallax",
+ "category": "Population health intelligence",
+ "tagline": "A new perspective on human health.",
+ "summary": "Describes the health of populations with dates, sources and uncertainty.",
+ "mission": "VitalParallax publishes statistics about whole populations: life expectancy, access to care, mortality, spending and forecasts. It gives no medical advice, diagnosis or personal risk. No clinician or epidemiologist has reviewed its studies yet, and each one says so.",
+ "role": "It connects the country data of AsankhOrbit with the environmental records of StrataDynamo, and leaves clinical questions to clinicians.",
+ "areas": [
+  "Epidemiology",
+  "Public health",
+  "Health inequalities",
+  "Healthcare access",
+  "Population trends",
+  "Disease surveillance summaries",
+  "Health statistics"
+ ],
+ "capabilities": [
+  "165 indicators for 217 countries and economies",
+  "Access to care in Baltimore by census tract",
+  "US mortality since 1900",
+  "Scored flu forecasts"
+ ],
+ "related": [
+  "asankh-orbit",
+  "strata-dynamo",
+  "proof-gravity"
+ ],
+ "accent": {
+  "dark": "#FF7F8A",
+  "light": "#B4233C"
+ },
+ "url": "https://sahillab.com/vital-parallax/",
+ "repository": "https://github.com/sahiljangra12/vital-parallax",
+ "links": [
+  {
+   "label": "Observatory",
+   "url": "https://sahillab.com/vital-parallax/observatory/"
+  },
+  {
+   "label": "Access to care",
+   "url": "https://sahillab.com/vital-parallax/healthcare-access/"
+  },
+  {
+   "label": "Forecast evaluation",
+   "url": "https://sahillab.com/vital-parallax/forecast-evaluation/"
+  }
+ ],
+ "status": "Operational",
+ "founded": "2026-12-29",
+ "approved": true
+}

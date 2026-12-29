@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "id": "grid",
+ "division": "strata-dynamo",
+ "title": "Grid / Data Centers",
+ "description": "What every hour of public grid data since 2019 shows about electricity demand and data centers.",
+ "url": "https://sahillab.com/grid-data-centers/",
+ "source": "US Energy Information Administration",
+ "updatePolicy": "Weekly",
+ "maker": "Sahil Lab, independent project",
+ "checked": "2026-12-29",
+ "approved": true
+}

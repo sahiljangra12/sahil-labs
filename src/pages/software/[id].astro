@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'; import Lab from '../../components/Lab.astro'; import Copy from '../../components/Copy.astro'; import { day, slug, software, u, type Software } from '../../lib/data';
+export const getStaticPaths = () => software.map((s) => ({ params: { id: s.id }, props: { s } }));
+const { s } = Astro.props as { s: Software };
+---
+<Base title={s.title} description={s.description} path={`/software/${s.id}/`} crumbs={[['Open science', '/open-science/'], ['Software', '/software/']]} ld={[{ '@type': 'SoftwareSourceCode', name: s.title, description: s.description, codeRepository: s.repository, programmingLanguage: s.language, url: s.url }]}>
+  <header class="phead wrap"><Lab id={s.division} /><h1 class="long" style="margin-top:14px">{s.title}</h1><p class="lead">{s.description}</p><div class="row"><a class="btn main" href={s.url}>Open</a><a class="btn" href={s.repository}>Source code</a>{s.citation && <a class="btn" href={u(`/publications/${slug(s.id)}/`)}>Cite</a>}</div></header>
+  <div class="wrap two" style="padding-bottom:var(--sec)"><div>{s.reproduce.length > 0 ? <><h2 style="margin-bottom:18px">Run it</h2><Copy code label="Copy commands" text={[`git clone ${s.repository}`, `cd ${s.repository.split('/').pop()}`, ...s.reproduce].join('\n')} /><p class="small mute" style="margin-top:14px">These commands come from the repository’s own instructions, which also list what to install first.</p></> : <><h2 style="margin-bottom:18px">Run it</h2><p>It runs in the browser or from its repository. The instructions are in the repository’s README.</p></>}</div>
+    <aside><h2 style="font-size:1.5rem;margin-bottom:18px">Record</h2><dl class="facts"><dt>Made by</dt><dd>{s.maker}</dd><dt>Language</dt><dd>{s.language}</dd><dt>License</dt><dd>{s.license}</dd><dt>Version</dt><dd>{s.version}</dd><dt>Listed</dt><dd>{day(s.updated)}</dd></dl></aside></div>
+</Base>

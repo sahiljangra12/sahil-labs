@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "id": "replicaudit",
+ "division": "proof-gravity",
+ "title": "ReplicAudit",
+ "description": "Runs the authors’ own code for a published paper and compares the results with what was printed. It does not decide whether a finding is true.",
+ "license": "See repository",
+ "version": "See repository",
+ "language": "Python",
+ "url": "https://sahillab.com/replicaudit/",
+ "repository": "https://github.com/sahiljangra12/replicaudit",
+ "reproduce": [],
+ "citation": null,
+ "maker": "Sahil Lab, independent product",
+ "updated": "2026-12-29",
+ "approved": true
+}

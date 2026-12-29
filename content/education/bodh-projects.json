@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "bodh-projects",
+ "division": "bodh-foundry",
+ "title": "Research projects",
+ "kind": "Projects",
+ "description": "Ten guided projects and three capstones, from a penguin field report to a simulation study.",
+ "url": "https://sahillab.com/bodh-foundry/projects/",
+ "level": "Intermediate",
+ "updated": "2026-12-29",
+ "approved": true
+}

@@ -1,0 +1,2 @@
+import { u } from '../lib/data';
+export const GET = () => new Response(JSON.stringify({ name: 'Sahil Labs', short_name: 'Sahil Labs', description: 'Research. Intelligence. Discovery.', start_url: u('/'), scope: u('/'), display: 'minimal-ui', background_color: '#05070A', theme_color: '#05070A', icons: [192, 512].map((n) => ({ src: u(`/icon-${n}.png`), sizes: `${n}x${n}`, type: 'image/png', purpose: 'any maskable' })) }), { headers: { 'Content-Type': 'application/manifest+json' } });

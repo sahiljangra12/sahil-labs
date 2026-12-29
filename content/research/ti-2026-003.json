@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "TI-2026-003",
+ "division": "tensor-ignition",
+ "title": "How far does analysis in a browser go?",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "How long do five common analyses take in the browser as a table grows?",
+ "abstract": "A browser tab can do more statistics than most people expect. Regression on 200,000 rows finished in under two seconds, while clustering was much slower. Readers can run the same measurement on their own device.",
+ "finding": "Regression on 200,000 rows took 1.4 seconds in the browser. Clustering half as many took 6.",
+ "method": "Median time of repeated runs in a browser worker, from 1,000 to 200,000 rows, on one cloud machine.",
+ "limitations": [
+  "One machine and one browser. Phones will be slower and were not measured.",
+  "Few columns. Wide tables cost more.",
+  "Time was measured, not memory."
+ ],
+ "domain": "Research software",
+ "topics": [
+  "performance",
+  "browser computing"
+ ],
+ "type": "Technical report",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Measured on one device. Not peer reviewed",
+ "reproducibility": "Measured on one device",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "Simulated data",
+ "dataUrl": "https://github.com/sahiljangra12/tensor-ignition/blob/main/research/results/TI-2026-003.json",
+ "codeUrl": "https://github.com/sahiljangra12/tensor-ignition/tree/main/src/engine",
+ "resultsUrl": "https://github.com/sahiljangra12/tensor-ignition/blob/main/research/results/TI-2026-003.json",
+ "url": "https://sahillab.com/tensor-ignition/research/ti-2026-003/",
+ "license": "CC BY 4.0",
+ "approved": true
+}

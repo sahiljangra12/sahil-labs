@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "id": "ao-hdr",
+ "division": "asankh-orbit",
+ "title": "Human development data",
+ "description": "Human Development Report series used in country profiles.",
+ "source": "UNDP, Human Development Report",
+ "sourceUrl": "https://hdr.undp.org/data-center",
+ "coverage": "Countries and economies",
+ "format": "CSV and JSON",
+ "license": "CC BY 3.0 IGO",
+ "url": "https://sahillab.com/asankh-orbit/dataset/hdr/",
+ "downloadUrl": null,
+ "updated": "2026-12-29",
+ "updatePolicy": "Checked daily by AsankhOrbit",
+ "version": "1.0",
+ "relatedResearch": [
+  "AO-2026-003"
+ ],
+ "kind": "Public data",
+ "caution": null,
+ "approved": true
+}

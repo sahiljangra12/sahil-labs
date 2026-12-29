@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "id": "asankh-explore",
+ "division": "asankh-orbit",
+ "title": "Country and indicator explorer",
+ "description": "Compare 217 economies on development, energy, health and education.",
+ "url": "https://sahillab.com/asankh-orbit/explore/",
+ "source": "World Bank, UNDP and Our World in Data",
+ "updatePolicy": "Sources checked daily",
+ "maker": "AsankhOrbit",
+ "checked": "2026-12-29",
+ "approved": true
+}

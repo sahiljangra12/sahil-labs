@@ -1,0 +1,11 @@
+---
+import Text from '../layouts/Text.astro'; import { corrections, day, u } from '../lib/data';
+const issue = 'https://github.com/sahiljangra12/sahil-labs/issues/new?title=Correction%3A%20&body=Page%20address%3A%0A%0AWhat%20is%20wrong%3A%0A%0ASource%20or%20calculation%3A%0A';
+const labs = [['AsankhOrbit', 'asankh-orbit'], ['ProofGravity', 'proof-gravity'], ['StrataDynamo', 'strata-dynamo'], ['VitalParallax', 'vital-parallax'], ['TheoremDrive', 'theorem-drive'], ['NaadForge', 'naad-forge']];
+---
+<Text title="Corrections" path="/corrections/" description="Public log of corrections on Sahil Labs, and how to report an error." lead="When something here is wrong, we fix it where everyone can see.">
+  <h2>Corrections on this website</h2>{corrections.entries.length ? <ul>{corrections.entries.map((c) => <li><strong>{day(c.date)}, <a href={c.url}>{c.page}</a>.</strong> {c.what} {c.why}</li>)}</ul> : <p>None so far. The site opened on December 29, 2026.</p>}
+  <h2>Corrections by the labs</h2><p>Each lab keeps a log for its own studies.</p><ul>{labs.map(([n, p]) => <li><a href={`https://sahillab.com/${p}/corrections/`}>{n}</a></li>)}</ul>
+  <h2>Report an error</h2><p>Tell us the page, what is wrong and, if you can, the source that shows it. You do not need to be an expert.</p><p class="row"><a class="btn main" href={issue}>Report on GitHub</a><a class="btn" href={u('/contact/')}>Other ways to write</a></p>
+  <h2>What happens next</h2><p>We check the report against the source. If the number, wording or status changes, the correction appears here with the date and the reason. If a finding no longer holds, the study is marked as withdrawn and stays readable, so old links still explain themselves.</p>
+</Text>

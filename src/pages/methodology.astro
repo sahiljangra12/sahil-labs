@@ -1,0 +1,13 @@
+---
+import Text from '../layouts/Text.astro'; import { evidence, research, day, u } from '../lib/data'; const re = evidence.claims.filter((c) => c.kind === 'recomputed').length;
+---
+<Text title="Methodology" path="/methodology/" description="How Sahil Labs collects data, checks results and decides what may be published." lead="How a number gets from a public source to a page here, and what can stop it on the way.">
+  <h2>1. The labs do the research</h2><p>Each division chooses its questions, keeps its data and publishes its own studies. This website lists them, explains them and links to the full version. It does not run new analyses of its own.</p>
+  <h2>2. Records enter by hand</h2><p>A study, dataset or film appears here only after someone adds its record: question, method, limits, status, license and links. A nightly program looks for new pages on the labs’ websites, but it only puts them in a queue for review. It cannot publish them.</p>
+  <h2>3. First check: the source</h2><p>Links are followed. For papers by other researchers, the DOI, title, year and journal are compared with Crossref, and corrections and retractions are looked up every week.</p>
+  <h2>4. Second check: the numbers</h2><p>The figures we print for our {research.length} studies are stored as {evidence.claims.length} separate claims. A separate program works out {re} of them again from the labs’ data or from every row of their simulation results. For the rest it confirms that our sentence matches the study’s own result file. Both kinds are labelled. The last full run was on {day(evidence.verified)}.</p>
+  <h2>5. If a check fails</h2><p>Nothing new is published. The last approved version stays online, the reason is recorded, and a person decides what to do.</p>
+  <h2>Charts</h2><p>Charts are drawn from the same recalculated data. Axes for bars start at zero. Every chart has a source, units, limits, a note on uncertainty and a table with the numbers.</p>
+  <h2>How we word results</h2><ul><li>A <strong>demonstration</strong> shows an effect that is already known.</li><li>A <strong>replication</strong> repeats an earlier finding with new code or data.</li><li>An <strong>association</strong> is never written as a cause.</li><li>A <strong>simulation</strong> is called a simulation, and is not a proof.</li></ul>
+  <h2>What this does not do</h2><p>Recalculating a number shows that it follows from the data. It does not show that the data is right, that the design was good or that the conclusion is true. That takes expert review, which our studies have not had yet. <a href={u('/scientific-integrity/')}>Read our integrity commitments</a></p>
+</Text>

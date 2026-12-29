@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "id": "asankhorbit-platform",
+ "division": "asankh-orbit",
+ "title": "AsankhOrbit data pipeline and observatory",
+ "description": "Fetches, validates and publishes development data, and reruns its studies from frozen extracts.",
+ "license": "See repository",
+ "version": "1.0.0",
+ "language": "Python and TypeScript",
+ "url": "https://sahillab.com/asankh-orbit/",
+ "repository": "https://github.com/sahiljangra12/asankh-orbit",
+ "reproduce": [
+  "npm ci",
+  "make reproduce RESEARCH_ID=AO-2026-001"
+ ],
+ "citation": true,
+ "maker": "Sahil Labs division",
+ "updated": "2026-12-29",
+ "approved": true
+}

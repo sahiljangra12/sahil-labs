@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Filter from '../../components/Filter.astro'; import Row from '../../components/Row.astro'; import { divisions, education, u } from '../../lib/data';
+---
+<Base title="Learn" description="Courses, laboratories, notebooks and projects in statistics, data science, mathematics and artificial intelligence." path="/learn/">
+  <Head title="Learn" lead="Courses, laboratories and projects from our labs. Start with a film, change an assumption, or work through a real dataset." />
+  <section class="wrap" style="padding-bottom:var(--sec)" aria-label="Learning resources"><Filter target="elist" noun="resources" main={[{ key: 'level', label: 'Level', options: [...new Set(education.map((e) => e.level))].map((l) => [l, l]) }, { key: 'division', label: 'Lab', options: divisions.filter((d) => education.some((e) => e.division === d.id)).map((d) => [d.id, d.name]) }]} /><ul class="recs" id="elist">{education.map((e) => <Row title={e.title} href={u(`/learn/${e.id}/`)} text={e.description} lab={e.division} side={[e.kind, e.level]} attrs={{ 'data-f': JSON.stringify({ level: e.level, division: e.division }) }} />)}</ul></section>
+</Base>

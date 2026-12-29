@@ -1,0 +1,182 @@
+{
+ "id": "digits",
+ "record": "TD-2026-03",
+ "type": "line",
+ "title": "How many digits are right?",
+ "unit": "correct digits in the worst coefficient",
+ "xLabel": "Polynomial degree",
+ "yLabel": "Correct digits",
+ "series": [
+  {
+   "name": "QR, used by most software",
+   "points": [
+    [
+     1,
+     14.6
+    ],
+    [
+     2,
+     13.1
+    ],
+    [
+     3,
+     11.9
+    ],
+    [
+     4,
+     11.1
+    ],
+    [
+     5,
+     9.6
+    ],
+    [
+     6,
+     8.1
+    ],
+    [
+     7,
+     6.5
+    ],
+    [
+     8,
+     5.5
+    ],
+    [
+     9,
+     3.6
+    ],
+    [
+     10,
+     2.3
+    ],
+    [
+     11,
+     1.2
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Cholesky",
+   "points": [
+    [
+     1,
+     14.2
+    ],
+    [
+     2,
+     13.6
+    ],
+    [
+     3,
+     10.7
+    ],
+    [
+     4,
+     9.6
+    ],
+    [
+     5,
+     6.9
+    ],
+    [
+     6,
+     5.0
+    ],
+    [
+     7,
+     2.1
+    ],
+    [
+     8,
+     0.3
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Textbook formula",
+   "points": [
+    [
+     1,
+     13.9
+    ],
+    [
+     2,
+     11.9
+    ],
+    [
+     3,
+     8.9
+    ],
+    [
+     4,
+     6.1
+    ],
+    [
+     5,
+     3.9
+    ],
+    [
+     6,
+     1.4
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "y": 3,
+   "label": "Three digits"
+  }
+ ],
+ "coverage": "Constructed numbers, degrees 1 to 12",
+ "source": "TheoremDrive, report TD-2026-03",
+ "license": "CC BY 4.0",
+ "method": "Each fit is compared with the exact answer in fractions. Values below zero are drawn at zero.",
+ "limits": "Noise-free data, one machine, one linear algebra library. With real noise, statistical error usually dominates long before degree 10.",
+ "uncertainty": "No sampling error. The last one or two digits can differ between computers."
+}

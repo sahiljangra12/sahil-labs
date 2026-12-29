@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "id": "asankh-orbit",
+ "order": 1,
+ "name": "AsankhOrbit",
+ "category": "Global data intelligence",
+ "tagline": "One planet, countless questions.",
+ "summary": "Makes public data on countries and economies easy to find, compare and question.",
+ "mission": "AsankhOrbit is where Sahil Labs keeps its picture of the world in numbers. It collects public development data, checks it, and lets anyone chart, compare and download it. Every value shows its year, unit, source and licence, and missing values stay missing.",
+ "role": "The other labs draw on its cleaned country data. TensorIgnition, for example, uses its frozen extract of World Bank data as a teaching dataset.",
+ "areas": [
+  "Global development",
+  "Economics",
+  "Population",
+  "Education",
+  "Energy",
+  "Urban development",
+  "Government statistics",
+  "Public infrastructure"
+ ],
+ "capabilities": [
+  "Country, region and indicator pages with sources and licences",
+  "Comparison and chart tools that run in the browser",
+  "A daily check of each source, with the last verified version kept",
+  "Studies that rerun from frozen data with one command"
+ ],
+ "related": [
+  "strata-dynamo",
+  "vital-parallax",
+  "tensor-ignition"
+ ],
+ "accent": {
+  "dark": "#397BFF",
+  "light": "#1F5FE0"
+ },
+ "url": "https://sahillab.com/asankh-orbit/",
+ "repository": "https://github.com/sahiljangra12/asankh-orbit",
+ "links": [
+  {
+   "label": "Chart studio",
+   "url": "https://sahillab.com/asankh-orbit/chart-studio/"
+  },
+  {
+   "label": "Compare countries",
+   "url": "https://sahillab.com/asankh-orbit/compare/"
+  },
+  {
+   "label": "Country profiles",
+   "url": "https://sahillab.com/asankh-orbit/countries/"
+  }
+ ],
+ "status": "Operational",
+ "founded": "2026-12-29",
+ "approved": true
+}

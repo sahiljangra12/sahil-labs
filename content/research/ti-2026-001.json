@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "TI-2026-001",
+ "division": "tensor-ignition",
+ "title": "What does selecting features too early do to a score?",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "By how much does choosing features on all rows, then cross-validating, inflate accuracy when there is nothing to learn?",
+ "abstract": "If you pick promising columns before you split the data, the test rows have already helped to choose. With thousands of random columns this turns pure noise into an impressive score. The effect is well documented. This study reproduces it for teaching.",
+ "finding": "Choosing features before cross-validation turned pure noise into 94% accuracy. The honest score was 50%.",
+ "method": "Simulated tables of 60 rows with random labels and 20 to 5,000 random features, 200 repeats each. A second program in Python with its own random numbers had to agree.",
+ "limitations": [
+  "One sample size, one model, one way of choosing. Larger samples shrink the effect.",
+  "Real columns are correlated with each other, which changes its size.",
+  "The intervals describe an average over simulated data sets. Single runs spread more widely."
+ ],
+ "domain": "Machine learning",
+ "topics": [
+  "data leakage",
+  "cross-validation",
+  "feature selection"
+ ],
+ "type": "Replication study",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Not peer reviewed",
+ "reproducibility": "Computed twice in two languages",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "Simulated data",
+ "dataUrl": "https://github.com/sahiljangra12/tensor-ignition/blob/main/research/results/TI-2026-001.json",
+ "codeUrl": "https://github.com/sahiljangra12/tensor-ignition/tree/main/src/engine",
+ "resultsUrl": "https://github.com/sahiljangra12/tensor-ignition/blob/main/research/results/TI-2026-001.json",
+ "url": "https://sahillab.com/tensor-ignition/research/ti-2026-001/",
+ "license": "CC BY 4.0",
+ "approved": true,
+ "chart": "leakage"
+}

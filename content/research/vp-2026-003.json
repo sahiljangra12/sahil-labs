@@ -1,0 +1,40 @@
+{
+ "schema": 1,
+ "id": "VP-2026-003",
+ "division": "vital-parallax",
+ "title": "How far ahead can flu forecasts see?",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "How accurately did published FluSight forecasts perform at each horizon?",
+ "abstract": "The CDC combines many teams into one ensemble forecast of flu hospital admissions. Scored over four seasons, it beat a simple baseline in most weeks, but its errors grew with every week ahead and its widest ranges were too narrow three weeks out.",
+ "finding": "The CDC ensemble had 32% less error than a simple baseline and did better in 88 of 96 weeks.",
+ "method": "Every public FluSight forecast was matched to its own target week and scored against final data with the weighted interval score. The interval comes from resampling blocks of four weeks.",
+ "limitations": [
+  "Teams saw early reports that were later revised, but are scored against final data.",
+  "Reporting by hospitals was voluntary for part of the period.",
+  "Past accuracy does not promise future accuracy."
+ ],
+ "domain": "Epidemic forecasting",
+ "topics": [
+  "influenza",
+  "forecasting",
+  "FluSight"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Expert review pending",
+ "reproducibility": "Rerun from frozen data by two separate programs",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "CDC FluSight Forecast Hub",
+ "dataUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-003/data.csv.gz",
+ "codeUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-003/analyze.py",
+ "resultsUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-003/results.json",
+ "url": "https://sahillab.com/vital-parallax/research/VP-2026-003/",
+ "license": "CC BY 4.0",
+ "approved": true,
+ "chart": "flu"
+}

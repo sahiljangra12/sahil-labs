@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "id": "hoekstra-2014",
+ "title": "Robust misinterpretation of confidence intervals",
+ "authors": [
+  "R. Hoekstra",
+  "R. D. Morey",
+  "J. N. Rouder",
+  "E.-J. Wagenmakers"
+ ],
+ "moreAuthors": 0,
+ "institution": "University of Groningen and others",
+ "publisher": "Psychonomic Bulletin & Review",
+ "date": "2014-10",
+ "domain": "Statistics",
+ "evidence": "Peer-reviewed publication",
+ "doi": "10.3758/s13423-013-0572-3",
+ "url": "https://doi.org/10.3758/s13423-013-0572-3",
+ "pmid": "24420726",
+ "openAccess": null,
+ "question": "Do the people who use confidence intervals know what they mean?",
+ "summary": "Psychology researchers and students judged six statements about a confidence interval, all of them false. Both groups accepted more than three on average, and experience made little difference.",
+ "limitations": [
+  "One discipline, and volunteers.",
+  "Judging sentences is a different task from analysing data."
+ ],
+ "access": "Abstract only",
+ "relatedResearch": [],
+ "coverage": "https://sahillab.com/naad-forge/research/the-confidence-interval-quiz/",
+ "origin": "External",
+ "checked": "2026-12-29",
+ "approved": true
+}

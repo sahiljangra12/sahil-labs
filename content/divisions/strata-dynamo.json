@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "id": "strata-dynamo",
+ "order": 3,
+ "name": "StrataDynamo",
+ "category": "Earth and climate intelligence",
+ "tagline": "Understanding Earth. Anticipating change.",
+ "summary": "Explores climate, air, land, water and energy with checked public observations.",
+ "mission": "StrataDynamo brings satellite and ground observations into one place: a globe and a flat map with 17 layers, city and country profiles, and Baltimore heat by neighborhood. Its studies look at how a choice of method can change an environmental headline.",
+ "role": "It supplies the environmental side of questions that VitalParallax asks about health and AsankhOrbit asks about development.",
+ "areas": [
+  "Climate",
+  "Sustainability",
+  "Environmental change",
+  "Remote sensing",
+  "Urban heat",
+  "Water resources",
+  "Earth observation",
+  "Environmental resilience"
+ ],
+ "capabilities": [
+  "A 3D globe and flat map with 17 layers",
+  "Nine downloadable datasets with checksums",
+  "Baltimore heat by neighborhood",
+  "Chart and map studios"
+ ],
+ "related": [
+  "asankh-orbit",
+  "vital-parallax",
+  "naad-forge"
+ ],
+ "accent": {
+  "dark": "#00C896",
+  "light": "#04795B"
+ },
+ "url": "https://sahillab.com/strata-dynamo/",
+ "repository": "https://github.com/sahiljangra12/strata-dynamo",
+ "links": [
+  {
+   "label": "Globe",
+   "url": "https://sahillab.com/strata-dynamo/earth/"
+  },
+  {
+   "label": "Urban heat",
+   "url": "https://sahillab.com/strata-dynamo/urban-heat/"
+  },
+  {
+   "label": "Map studio",
+   "url": "https://sahillab.com/strata-dynamo/map-studio/"
+  }
+ ],
+ "status": "Operational",
+ "founded": "2026-12-29",
+ "approved": true
+}

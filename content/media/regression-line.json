@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "id": "regression-line",
+ "division": "naad-forge",
+ "title": "Change a Regression Line",
+ "kind": "Interactive visual",
+ "description": "Drag one point and see how far it pulls a line.",
+ "url": "https://sahillab.com/naad-forge/visuals/regression-line/",
+ "seconds": null,
+ "poster": null,
+ "sources": [],
+ "topic": "Statistics",
+ "captions": false,
+ "date": "2026-12-29",
+ "license": "CC BY 4.0",
+ "approved": true
+}

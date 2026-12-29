@@ -1,0 +1,54 @@
+{
+ "schema": 1,
+ "id": "tensor-ignition",
+ "order": 5,
+ "name": "TensorIgnition",
+ "category": "Artificial intelligence and technology",
+ "tagline": "Igniting machine intelligence.",
+ "summary": "Builds and tests intelligent systems, and publishes how well they really work.",
+ "mission": "TensorIgnition runs small, complete experiments on machine learning and keeps the tools they need: statistics, simple models and small neural networks that work inside the browser. No language model runs on its site, and none has been evaluated yet.",
+ "role": "It is the engineering lab of the group. Its engine is checked against established statistical software, and its flagship product is Data AI Studio.",
+ "areas": [
+  "Machine learning",
+  "Artificial intelligence",
+  "Data science",
+  "Research software",
+  "Intelligent automation",
+  "Model evaluation",
+  "Applied computational systems"
+ ],
+ "capabilities": [
+  "Nineteen browser experiments and a neural network lab",
+  "Six benchmark suites with 130 questions",
+  "A statistics engine checked against SciPy, R and NIST values",
+  "One small trained digit model with a model card"
+ ],
+ "related": [
+  "theorem-drive",
+  "proof-gravity",
+  "bodh-foundry"
+ ],
+ "accent": {
+  "dark": "#A78BFA",
+  "light": "#6D3FE0"
+ },
+ "url": "https://sahillab.com/tensor-ignition/",
+ "repository": "https://github.com/sahiljangra12/tensor-ignition",
+ "links": [
+  {
+   "label": "AI lab",
+   "url": "https://sahillab.com/tensor-ignition/ai-lab/"
+  },
+  {
+   "label": "Neural network lab",
+   "url": "https://sahillab.com/tensor-ignition/neural-lab/"
+  },
+  {
+   "label": "Benchmarks",
+   "url": "https://sahillab.com/tensor-ignition/benchmarks/"
+  }
+ ],
+ "status": "Operational",
+ "founded": "2026-12-29",
+ "approved": true
+}

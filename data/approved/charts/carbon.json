@@ -1,0 +1,53 @@
+{
+ "id": "carbon",
+ "record": "SD-003",
+ "type": "bars",
+ "title": "Carbon dioxide made and used, per person",
+ "unit": "tonnes of CO₂ per person",
+ "xLabel": "Country",
+ "yLabel": "Tonnes of CO₂ per person",
+ "groups": [
+  "United States",
+  "Switzerland",
+  "Japan",
+  "Germany",
+  "China",
+  "United Kingdom",
+  "South Africa",
+  "India"
+ ],
+ "series": [
+  {
+   "name": "Made in the country",
+   "values": [
+    14.22,
+    3.51,
+    7.83,
+    6.79,
+    8.74,
+    4.59,
+    7.29,
+    2.19
+   ]
+  },
+  {
+   "name": "Used, with imports counted",
+   "values": [
+    15.77,
+    13.07,
+    9.32,
+    8.94,
+    7.67,
+    7.15,
+    5.48,
+    1.83
+   ]
+  }
+ ],
+ "coverage": "Eight of the 97 countries in the study, 2024",
+ "source": "Global Carbon Budget through Our World in Data, calculation by StrataDynamo",
+ "license": "CC BY 4.0",
+ "method": "Fossil and cement CO₂ divided by population, first by where fuel is burned and then by where goods are used.",
+ "limits": "Consumption figures are modelled from trade tables. Land use and other gases are left out.",
+ "uncertainty": "No interval is published per country."
+}

@@ -1,0 +1,71 @@
+name: Test and publish
+# A failed test stops the publish job, so the last good site stays online.
+on:
+  push: { branches: [main], paths-ignore: ["docs/**", "*.md"] }
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ref: { description: "Commit or tag to publish. Leave empty for the newest version, or name an older one to restore it.", required: false, default: "" }
+permissions: { contents: read }
+concurrency: { group: "site-${{ github.event_name == 'pull_request' && github.ref || 'pages' }}", cancel-in-progress: false }
+defaults: { run: { shell: bash } }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs: { sha: "${{ steps.v.outputs.sha }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, ref: "${{ inputs.ref || github.sha }}" }
+      - id: v
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements.txt }
+      - run: npm ci --no-audit --no-fund
+      - run: pip install -q -r requirements.txt
+      - name: Records, duplicates and evidence
+        run: npm run validate
+      - name: Types
+        run: npm run check
+      - run: npm run test:unit
+      - run: npm run test:py
+      - name: Recompute every printed number from the labs' files
+        run: npm run science
+      - name: Build, then check links, titles, privacy and security policy
+        run: npm run build
+        env: { GITHUB_SHA_BUILT: "${{ steps.v.outputs.sha }}" }
+      - name: Install browsers, trying again if a download stalls
+        timeout-minutes: 14
+        run: for i in 1 2 3; do timeout -k 10 240 npx playwright install --with-deps chromium firefox webkit && exit 0; echo "Attempt $i failed"; sleep 5; done; exit 1
+      - name: Browser and accessibility tests in Chromium, Firefox and WebKit
+        run: npm run test:e2e
+        env: { ALL_BROWSERS: "1" }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ failure() }}
+        with: { name: test-results, path: test-results, retention-days: 7, if-no-files-found: ignore }
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with: { path: dist }
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'sahiljangra12/sahil-labs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+  live:
+    needs: [test, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - name: Check the live site page by page
+        run: node scripts/live-check.mjs https://sahillab.com/sahil-labs/ "${{ needs.test.outputs.sha }}"

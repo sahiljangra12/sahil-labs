@@ -1,0 +1,12 @@
+{
+ "schema": 1,
+ "id": "datawise",
+ "division": "bodh-foundry",
+ "title": "Datawise",
+ "kind": "Film course",
+ "description": "Statistics from zero in 29 lessons with films, real data and code. An independent Sahil Lab course that BodhFoundry links to and leaves unchanged.",
+ "url": "https://learn.sahillab.com/",
+ "level": "Beginner",
+ "updated": "2026-12-29",
+ "approved": true
+}

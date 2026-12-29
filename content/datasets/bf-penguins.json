@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "id": "bf-penguins",
+ "division": "bodh-foundry",
+ "title": "Palmer Archipelago penguins",
+ "description": "Body measurements of three species, used across the lessons.",
+ "source": "Horst, Hill and Gorman (2020), palmerpenguins",
+ "sourceUrl": "https://allisonhorst.github.io/palmerpenguins/",
+ "coverage": "Antarctica, 2007 to 2009",
+ "format": "CSV",
+ "license": "CC0 1.0",
+ "url": "https://sahillab.com/bodh-foundry/dataset/penguins/",
+ "downloadUrl": "https://sahillab.com/bodh-foundry/datasets/penguins.csv",
+ "updated": "2026-12-29",
+ "updatePolicy": "Fixed release",
+ "version": "1.0",
+ "relatedResearch": [],
+ "kind": "Public data",
+ "caution": "Shares of birds in the file are not shares of the wild population.",
+ "approved": true
+}

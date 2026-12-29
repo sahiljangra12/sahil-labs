@@ -1,0 +1,5 @@
+# Only needed to redraw the brand files or refresh local copies of images
+shapely
+pillow
+fonttools
+brotli

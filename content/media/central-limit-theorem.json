@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "id": "central-limit-theorem",
+ "division": "naad-forge",
+ "title": "Explore the Central Limit Theorem",
+ "kind": "Interactive visual",
+ "description": "Average enough numbers from almost any shape and a bell appears.",
+ "url": "https://sahillab.com/naad-forge/visuals/central-limit-theorem/",
+ "seconds": null,
+ "poster": null,
+ "sources": [],
+ "topic": "Statistics",
+ "captions": false,
+ "date": "2026-12-29",
+ "license": "CC BY 4.0",
+ "approved": true
+}

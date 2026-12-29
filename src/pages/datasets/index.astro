@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Filter from '../../components/Filter.astro'; import Row from '../../components/Row.astro';
+import { datasets, divisions, u } from '../../lib/data'; const kinds = [...new Set(datasets.map((d) => d.kind))];
+---
+<Base title="Datasets" description="Open datasets used and prepared by Sahil Labs, with source, coverage, license, version and cautions." path="/datasets/">
+  <Head title="Datasets" lead="Prepared by our labs from official or openly licensed sources, or generated for teaching. Please credit the original publisher first." />
+  <section class="wrap" style="padding-bottom:var(--sec)" aria-label="Datasets"><Filter target="dlist" noun="datasets" main={[{ key: 'division', label: 'Lab', options: divisions.filter((d) => datasets.some((x) => x.division === d.id)).map((d) => [d.id, d.name]) }, { key: 'kind', label: 'Kind', options: kinds.map((k) => [k, k]) }]} /><ul class="recs" id="dlist">{datasets.map((d) => <Row title={d.title} href={u(`/datasets/${d.id}/`)} text={d.description} lab={d.division} side={[d.coverage, d.license]} attrs={{ 'data-f': JSON.stringify({ division: d.division, kind: d.kind }), 'data-words': d.source }} />)}</ul></section>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro'; import { entries } from '../lib/index-entries'; import { u } from '../lib/data'; const kinds = [...new Set(entries.map((e) => e.k))];
+---
+<Base title="Search" description="Search research, labs, datasets, software, courses and films at Sahil Labs." path="/search/" noindex>
+  <section class="wrap" style="padding-block:clamp(32px,5vw,64px) var(--sec)"><h1 style="margin-bottom:26px">Search</h1>
+    <form id="sf" class="sform" role="search" action={u('/search/')}><label class="field">Words to look for<input type="search" name="q" autocomplete="off" /></label><label class="field">Show<select name="type"><option value="">Everything</option>{kinds.map((k) => <option value={k}>{k}</option>)}</select></label></form>
+    <p id="sn" role="status" style="margin:22px 0"></p><ul class="recs" id="sr"></ul>
+    <noscript><p>Search needs JavaScript. You can browse the <a href={u('/research/')}>research directory</a> and <a href={u('/labs/')}>the labs</a> without it.</p></noscript></section>
+</Base>
+<style>.sform { display: grid; grid-template-columns: 1fr minmax(180px, 260px); gap: 16px; } @media (max-width: 600px) { .sform { grid-template-columns: 1fr; } } #sr :global(.rec) { padding: 20px 0; }</style>
+<script>
+  import { highlight, search, type Entry } from '../scripts/search-core';
+  const f = document.querySelector<HTMLFormElement>('#sf')!, q = f.elements.namedItem('q') as HTMLInputElement, t = f.elements.namedItem('type') as HTMLSelectElement, n = document.getElementById('sn')!, r = document.getElementById('sr')!, p = new URLSearchParams(location.search);
+  q.value = p.get('q') ?? ''; t.value = p.get('type') ?? ''; if (t.selectedIndex < 0) t.value = ''; let idx: Entry[] | null = null;
+  const run = async (push = true) => {
+    if (push) { const s = new URLSearchParams(); if (q.value.trim()) s.set('q', q.value.trim()); if (t.value) s.set('type', t.value); history.replaceState(null, '', location.pathname + (s.size ? '?' + s : '')); }
+    try { idx ??= (await (await fetch(document.body.dataset.base + 'search-index.json')).json()) as Entry[]; } catch { n.textContent = 'The search index could not be loaded. Check your connection and try again.'; return; }
+    const v = q.value.trim(), h = v ? search(idx, v, t.value) : idx.filter((e) => !t.value || e.k === t.value).map((e) => ({ e }));
+    n.textContent = v ? (h.length ? `${h.length} ${h.length === 1 ? 'result' : 'results'} for “${v}”` : `Nothing matches “${v}”. Try fewer words, or a topic such as heat, forecasting or t-test.`) : `${h.length} entries. Type to search them.`;
+    r.innerHTML = h.map(({ e }) => `<li class="rec"><div><h2 style="font-size:1.2rem;font-stretch:104%"><a href="${e.u}" style="color:var(--ink)">${highlight(e.t, v)}</a></h2><p>${highlight(e.d, v)}</p></div><div class="side"><b>${highlight(e.k, '')}</b>${e.l && e.k !== 'Lab' ? `<div>${highlight(e.l, '')}</div>` : ''}</div></li>`).join('');
+  };
+  f.addEventListener('input', () => void run()); f.addEventListener('submit', (e) => { e.preventDefault(); void run(); }); void run(false); if (!p.get('q')) q.focus();
+</script>

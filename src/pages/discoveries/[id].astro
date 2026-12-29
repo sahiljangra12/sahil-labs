@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { day, nb, discoveries, research, slug, u, type Discovery } from '../../lib/data';
+export const getStaticPaths = () => discoveries.map((d) => ({ params: { id: d.id }, props: { d } }));
+const { d } = Astro.props as { d: Discovery }; const rel = research.filter((r) => d.relatedResearch.includes(r.id));
+---
+<Base title={d.title} description={d.summary} path={`/discoveries/${d.id}/`} type="article" crumbs={[['Discoveries', '/discoveries/']]}>
+  <header class="phead wrap"><span class="tag ext">Not our work. Summary of a published paper</span><h1 class="long" style="margin-top:16px">{nb(d.title)}</h1><p class="lead">{d.authors.join(', ')}{d.moreAuthors ? ' and others' : ''}</p><div class="row"><a class="btn main" href={d.url}>Read the original</a>{d.openAccess && <a class="btn" href={`https://pmc.ncbi.nlm.nih.gov/articles/${d.openAccess}/`}>Free full text</a>}{d.coverage && <a class="btn" href={d.coverage}>NaadForge’s longer summary</a>}</div></header>
+  <div class="wrap two" style="padding-bottom:var(--sec)"><div class="stack"><section><h2>Question</h2><p class="lead">{d.question}</p></section><section><h2>What they found</h2><p class="lead">{d.summary}</p></section><section><h2>Limits</h2><ul class="ticks">{d.limitations.map((l) => <li>{l}</li>)}</ul></section>{rel.length > 0 && <section><h2>Our related work</h2><ul class="ticks">{rel.map((r) => <li><a href={u(`/research/${slug(r.id)}/`)}>{r.title}</a></li>)}</ul></section>}</div>
+    <aside><h2 style="font-size:1.5rem;margin-bottom:18px">Record</h2><dl class="facts"><dt>Published in</dt><dd>{d.publisher}</dd><dt>Date</dt><dd>{day(d.date)}</dd><dt>First institution</dt><dd>{d.institution}</dd><dt>Evidence status</dt><dd>{d.evidence}</dd><dt>Domain</dt><dd>{d.domain}</dd><dt>DOI</dt><dd><a href={d.url}>{d.doi}</a></dd>{d.pmid && <><dt>PubMed</dt><dd><a href={`https://pubmed.ncbi.nlm.nih.gov/${d.pmid}/`}>{d.pmid}</a></dd></>}<dt>What we read</dt><dd>{d.access}</dd><dt>Last checked</dt><dd>{day(d.checked)}</dd></dl></aside></div>
+</Base>

@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "id": "selection-bias",
+ "division": "naad-forge",
+ "title": "Investigate Selection Bias",
+ "kind": "Interactive visual",
+ "description": "Two unrelated qualities become linked once you only look at who got in.",
+ "url": "https://sahillab.com/naad-forge/visuals/selection-bias/",
+ "seconds": null,
+ "poster": null,
+ "sources": [],
+ "topic": "Statistics",
+ "captions": false,
+ "date": "2026-12-29",
+ "license": "CC BY 4.0",
+ "approved": true
+}

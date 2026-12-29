@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro'; import Lab from '../../components/Lab.astro'; import Chart from '../../components/Chart.astro'; import Claims from '../../components/Claims.astro'; import Copy from '../../components/Copy.astro';
+import { abs, nb, charts, datasets, day, discoveries, division, evidence, isUp, publications, research, slug, u, type Research } from '../../lib/data'; import { plain } from '../../lib/cite';
+export const getStaticPaths = () => research.map((r) => ({ params: { id: slug(r.id) }, props: { r } }));
+const { r } = Astro.props as { r: Research }; const pub = publications.find((p) => p.id === r.id)!, d = division(r.division), ds = datasets.filter((x) => x.relatedResearch.includes(r.id)), ext = discoveries.filter((x) => x.relatedResearch.includes(r.id)), near = research.filter((x) => x.id !== r.id && (x.domain === r.domain || x.division === r.division)).slice(0, 3);
+---
+<Base title={r.title} description={r.finding} path={`/research/${slug(r.id)}/`} type="article" crumbs={[['Research', '/research/']]} ld={[{ '@type': 'Article', headline: r.title.slice(0, 110), description: r.finding, datePublished: r.date, author: r.authors.map((n) => ({ '@type': n === 'Sahil' ? 'Person' : 'Organization', name: n })), publisher: { '@type': 'Organization', name: 'Sahil Labs', logo: { '@type': 'ImageObject', url: abs('/icon-512.png') } }, image: abs('/og.png'), mainEntityOfPage: abs(`/research/${slug(r.id)}/`), isBasedOn: r.url }]}>
+  <header class="phead wrap"><Lab id={r.division} /><h1 class="long" style="margin-top:14px">{nb(r.title)}</h1><p class="lead">{nb(r.finding)}</p><div class="row">{isUp(r.division) && <a class="btn main" href={r.url}>Read the full study</a>}{r.pdf && <a class="btn" href={r.pdf}>PDF</a>}<a class="btn" href={u(`/publications/${slug(r.id)}/`)}>Cite</a></div></header>
+  <div class="wrap two" style="padding-bottom:var(--sec)">
+    <div class="stack">
+      {r.chart && <Chart c={charts[r.chart]!} h="h2" />}
+      <section><h2>Question</h2><p class="lead">{r.question}</p></section>
+      <section><h2>Summary</h2><p class="lead">{r.abstract}</p></section>
+      <section><h2>Method</h2><p style="max-width:68ch">{r.method}</p></section>
+      <section><h2>Limits</h2><ul class="ticks">{r.limitations.map((l) => <li>{l}</li>)}</ul></section>
+      <section><h2>Evidence record</h2><Claims id={r.id} /></section>
+      {ext.length > 0 && <section><h2>Related work by other researchers</h2><ul class="ticks">{ext.map((x) => <li><a href={u(`/discoveries/${x.id}/`)}>{x.title}</a>, {x.publisher}, {x.date.slice(0, 4)}</li>)}</ul></section>}
+      {near.length > 0 && <section><h2>Related studies</h2><ul class="ticks">{near.map((x) => <li><a href={u(`/research/${slug(x.id)}/`)}>{x.title}</a></li>)}</ul></section>}
+    </div>
+    <aside class="stack"><section><h2>Record</h2><dl class="facts">
+      <dt>Identifier</dt><dd>{r.id}</dd><dt>Status</dt><dd>{r.status}</dd><dt>Type</dt><dd>{r.type}</dd><dt>Lab</dt><dd>{d.name}</dd><dt>Authors</dt><dd>{r.authors.join(', ')}</dd><dt>Published</dt><dd>{day(r.date)}</dd><dt>Version</dt><dd>{r.version}</dd><dt>Domain</dt><dd>{r.domain}</dd><dt>Reproducibility</dt><dd>{r.reproducibility}</dd><dt>Data source</dt><dd>{r.dataSource}</dd><dt>License</dt><dd>{r.license}</dd><dt>DOI</dt><dd>None assigned</dd><dt>Last verified</dt><dd>{day(evidence.verified)}</dd></dl></section>
+      <section><h2>Files</h2><div class="row"><a class="btn sm" href={r.dataUrl}>Data</a><a class="btn sm" href={r.codeUrl}>Code</a><a class="btn sm" href={r.resultsUrl}>Results</a></div>{ds.length > 0 && <ul class="ticks" style="margin-top:16px">{ds.map((x) => <li><a href={u(`/datasets/${x.id}/`)}>{x.title}</a></li>)}</ul>}</section>
+      <section><h2>Cite this study</h2><Copy text={plain(pub)} /></section>
+    </aside>
+  </div>
+</Base>

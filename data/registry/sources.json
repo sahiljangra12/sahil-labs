@@ -1,0 +1,86 @@
+{
+ "schema": 1,
+ "note": "Every outside file the daily job may read, besides the study files named in scripts/verification/recompute.py and Crossref.",
+ "sources": [
+  {
+   "id": "asankh-orbit-sitemap",
+   "division": "asankh-orbit",
+   "kind": "sitemap",
+   "url": "https://sahillab.com/asankh-orbit/sitemap.xml",
+   "match": "/research/[^/]+/$",
+   "permission": "Public file of a Sahil Labs division. Read only."
+  },
+  {
+   "id": "proof-gravity-sitemap",
+   "division": "proof-gravity",
+   "kind": "sitemap",
+   "url": "https://sahillab.com/proof-gravity/sitemap.xml",
+   "match": "/research/[^/]+/$",
+   "permission": "Public file of a Sahil Labs division. Read only."
+  },
+  {
+   "id": "strata-dynamo-sitemap",
+   "division": "strata-dynamo",
+   "kind": "sitemap",
+   "url": "https://sahillab.com/strata-dynamo/sitemap.xml",
+   "match": "/research/[^/]+/$",
+   "permission": "Public file of a Sahil Labs division. Read only."
+  },
+  {
+   "id": "vital-parallax-sitemap",
+   "division": "vital-parallax",
+   "kind": "sitemap",
+   "url": "https://sahillab.com/vital-parallax/sitemap.xml",
+   "match": "/research/[^/]+/$",
+   "permission": "Public file of a Sahil Labs division. Read only."
+  },
+  {
+   "id": "tensor-ignition-sitemap",
+   "division": "tensor-ignition",
+   "kind": "sitemap",
+   "url": "https://sahillab.com/tensor-ignition/sitemap.xml",
+   "match": "/research/[^/]+/$",
+   "permission": "Public file of a Sahil Labs division. Read only."
+  },
+  {
+   "id": "theorem-drive-sitemap",
+   "division": "theorem-drive",
+   "kind": "sitemap",
+   "url": "https://sahillab.com/theorem-drive/sitemap.xml",
+   "match": "/research/[^/]+/$",
+   "permission": "Public file of a Sahil Labs division. Read only."
+  },
+  {
+   "id": "bodh-foundry-sitemap",
+   "division": "bodh-foundry",
+   "kind": "sitemap",
+   "url": "https://sahillab.com/bodh-foundry/sitemap.xml",
+   "match": "/research/[^/]+/$",
+   "permission": "Public file of a Sahil Labs division. Read only."
+  },
+  {
+   "id": "naad-forge-sitemap",
+   "division": "naad-forge",
+   "kind": "sitemap",
+   "url": "https://sahillab.com/naad-forge/sitemap.xml",
+   "match": "/(originals|shorts|visuals|stories|research)/[^/]+/$",
+   "permission": "Public file of a Sahil Labs division. Read only."
+  },
+  {
+   "id": "naad-forge-research",
+   "division": "naad-forge",
+   "kind": "research",
+   "url": "https://sahillab.com/naad-forge/research.json",
+   "match": "",
+   "permission": "Public file of a Sahil Labs division. Read only."
+  },
+  {
+   "id": "naad-forge-productions",
+   "division": "naad-forge",
+   "kind": "productions",
+   "url": "https://sahillab.com/naad-forge/productions.json",
+   "match": "",
+   "permission": "Public file of a Sahil Labs division. Read only."
+  }
+ ]
+}

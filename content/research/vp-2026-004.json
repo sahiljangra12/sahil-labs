@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "id": "VP-2026-004",
+ "division": "vital-parallax",
+ "title": "Close to a clinic, far from care: access in Baltimore",
+ "authors": [
+  "Sahil Lab"
+ ],
+ "question": "How do published access indicators vary across Baltimore neighborhoods?",
+ "abstract": "In Baltimore, the poorest tracts lie nearer to a community health center than the least poor ones. Yet far more of their households have no vehicle, and nearly everyone lives in an official shortage area. Distance alone is a poor measure of access.",
+ "finding": "In the poorest fifth of tracts, 43% of households have no vehicle and 97% of people live in a designated primary care shortage area.",
+ "method": "198 census tracts sorted by poverty into five groups of about equal population. Survey values carry 95% intervals, and distances are straight lines to the nearest site.",
+ "limitations": [
+  "Straight-line distance ignores roads, buses, safety and opening hours.",
+  "Private practices and pharmacies are missing, because no complete open list exists.",
+  "Grouping by area says nothing certain about any household."
+ ],
+ "domain": "Access to care",
+ "topics": [
+  "Baltimore",
+  "health access",
+  "poverty"
+ ],
+ "type": "Original research",
+ "origin": "Sahil Labs",
+ "peerReviewed": false,
+ "status": "Computed and rechecked. Expert review pending",
+ "reproducibility": "Rerun from frozen data by two separate programs",
+ "date": "2026-12-29",
+ "version": "1.0",
+ "doi": null,
+ "dataSource": "US Census Bureau, CDC PLACES, HRSA and CMS",
+ "dataUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-004/data.csv.gz",
+ "codeUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-004/analyze.py",
+ "resultsUrl": "https://github.com/sahiljangra12/vital-parallax/blob/main/research/investigations/VP-2026-004/results.json",
+ "url": "https://sahillab.com/vital-parallax/research/VP-2026-004/",
+ "license": "US public domain",
+ "approved": true
+}

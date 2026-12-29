@@ -1,0 +1,98 @@
+{
+ "id": "zoning",
+ "record": "SD-002",
+ "type": "histogram",
+ "title": "A thousand ways to draw Baltimore's neighborhoods",
+ "unit": "random zonings",
+ "xLabel": "Correlation between poverty and ground heat",
+ "yLabel": "Number of random zonings",
+ "bins": [
+  [
+   -0.0,
+   0.05,
+   0
+  ],
+  [
+   0.05,
+   0.1,
+   5
+  ],
+  [
+   0.1,
+   0.15,
+   29
+  ],
+  [
+   0.15,
+   0.2,
+   39
+  ],
+  [
+   0.2,
+   0.25,
+   89
+  ],
+  [
+   0.25,
+   0.3,
+   140
+  ],
+  [
+   0.3,
+   0.35,
+   179
+  ],
+  [
+   0.35,
+   0.4,
+   207
+  ],
+  [
+   0.4,
+   0.45,
+   143
+  ],
+  [
+   0.45,
+   0.5,
+   93
+  ],
+  [
+   0.5,
+   0.55,
+   51
+  ],
+  [
+   0.55,
+   0.6,
+   19
+  ],
+  [
+   0.6,
+   0.65,
+   5
+  ],
+  [
+   0.65,
+   0.7,
+   1
+  ],
+  [
+   0.7,
+   0.75,
+   0
+  ]
+ ],
+ "refs": [
+  {
+   "x": 0.35,
+   "label": "Official community areas: 0.35"
+  }
+ ],
+ "coverage": "197 census tracts, 583,600 residents, summers 2019 to 2025",
+ "source": "Landsat, American Community Survey and city data, calculation by StrataDynamo",
+ "license": "US public domain",
+ "method": "Tracts were merged at random into 55 connected zones, 1,000 times, and the correlation was worked out each time.",
+ "limits": "Ground temperature at one time of day. It is not air temperature, exposure or health, and a correlation does not show a cause.",
+ "uncertainty": "The spread shows how much the choice of boundaries matters. Survey error in poverty is not carried through."
+}
