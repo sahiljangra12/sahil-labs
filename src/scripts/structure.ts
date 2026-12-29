@@ -23,17 +23,17 @@ function fit(c: HTMLCanvasElement) { const d = Math.min(2, devicePixelRatio || 1
 export function opening(done: () => void) {
   const el = document.getElementById('intro')!, c = el.querySelector('canvas')!, tag = el.querySelector<HTMLElement>('.tagline')!, letters = brand.letters.map((d) => new Path2D(d)), star = new Path2D(brand.star), sym = new Path2D(brand.symbol), wstar = new Path2D(brand.wordStar), ww = brand.wordBox[2]!;
   try { sessionStorage.setItem('sl-intro', '1'); } catch { /* private mode */ }
-  let t0 = 0, ended = false, raf = 0;
+  let t0 = 0, prev = 0, late = 0, ended = false, raf = 0;
   const end = (fast = false) => { if (ended) return; ended = true; cancelAnimationFrame(raf); el.classList.add('out'); if (fast) el.style.transitionDuration = '.2s'; document.documentElement.classList.remove('intro'); setTimeout(() => el.remove(), fast ? 220 : 560); ['keydown', 'wheel', 'touchmove'].forEach((n) => removeEventListener(n, skip)); done(); };
   const skip = () => end(true); el.querySelector('button')!.addEventListener('click', skip); ['keydown', 'wheel', 'touchmove'].forEach((n) => addEventListener(n, skip, { passive: true }));
   const tick = (now: number) => {
-    t0 ||= now; const t = (now - t0) / 1000; if (document.hidden || t > 4.1) return end();
+    t0 ||= now; if (prev && now - prev > 55) late++; prev = now; const lite = late > 3; /* a slow device gets the points and the S, without the fine lines */ const t = (now - t0) / 1000; if (document.hidden || t > 4.1) return end();
     const { g, w, h } = fit(c), R = Math.min(w * 0.3, h * 0.2, 170), cx = w / 2, cy = h * 0.41, a = ease(seg(t, 0.35, 1.9)), yaw = -2.5 * (1 - a), pitch = 1.05 * (1 - a), flat = seg(a, 0.7, 1), S = seg(t, 1.85, 2.55), solid = seg(t, 2.35, 2.7), r = R * (1 + 0.55 * (1 - a));
     const pts = CORNERS.map((v) => project(turn(v, yaw, pitch), r, flat)); g.save(); g.translate(cx, cy);
     // coordinates
-    g.strokeStyle = '#94A3B8'; g.lineWidth = 1; g.globalAlpha = 0.16 * seg(t, 0, 0.5) * (1 - solid); const st = R / 2; for (let i = -8; i <= 8; i++) { g.beginPath(); g.moveTo(i * st, -h); g.lineTo(i * st, h); g.moveTo(-w, i * st); g.lineTo(w, i * st); g.globalAlpha *= 0.96; g.stroke(); }
+    g.strokeStyle = '#94A3B8'; g.lineWidth = 1; g.globalAlpha = 0.16 * seg(t, 0, 0.5) * (1 - solid); const st = R / 2; if (!lite && solid < 1) for (let i = -8; i <= 8; i++) { g.beginPath(); g.moveTo(i * st, -h); g.lineTo(i * st, h); g.moveTo(-w, i * st); g.lineTo(w, i * st); g.globalAlpha *= 0.96; g.stroke(); }
     const net = (E: [number, number][], al: number) => { for (const [i, j] of E) { const p = pts[i]!, q = pts[j]!; g.globalAlpha = al * (0.45 + 0.3 * (p[2] + q[2])); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); } };
-    g.strokeStyle = '#5CD6FF'; net(CHORDS, 0.4 * seg(t, 1.1, 1.8) * (1 - solid)); g.strokeStyle = '#F8FAFC'; g.lineWidth = 1.2; net(EDGES, 0.9 * seg(t, 0.6, 1.3) * (1 - solid));
+    g.strokeStyle = '#5CD6FF'; if (!lite && solid < 1) net(CHORDS, 0.4 * seg(t, 1.1, 1.8) * (1 - solid)); g.strokeStyle = '#F8FAFC'; g.lineWidth = 1.2; if (solid < 1) net(EDGES, 0.9 * seg(t, 0.6, 1.3) * (1 - solid));
     g.fillStyle = '#F8FAFC'; pts.forEach((p, i) => { g.globalAlpha = seg(t, i * 0.05, 0.3 + i * 0.05) * (1 - solid); g.beginPath(); g.arc(p[0], p[1], 3.4 + p[2] * 1.4, 0, 7); g.fill(); });
     if (S > 0 && solid < 1) { g.globalAlpha = 1; g.strokeStyle = '#F8FAFC'; g.lineJoin = 'miter'; g.miterLimit = 8; g.lineCap = 'butt'; g.lineWidth = R * (0.03 + 0.27 * out(S)); line(g, pts.map((p) => [p[0], p[1]]), out(S)); }
     const k = R / 100; g.scale(k, k); g.fillStyle = '#F8FAFC'; if (solid >= 1) { g.globalAlpha = 1; g.fill(sym); }
@@ -59,11 +59,12 @@ export function hero(host: HTMLElement) {
     nodes.forEach((n, i) => { const q = pts[i]!, d = q[2] / 1.2; n.style.transform = `translate(-50%, -50%) translate(${(w / 2 + q[0]).toFixed(1)}px, ${(h / 2 + q[1]).toFixed(1)}px) scale(${(0.94 + 0.16 * d * (1 - e)).toFixed(3)})`; n.style.zIndex = String(Math.round(10 + d * 8)); n.style.opacity = hot >= 0 && hot !== i && !rel[hot]!.includes(i) ? '.38' : '1'; });
   };
   const busy = () => run || drag || Math.abs(goal - lined) > 0.001 || Math.abs(vy) > 0.0004;
-  const tick = (t: number) => { const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t; if (run && !drag && hot < 0 && goal === 0) yaw += dt * 0.16; if (!drag) { yaw += vy; vy *= 0.94; } lined += Math.sign(goal - lined) * Math.min(Math.abs(goal - lined), dt / 1.1); paint(); raf = seen && !document.hidden && busy() ? requestAnimationFrame(tick) : 0; };
+  let late = 0;
+  const tick = (t: number) => { const real = (t - (last || t)) / 1000, dt = Math.min(0.05, real); last = t; late = real > 0.07 ? late + 1 : Math.max(0, late - 0.25); if (late > 24 && run) { run = false; late = 0; label(); } /* too slow to look smooth: hold still, the visitor can restart it */ if (run && !drag && hot < 0 && goal === 0) yaw += dt * 0.16; if (!drag) { yaw += vy; vy *= 0.94; } lined += Math.sign(goal - lined) * Math.min(Math.abs(goal - lined), Math.min(0.3, real) / 1.1); paint(); raf = seen && !document.hidden && busy() ? requestAnimationFrame(tick) : 0; };
   const wake = () => { if (!raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } };
   const label = () => { pause.setAttribute('aria-label', run ? 'Pause the rotation' : 'Start the rotation'); pause.classList.toggle('off', !run); line_.textContent = goal ? 'Turn it again' : 'Line it up'; line_.setAttribute('aria-pressed', String(!!goal)); };
-  const caption = (i: number) => { hot = i; cap.innerHTML = i < 0 ? (goal ? 'Lined up, the eight corners spell our S.' : idle) : ''; if (i >= 0) { const b = document.createElement('b'); b.textContent = nodes[i]!.dataset.name!; cap.append(b, ` ${nodes[i]!.dataset.cat}`); } wake(); };
-  nodes.forEach((n, i) => { n.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') caption(i); }); n.addEventListener('pointerleave', () => caption(-1)); n.addEventListener('focus', () => caption(i)); n.addEventListener('blur', () => caption(-1)); n.addEventListener('dragstart', (e) => e.preventDefault()); });
+  const caption = (j: number) => { const i = j < 0 ? nodes.indexOf(document.activeElement as HTMLElement) : j; hot = i; cap.innerHTML = i < 0 ? (goal ? 'Lined up, the eight corners spell our S.' : idle) : ''; if (i >= 0) { const b = document.createElement('b'); b.textContent = nodes[i]!.dataset.name!; cap.append(b, ` ${nodes[i]!.dataset.cat}`); } wake(); };
+  nodes.forEach((n, i) => { n.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') caption(i); }); n.addEventListener('pointerleave', () => caption(-1)); n.addEventListener('focus', () => caption(i)); n.addEventListener('blur', () => { setTimeout(() => caption(-1)); }); n.addEventListener('dragstart', (e) => e.preventDefault()); });
   let moved = 0;
   stage.addEventListener('pointerdown', (e) => { if (e.button) return; drag = [e.clientX, e.clientY, e.pointerId]; moved = 0; vy = 0; wake(); });
   addEventListener('pointermove', (e) => { if (!drag || drag[2] !== e.pointerId) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; moved += Math.abs(dx) + Math.abs(dy); if (moved > 6 && goal) { goal = 0; label(); } vy = dx * 0.0016; yaw += dx * 0.008; if (e.pointerType === 'mouse') pitch = Math.max(-1.2, Math.min(1.2, pitch + dy * 0.006)); drag = [e.clientX, e.clientY, e.pointerId]; wake(); });

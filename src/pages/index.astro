@@ -85,8 +85,7 @@ const ld = [{ '@type': 'Organization', '@id': abs('/#org'), name: 'Sahil Labs', 
 <script>
   import { hero, opening } from '../scripts/structure';
   const host = document.querySelector<HTMLElement>('[data-structure]')!;
-  if (document.documentElement.classList.contains('intro')) opening(() => {}); else document.getElementById('intro')?.remove();
-  hero(host);
+  if (document.documentElement.classList.contains('intro')) opening(() => hero(host)); else { document.getElementById('intro')?.remove(); hero(host); }
   const rows = [...document.querySelectorAll<HTMLElement>('.labrow')], pics = [...document.querySelectorAll('.peek img')];
   const show = (r: HTMLElement) => { rows.forEach((x) => x.classList.toggle('on', x === r)); pics.forEach((p, i) => p.classList.toggle('on', i === Number(r.dataset.i))); };
   rows.forEach((r) => { r.addEventListener('pointerenter', () => show(r)); r.addEventListener('focusin', () => show(r)); }); rows[0]?.classList.add('on');
