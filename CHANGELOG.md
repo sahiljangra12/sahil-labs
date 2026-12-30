@@ -1,5 +1,9 @@
 # Changelog
 
+## 30 December 2026
+
+The light and dark switch is now in the header. The opening takes about two and a half seconds. The shared kit has a search box that covers every page of a site and forgives a typing slip, and a header that fits small laptops.
+
 ## 1.1.0 (2026-12-29)
 
 - The logo is now the Sahil Lab logo with one letter added. The eight lab logos are redrawn as one family with the same alphabet, cuts and star.

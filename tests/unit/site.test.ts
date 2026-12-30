@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { near, search, highlight } from '../../src/scripts/search-core';
+import { correct, near, search, searchLoose, highlight } from '../../src/scripts/search-core';
 import { entries } from '../../src/lib/index-entries';
 import { charts, claimsFor, discoveries, divisions, evidence, nb, publications, research, media } from '../../src/lib/data';
 import { csv, draw, frame, table } from '../../src/lib/chart';
@@ -50,3 +50,4 @@ describe('logo', () => {
   it('uses the first letter of SAHIL, made smaller, as the last letter of LABS', () => { const cmd = (d: string) => d.replace(/[^MLQCZ]/g, ''); expect(cmd(own.parts[8]!)).toBe(cmd(own.parts[0]!)); });
   it('exists for every lab', () => { expect(Object.keys(fam).sort()).toEqual(['sahil-labs', ...divisions.map((d) => d.id)].sort()); });
 });
+describe('whole-site search', () => { const E = [{ t: 'Linear regression', k: 'Page', u: 'a/', d: '', g: '' }, { t: 'Baltimore clinics', k: 'Page', u: 'b/', d: '', g: '' }]; it('puts one slip right and leaves known words alone', () => { const V = new Set(['regression', 'linear']); expect(correct('regresion', V)).toBe('regression'); expect(correct('linear', V)).toBeNull(); expect(correct('zzqqxx', V)).toBeNull(); }); it('falls back to the closest pages', () => { const r = searchLoose(E, 'baltimore heat'); expect(r.partial).toBe(true); expect(r.hits[0]!.e.u).toBe('b/'); }); });

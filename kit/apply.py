@@ -5,7 +5,7 @@ from PIL import Image
 K = Path(__file__).resolve().parent; ROOT = K.parent
 def main(lab, repo):
     out = repo / "src" / "family"; out.mkdir(parents=True, exist_ok=True)
-    for f in ("labs.css", "Mark.astro", "LabsRow.astro", "Header.astro", "Footer.astro", "Brand.astro", "labs.ts", "shell.ts", "family.json"): shutil.copy(K / f, out / f)
+    for f in ("labs.css", "Mark.astro", "LabsRow.astro", "Header.astro", "Footer.astro", "Brand.astro", "labs.ts", "shell.ts", "family.json", "Find.astro", "find.ts", "search-core.ts", "site-index.mjs"): shutil.copy(K / f, out / f)
     shutil.copytree(K / "fonts", out / "fonts", dirs_exist_ok=True)
     (out / "README.md").write_text("# Shared design\n\nThese files are the same in Sahil Labs and all eight labs. Change them in the sahil-labs repository, in `kit/`, and copy them here with `python kit/apply.py`.\n")
     src = ROOT / "public" / "brand" / lab; dst = repo / "public" / ("brand" if lab == "naad-forge" else "branding"); dst.mkdir(parents=True, exist_ok=True)
