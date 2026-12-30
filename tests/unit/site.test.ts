@@ -7,8 +7,7 @@ import { bibtex, plain, ris } from '../../src/lib/cite';
 import { ics } from '../../src/lib/ics';
 import { files } from '../../src/lib/api';
 import { routes } from '../../src/lib/routes';
-import { CHORDS, CORNERS, EDGES, project, turn } from '../../src/scripts/structure';
-import brand from '../../src/lib/brand.json';
+import fam from '../../kit/family.json';
 
 describe('search', () => {
   const top = (q: string) => search(entries, q)[0]?.e;
@@ -45,8 +44,9 @@ describe('calendar file', () => {
 describe('public files', () => {
   it('are complete and serialisable', () => { expect(Object.keys(files).sort()).toEqual(['datasets', 'divisions', 'latest', 'public-status', 'publications', 'research']); expect((files.divisions as { count: number }).count).toBe(divisions.length); expect(JSON.stringify(files)).not.toMatch(/"approved"/); });
 });
-describe('structure', () => {
-  it('is a regular octagon seen along its axis, and the S passes through its centre', () => { const p = CORNERS.map((v) => project(v, 100, 1)); for (const q of p) expect(Math.hypot(q[0], q[1])).toBeCloseTo(100, 6); expect(p[3]![0] + p[4]![0]).toBeCloseTo(0, 6); expect(p[3]![1] + p[4]![1]).toBeCloseTo(0, 6); });
-  it('keeps its shape while it turns', () => { const d = (a: number[], b: number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!); for (const [i, j] of CHORDS) expect(d(turn(CORNERS[i]!, 1.1, 0.4), turn(CORNERS[j]!, 1.1, 0.4))).toBeCloseTo(d(CORNERS[i]!, CORNERS[j]!), 9); });
-  it('has 16 edges, 28 connections and eight corners', () => { expect(new Set(EDGES.map(([a, b]) => [a, b].sort().join())).size).toBe(16); expect(CHORDS).toHaveLength(28); expect(brand.order).toHaveLength(8); expect(divisions).toHaveLength(8); });
+describe('logo', () => {
+  const own = fam['sahil-labs'];
+  it('is the Sahil Lab logo with one more letter: five, four, the arc and the star', () => { expect(own.parts).toHaveLength(11); for (const d of own.parts) expect(d).toMatch(/^M[-\d. MLQCZ]+Z$/); });
+  it('uses the first letter of SAHIL, made smaller, as the last letter of LABS', () => { const cmd = (d: string) => d.replace(/[^MLQCZ]/g, ''); expect(cmd(own.parts[8]!)).toBe(cmd(own.parts[0]!)); });
+  it('exists for every lab', () => { expect(Object.keys(fam).sort()).toEqual(['sahil-labs', ...divisions.map((d) => d.id)].sort()); });
 });

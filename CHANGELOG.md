@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-29)
+
+- The logo is now the Sahil Lab logo with one letter added. The eight lab logos are redrawn as one family with the same alphabet, cuts and star.
+- The home page is a series of full-screen views, one for each lab, with a new opening built from the logo.
+- `kit/` holds the header, menu, footer, type, buttons and greys shared by Sahil Labs and all eight labs.
+
 ## 1.0.1 (2026-12-29)
 
 The home page structure turns at an angle where no lab logo ever covers another. TypeScript stays on version 6 until the Astro checker supports 7.

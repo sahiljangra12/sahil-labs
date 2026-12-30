@@ -1,24 +1,28 @@
-# Brand
+# Brand guidelines
 
-**Idea.** Take the eight corners of a regular octagon, one per founding lab. One unbroken line through all of them draws an S, and its long stroke passes exactly through the centre. In three dimensions the corners belong to a square antiprism: turned, it is a network; seen end-on, it is our letter. The opening and the home page show this.
+## Logo
 
-**Family.** The wide letters, the open A and the four-point star come from the Sahil Lab identity. The 45-degree cuts, the octagon and the straight construction belong to Sahil Labs. The original logo is not altered or reused.
+The Sahil Labs logo is the Sahil Lab logo with one letter added. The word SAHIL, the arc, the star and the letters L, A and B keep the shapes and places measured from the original artwork (`brand/fit_original.py`, `brand/original-curves.json`). The new S is the first letter of SAHIL at the size of the small line, which stays centred where it was. Redrawn as vectors, the original artwork and ours overlap by 97 percent; the rest is the soft edge of the picture it was traced from.
 
-**The plural S.** The S that opens SAHIL and the S that closes LABS are the same shape, and the star stands on the last one.
+The original Sahil Lab logo and its website are not changed by this project.
 
-| File in `public/brand/` | Use |
-|---|---|
-| `logo-horizontal-*` | First choice |
-| `logo-vertical-*` | Square or tall spaces |
-| `wordmark-*` | Where the symbol is already present |
-| `symbol-*` | Avatars, watermarks, report covers |
-| `app-icon.svg`, `social-profile.png` | Apps and social profiles |
-| `../favicon.svg` | Under 32 px: heavier line, no star |
+The symbol is the S crossed by the arc and the star, the way the arc crosses the I and the L in the logo.
 
-`-dark` files are for dark backgrounds, `-light` for light ones, `-mono-*` for one colour. Keep clear space of one letter height. Do not stretch, outline, recolour or rotate. Redraw with `python brand/build.py`.
+## The eight labs
 
-**Colour.** Deep space `#05070A`, research black `#0B0E14`, graphite `#191E27`, platinum `#E5E7EB`, scientific white `#F8FAFC`, electric blue `#397BFF`, ice cyan `#5CD6FF`, muted silver `#94A3B8`. Chart colours are separate and were tested for colour-blind readers: `#4F8DFF #D98A1F #1FAE7A` on dark, `#1F5FE0 #B8650A #0B8A5F` on light.
+One alphabet, with the cuts and round turns of the original, and one star at one angle. Each symbol carries one idea: an A with an orbit, a gravity well, a layered planet, two lines of sight, a tensor with one lit cell, a T that points forward, an open book, and an N drawn as a wave.
 
-**Type.** Mona Sans, one family. Headlines are wide, text is normal width.
+## Rules
 
-**Reports and papers.** Horizontal logo top left at 9 mm, title in Mona Sans wide, status line directly under the title ("Working paper. Not peer reviewed"), identifier and version in the footer.
+- One colour: white on dark or black on light.
+- Clear space of half the symbol's height on every side.
+- The symbol alone below 110 pixels in width.
+- No tilt, outline, glow or gradient.
+
+## Type and colour
+
+Mona Sans (SIL Open Font License), sentence case. Black, white and one set of greys. Colour is kept for data and status.
+
+## Files
+
+`python brand/family.py` draws every logo file into `public/brand/<id>/` and the shapes used by the sites into `kit/family.json`. `python kit/previews.py FOLDER` draws the link previews. `python kit/apply.py LAB PATH` copies the shared design into a lab's repository.

@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
+import Opening from '../components/Opening.astro';
 import Lab from '../components/Lab.astro';
-import LabLogo from '../components/LabLogo.astro';
+import Mark from '../../kit/Mark.astro';
 import Chart from '../components/Chart.astro';
 import { abs, charts, claimsFor, dashboards, datasets, day, discoveries, divisions, education, isUp, media, mins, nb, research, slug, software, u } from '../lib/data';
 const feat = ['SD-001', 'AO-2026-001', 'TI-2026-001'].map((id) => research.find((r) => r.id === id)!);
@@ -10,24 +10,31 @@ const latest = research.filter((r) => !feat.includes(r)).slice(0, 4);
 const films = media.filter((m) => m.poster), learn = ['datawise', 'bodh-courses', 'theorem-laboratories', 'ai-lab'].map((id) => education.find((e) => e.id === id)!);
 const principles = [['Evidence', 'A number is published only when it can be traced to its source and worked out again.'], ['Transparency', 'Every study shows its method, its limits and what was not checked.'], ['Reproducibility', 'Data and code are public wherever the source allows it, with the command that reruns them.'], ['Intellectual honesty', 'Automated checks are called automated checks. Nothing here is described as peer reviewed unless it was.'], ['Open communication', 'Findings are written for people outside the field, with the uncertainty left in.'], ['Responsible technology', 'Tools run in your browser where they can, and visitors are not tracked by this site.']];
 const ld = [{ '@type': 'Organization', '@id': abs('/#org'), name: 'Sahil Labs', url: abs('/'), logo: abs('/icon-512.png'), description: 'An independent research initiative with eight divisions in science, mathematics, artificial intelligence, open data, education and media.', founder: { '@type': 'Person', name: 'Sahil', url: abs('/founder/') }, sameAs: ['https://github.com/sahiljangra12'] }, { '@type': 'WebSite', name: 'Sahil Labs', url: abs('/'), publisher: { '@id': abs('/#org') } }];
+const panels: [id: string, title: string, text: string, credit?: string][] = [
+  ['asankh-orbit', 'The world, in numbers you can check', 'Public data on 217 economies, easy to find, compare and question.', 'Orbital sunrise over the Atlantic Ocean. Image: NASA'],
+  ['strata-dynamo', 'A living planet.|A changing world.', 'Climate, air, land, water and energy, from satellites and ground stations.', 'NASA Blue Marble and city lights, drawn by StrataDynamo'],
+  ['vital-parallax', 'Health beyond the individual', 'How geography, income and access to care shape the health of whole populations.', 'Each dot stands for about 1.4 million people'],
+  ['tensor-ignition', 'Intelligence that advances discovery', 'Small, complete machine learning experiments that run in your browser.', '1,728 handwritten digits as one tensor'],
+  ['proof-gravity', 'How strong is the evidence?', 'Recompute printed results, audit data and check references, without uploading a file.', 'Each point is one simulated study, settling toward the true value'],
+  ['theorem-drive', 'Every discovery begins with a question', 'Mathematics and statistics you can move with your hands.', 'A grid of 2,304 points under one matrix'],
+  ['bodh-foundry', 'Understand anything.|Discover something.', 'Lessons in data science, statistics and research, with real data.', '342 penguins in three species'],
+  ['naad-forge', 'The world is more interesting when you understand it', 'Films and visual stories that show the evidence behind every claim.', 'From the film The Wait That Almost Never Happens'],
+];
 ---
-<Base title="Sahil Labs: exploring the questions that shape tomorrow" description="An independent research ecosystem bringing together science, mathematics, artificial intelligence, open data and education." path="/" ld={ld} intro>
-  <div id="intro" slot="before" role="presentation"><canvas aria-hidden="true"></canvas><p class="tagline" aria-hidden="true">Research. Intelligence. Discovery.</p><button class="btn sm" type="button">Skip intro</button></div>
-
-  <section class="hero wrap" aria-labelledby="h-hero">
-    <div class="say">
-      <div class="word"><Logo kind="word" /></div>
-      <h1 id="h-hero"><span class="sr">Sahil Labs. </span>Exploring the questions that shape tomorrow.</h1>
-      <p class="lead">An independent research ecosystem bringing together science, mathematics, artificial intelligence, open data and education.</p>
-      <div class="row"><a class="btn main" href={u('/labs/')}>Explore our labs</a><a class="btn" href={u('/research/')}>Discover research</a></div>
-    </div>
-    <div class="struct" data-structure>
-      <div class="stage"><canvas aria-hidden="true"></canvas>
-        {divisions.map((d) => <a class="node" href={u(`/labs/${d.id}/`)} data-id={d.id} data-name={d.name} data-cat={d.category} data-related={d.related.join(' ')} aria-label={`${d.name}, ${d.category}`} draggable="false"><img class="lg d" src={u(`/logos/${d.id}-dark.svg`)} width="34" height="34" alt="" /><img class="lg l" src={u(`/logos/${d.id}-light.svg`)} width="34" height="34" alt="" /></a>)}
-      </div>
-      <p class="cap">Eight labs, one structure. Drag to turn it.</p>
-      <div class="ctl"><button class="btn sm" type="button" data-line>Line it up</button><button class="icon pp" type="button" data-pause aria-label="Pause the rotation"><svg class="a" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" /></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></button></div>
-    </div>
+<Base title="Sahil Labs: exploring the questions that shape tomorrow" description="An independent research ecosystem bringing together science, mathematics, artificial intelligence, open data and education." path="/" ld={ld} intro over>
+  <Opening slot="before" />
+  <section class="panel night first" aria-labelledby="h-hero">
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset={u('/images/panels/night-p.webp')} /><source media="(max-width: 1200px)" srcset={u('/images/panels/night-m.webp')} /><img src={u('/images/panels/night.webp')} width="2400" height="1350" alt="" fetchpriority="high" /></picture>
+    <div class="wrap"><h1 id="h-hero"><span class="sr">Sahil Labs. </span>Exploring the questions that shape tomorrow.</h1>
+      <p>An independent research ecosystem bringing together science, mathematics, artificial intelligence, open data and education.</p>
+      <div class="row"><a class="btn main" href={u('/labs/')}>Explore our labs</a><a class="btn" href={u('/research/')}>Discover research</a></div></div>
+    <p class="credit">City lights around the Persian Gulf, from the space station. Image: NASA</p>
+  </section>
+  <section aria-labelledby="h-labs"><h2 id="h-labs" class="sr">Our eight labs</h2>
+    {panels.map(([id, title, text, credit]) => { const d = divisions.find((x) => x.id === id)!; return <article class:list={['panel', 'night', id]}>
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset={u(`/images/panels/${id}-p.webp`)} /><source media="(max-width: 1200px)" srcset={u(`/images/panels/${id}-m.webp`)} /><img src={u(`/images/panels/${id}.webp`)} width="2400" height="1350" alt="" loading="lazy" decoding="async" /></picture>
+      <div class="wrap"><Mark id={id} title={d.name} class="lk" /><h3>{title.split('|').map((x) => <span>{x}{' '}</span>)}</h3><p>{text}</p><div class="row"><a class="btn main" href={u(`/labs/${id}/`)}>Explore {d.name}</a><a class="btn" href={isUp(id) ? d.url : d.repository} aria-label={`Visit its site: ${d.name}`}>Visit its site</a></div></div>
+      <p class="credit">{credit}</p></article>; })}
   </section>
 
   <section class="sec wrap" aria-labelledby="h-feat">
@@ -38,14 +45,6 @@ const ld = [{ '@type': 'Organization', '@id': abs('/#org'), name: 'Sahil Labs', 
         <dl><div><dt>Domain</dt><dd>{r.domain}</dd></div><div><dt>Status</dt><dd>{r.status}</dd></div><div><dt>Published</dt><dd>{day(r.date)}</dd></div><div><dt>Evidence</dt><dd><a href={r.dataUrl}>Data</a>, <a href={r.codeUrl}>code</a>, <a href={r.resultsUrl}>results</a>. {claimsFor(r.id).length} claims recalculated</dd></div></dl>
         <a class="btn sm" href={u(`/research/${slug(r.id)}/`)} aria-label={`Read the study: ${r.title}`}>Read the study</a></div>
     </article>)}
-  </section>
-
-  <section class="sec wrap" aria-labelledby="h-labs">
-    <div class="shead"><h2 id="h-labs">Our eight labs</h2><p>Each has its own website, tools and research. This is where they meet.</p></div>
-    <div class="labs">
-      <ul>{divisions.map((d, i) => <li class="labrow" data-i={i} style={`--ad:${d.accent.dark};--al:${d.accent.light}`}><LabLogo id={d.id} size={56} class="biglogo" /><div><h3><a href={u(`/labs/${d.id}/`)}>{d.name}</a></h3><p class="cat">{d.category}</p><p>{d.summary}</p></div></li>)}</ul>
-      <div class="peek" aria-hidden="true">{divisions.map((d, i) => <img src={u(`/images/labs/${d.id}.webp`)} width="1200" height="630" alt="" loading="lazy" decoding="async" class:list={[i === 0 && 'on']} />)}<p class="small mute">From the lab’s own site</p></div>
-    </div>
   </section>
 
   <section class="sec wrap" aria-labelledby="h-disc">
@@ -82,34 +81,23 @@ const ld = [{ '@type': 'Organization', '@id': abs('/#org'), name: 'Sahil Labs', 
   </section>
   {divisions.some((d) => !isUp(d.id)) && <p class="wrap small mute">A lab that is offline keeps its page here until it returns.</p>}
 </Base>
-<script>
-  import { hero, opening } from '../scripts/structure';
-  const host = document.querySelector<HTMLElement>('[data-structure]')!;
-  if (document.documentElement.classList.contains('intro')) opening(() => hero(host)); else { document.getElementById('intro')?.remove(); hero(host); }
-  const rows = [...document.querySelectorAll<HTMLElement>('.labrow')], pics = [...document.querySelectorAll('.peek img')];
-  const show = (r: HTMLElement) => { rows.forEach((x) => x.classList.toggle('on', x === r)); pics.forEach((p, i) => p.classList.toggle('on', i === Number(r.dataset.i))); };
-  rows.forEach((r) => { r.addEventListener('pointerenter', () => show(r)); r.addEventListener('focusin', () => show(r)); }); rows[0]?.classList.add('on');
-</script>
 <style>
-  #intro { display: none; } :global(html.intro) #intro, #intro.out { display: block; } #intro { position: fixed; inset: 0; z-index: 100; background: #05070A; transition: opacity .5s ease; animation: gone .4s 6s forwards; } #intro.out { opacity: 0; pointer-events: none; } #intro canvas { width: 100%; height: 100%; display: block; } #intro .tagline { position: absolute; left: 0; right: 0; margin: 0; text-align: center; color: #C9D2DF; opacity: 0; font-size: clamp(1rem, 2.2vw, 1.3rem); font-stretch: 112%; } #intro .btn { position: absolute; right: max(20px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); color: #F8FAFC; border-color: rgba(148, 163, 184, .5); }
-  @keyframes gone { to { opacity: 0; visibility: hidden; } }
-  .hero { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 32px clamp(24px, 4vw, 64px); align-items: center; min-height: min(840px, calc(100svh - 68px)); padding-block: 36px 48px; }
-  .word { width: min(330px, 72%); margin-bottom: 34px; } .hero .lead { margin-top: 24px; max-width: 50ch; } .hero .say > .row { margin-top: 32px; }
-  .stage { container-type: inline-size; position: relative; aspect-ratio: 1; max-height: 620px; margin-inline: auto; width: 100%; max-width: 620px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .stage:active { cursor: grabbing; } .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .node img { width: 50%; height: auto; }
-  .node { position: absolute; left: 0; top: 0; width: clamp(42px, 12.4cqw, 68px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line2); transition: opacity .2s, border-color .2s; will-change: transform; } .node:hover, .node:focus-visible { border-color: var(--link); } .struct:not(.ready) .node { opacity: 0; }
-  :global(html:not(.js)) .stage { display: none; } :global(html:not(.js)) .ctl, :global(html:not(.js)) .cap { display: none; }
-  .cap { text-align: center; min-height: 1.6em; color: var(--mute); margin-top: 2px; } .cap :global(b) { color: var(--ink); } .ctl { display: flex; justify-content: center; gap: 8px; margin-top: 10px; } .pp { border-color: var(--line2); } .pp .b, .pp.off .a { display: none; } .pp.off .b { display: block; }
+  .night { --ink: #fff; --text: #e4e6ea; --L-ink: #fff; --L-btn: #fff; --L-btn-ink: #000; --L-line2: rgba(255, 255, 255, .5); --L-mute: #a3a9b3; }
+  .panel { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: #000; color: var(--text); }
+  .panel picture, .panel img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; } .panel img { object-fit: cover; }
+  .panel::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0, 0, 0, .66), rgba(0, 0, 0, .3) 42%, transparent 66%), linear-gradient(0deg, rgba(0, 0, 0, .72), transparent 48%); }
+  .panel .wrap { padding-block: 120px clamp(88px, 14vh, 150px); } .panel h1, .panel h3 { max-width: 15.5em; font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.1rem); font-stretch: 114%; font-weight: 620; line-height: 1.05; letter-spacing: -.024em; } .panel h3 { font-size: clamp(2rem, 1.2rem + 2.7vw, 3.4rem); max-width: 13em; }
+  .panel h3 span { display: block; }
+  .panel p { margin-top: 20px; max-width: 40ch; font-size: clamp(1.05rem, .98rem + .4vw, 1.25rem); line-height: 1.5; } .panel .row { margin-top: 30px; } .panel :global(.lk) { display: block; height: 32px; width: auto; max-width: 100%; margin-bottom: 26px; color: #fff; }
+  .panel .credit { position: absolute; right: max(var(--L-gut), calc((100vw - var(--L-max)) / 2)); bottom: 26px; margin: 0; max-width: 46ch; text-align: right; font-size: .82rem; line-height: 1.4; color: #c3c8d0; text-shadow: 0 1px 3px #000; }
   .shead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: clamp(28px, 4vw, 48px); } .shead p { max-width: 44ch; }
   .feat { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 28px clamp(28px, 4vw, 60px); align-items: center; padding-block: clamp(28px, 4vw, 52px); border-top: 1px solid var(--line); } .feat:nth-of-type(even) { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); } .feat:nth-of-type(even) .viz { order: 2; } .feat h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.18; margin: 14px 0 12px; } .feat.big h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); } .feat h3 a { color: inherit; text-decoration: none; } .feat h3 a:hover { text-decoration: underline; } .feat dl { margin: 20px 0 22px; font-size: .95rem; } .feat dl div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 7px 0; } .feat dt { color: var(--mute); } .feat dd { margin: 0; color: var(--ink); }
-  .labs { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 80px); align-items: start; } .labrow { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 0 24px; padding: 24px 0 24px 18px; border-top: 1px solid var(--line); align-items: start; } .labrow:last-child { border-bottom: 1px solid var(--line); } .labrow::before { content: ''; position: absolute; left: 0; top: 24px; bottom: 24px; width: 3px; border-radius: 2px; background: var(--ad); transform: scaleY(0); transition: transform .3s var(--ease); } :global([data-theme='light']) .labrow::before { background: var(--al); } .labrow.on::before { transform: none; } .labrow :global(.biglogo) { width: 56px; height: 56px; } .labrow h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); font-stretch: 114%; } .labrow h3 a { color: inherit; text-decoration: none; } .labrow h3 a::after { content: ''; position: absolute; inset: 0; } .labrow h3 a:hover { text-decoration: underline; } .labrow p { margin-top: 6px; } .labrow .cat { color: var(--mute); margin-top: 2px; }
-  .peek { position: sticky; top: 100px; } .peek img { position: absolute; inset: 0 0 auto; width: 100%; border-radius: 18px; border: 1px solid var(--line); opacity: 0; transition: opacity .35s; } .peek img:first-child { position: relative; } .peek img.on { opacity: 1; } .peek p { margin-top: 12px; }
   .disc { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 5vw, 80px); } .own { margin-bottom: 14px; } .mini { padding: 20px 0; border-bottom: 1px solid var(--line); } .mini h4 { font-size: 1.08rem; line-height: 1.35; } .mini h4 a { color: inherit; text-decoration: none; } .mini h4 a:hover { text-decoration: underline; } .mini p { margin-top: 7px; }
   .dash { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 32px; margin-top: 28px; } .dash.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dash a { display: block; height: 100%; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--text); } .dash b { display: block; color: var(--ink); font-weight: 600; font-size: 1.08rem; margin-bottom: 4px; } .dash a:hover b { text-decoration: underline; }
   .open { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px clamp(32px, 5vw, 80px); } .shelf a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding: 20px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--text); } .shelf li:last-child a { border-bottom: 1px solid var(--line); } .shelf b { color: var(--ink); font-size: 1.25rem; font-weight: 600; font-stretch: 108%; } .shelf a:hover b { text-decoration: underline; }
   .films { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; } .film { text-decoration: none; color: var(--mute); display: block; } .film.lead1 { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 36px; align-items: center; } .film.lead1 img { grid-row: 1 / 3; } .film.lead1 b { font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.12; align-self: end; margin: 0 0 6px; font-stretch: 112%; } .film.lead1 span { align-self: start; } .film img { border-radius: 16px; border: 1px solid var(--line); width: 100%; transition: transform .4s var(--ease); } .film:hover img { transform: translateY(-4px); } .film b { display: block; color: var(--ink); font-weight: 600; margin-top: 14px; font-size: 1.1rem; line-height: 1.3; }
   .prin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px clamp(28px, 4vw, 56px); margin: 0; } .prin dt { color: var(--ink); font-weight: 620; font-size: 1.15rem; font-stretch: 106%; margin-bottom: 6px; } .prin dd { margin: 0; }
   .founder { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 90px); align-items: center; } .founder img { border-radius: 24px; width: 100%; }
-  @media (max-width: 1023px) { .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 44px; } .stage { max-width: 520px; } .labs { grid-template-columns: 1fr; } .peek { display: none; } .feat, .feat:nth-of-type(even), .open { grid-template-columns: minmax(0, 1fr); } .feat:nth-of-type(even) .viz { order: 0; } .prin { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 767px) { .disc, .prin, .dash.three { grid-template-columns: minmax(0, 1fr); } .films { grid-template-columns: 1fr; } .film.lead1 { display: block; } .film.lead1 b { margin-top: 14px; } .founder { grid-template-columns: 1fr; } .founder img { max-width: 240px; }   .labrow { grid-template-columns: 44px 1fr; gap: 0 18px; padding-left: 0; } .labrow::before { display: none; } .labrow :global(.biglogo) { width: 44px; height: 44px; } .hero .row .btn { flex: 1 1 auto; } }
+  @media (max-width: 1023px) { .feat, .feat:nth-of-type(even), .open { grid-template-columns: minmax(0, 1fr); } .feat:nth-of-type(even) .viz { order: 0; } .prin { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) { .disc, .prin, .dash.three { grid-template-columns: minmax(0, 1fr); } .films { grid-template-columns: 1fr; } .film.lead1 { display: block; } .film.lead1 b { margin-top: 14px; } .founder { grid-template-columns: 1fr; } .founder img { max-width: 240px; } .panel::after { background: linear-gradient(0deg, rgba(0, 0, 0, .9) 14%, rgba(0, 0, 0, .55) 50%, transparent 78%); } .panel .wrap { padding-bottom: 92px; } .panel .credit { left: var(--L-gut); text-align: left; max-width: none; } .panel .row .btn { flex: 1 1 100%; } .panel :global(.lk) { height: 28px; } }
 </style>

@@ -1,0 +1,24 @@
+---
+/** The opening: the star crosses the logo, leaves its arc behind, and LABS arrives last. Geometry is the logo itself. */
+import fam from '../../kit/family.json'; const f = fam['sahil-labs'], [x, y, w, h] = f.box, P = f.parts, mid = 'M1061.2 506.6C1230.3 412.1 1397.0 340.5 1592.0 314.4';
+---
+<div id="intro" role="presentation"><svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true"><g transform={`translate(${-x!} ${-y!})`}><defs><mask id="im" maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h}><path class="im" d={mid} pathLength="1" fill="none" stroke="#fff" stroke-width="44" /></mask></defs>
+{P.slice(0, 5).map((d, i) => <path class="il" style={`--i:${i}`} d={d} />)}{P.slice(5, 9).map((d, i) => <path class="ib" style={`--i:${i}`} d={d} />)}<g mask="url(#im)"><path d={P[9]} /></g><g class="is"><g class="iz"><path transform="translate(-1614 -305.8)" d={P[10]} /></g></g></g></svg>
+<p class="tagline" aria-hidden="true">Research. Intelligence. Discovery.</p><button class="btn sm" type="button">Skip intro</button></div>
+<style define:vars={{ mid: `path("${mid}")` }}>
+#intro{display:none;position:fixed;inset:0;z-index:200;background:#000;color:#fff;transition:opacity .6s}:global(html.intro) #intro{display:grid;place-content:center;justify-items:center;animation:gone .4s 7.5s forwards}@keyframes gone{to{opacity:0;visibility:hidden}}
+#intro.out{opacity:0;pointer-events:none}#intro svg{width:min(82vw,820px);height:auto;overflow:visible}#intro path{fill:#fff}#intro .im{fill:none;stroke-dasharray:1 2;stroke-dashoffset:1;animation:arc 1.35s .35s cubic-bezier(.3,.1,.2,1) forwards}@keyframes arc{to{stroke-dashoffset:0}}
+.is{offset-path:var(--mid);offset-rotate:0deg;offset-distance:0%;opacity:0;animation:fly 1.35s .35s cubic-bezier(.3,.1,.2,1) forwards}@keyframes fly{0%{offset-distance:0%;opacity:0}12%{opacity:1}100%{offset-distance:100%;opacity:1}}
+.iz{transform-origin:0 0;transform:scale(.25);animation:big 1.35s .35s cubic-bezier(.3,.1,.2,1) forwards,land .5s 1.7s cubic-bezier(.2,.8,.2,1) forwards}@keyframes big{to{transform:scale(.72)}}@keyframes land{from{transform:scale(.72)}to{transform:translate(22px,-8.6px) scale(1)}}
+.il{opacity:0;animation:il .8s calc(.25s + var(--i)*.14s) cubic-bezier(.2,.7,.2,1) forwards}@keyframes il{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.ib{opacity:0;animation:ib .6s calc(1.65s + var(--i)*.12s) cubic-bezier(.2,.7,.2,1) forwards}@keyframes ib{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tagline{margin:34px 0 0;color:#a3a9b3;font-size:clamp(.95rem,1.4vw,1.1rem);opacity:0;animation:ib .6s 2.4s forwards}#intro .btn{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));color:#fff;border-color:#5b616b}
+</style>
+<script>
+  const el = document.getElementById('intro')!, d = document.documentElement;
+  if (d.classList.contains('intro')) {
+    try { sessionStorage.setItem('sl-intro', '1'); } catch { /* private mode */ }
+    let done = false; const end = (fast = false) => { if (done) return; done = true; el.style.transitionDuration = fast ? '.2s' : '.6s'; el.classList.add('out'); setTimeout(() => { d.classList.remove('intro'); el.remove(); }, fast ? 220 : 620); }, skip = () => end(true);
+    el.querySelector('button')!.addEventListener('click', skip); ['keydown', 'wheel', 'touchmove'].forEach((n) => addEventListener(n, skip, { passive: true })); setTimeout(() => end(), 3700);
+  } else el.remove();
+</script>

@@ -1,6 +1,6 @@
 ---
-import { u } from '../lib/data';
+import Mark from '../../kit/Mark.astro';
 interface Props { id: string; size?: number; class?: string }
 const { id, size = 34, class: c = '' } = Astro.props;
 ---
-<img class={`lg d ${c}`} src={u(`/logos/${id}-dark.svg`)} width={size} height={size} alt="" loading="lazy" decoding="async" /><img class={`lg l ${c}`} src={u(`/logos/${id}-light.svg`)} width={size} height={size} alt="" loading="lazy" decoding="async" />
+<span class={`lg ${c}`} style={`width:${size}px;height:${size}px`}><Mark id={id} kind="symbol" /></span>
