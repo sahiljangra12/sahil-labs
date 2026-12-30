@@ -47,11 +47,11 @@ export function opening(done: () => void) {
 
 export function hero(host: HTMLElement) {
   const c = host.querySelector('canvas')!, nodes = [...host.querySelectorAll<HTMLElement>('.node')], cap = host.querySelector<HTMLElement>('.cap')!, line_ = host.querySelector<HTMLButtonElement>('[data-line]')!, pause = host.querySelector<HTMLButtonElement>('[data-pause]')!, stage = host.querySelector<HTMLElement>('.stage')!, idle = cap.innerHTML;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; /* the angle at which the eight corners are furthest apart */ let yaw = 1.09, pitch = 0.35, lined = 0, goal = 0, run = !still, seen = true, raf = 0, last = 0, hot = -1, drag: [number, number, number] | null = null, vy = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; /* at this tilt no two corners come closer than 0.31 of the radius in a whole turn, so no logo covers another */ let yaw = 0.6, pitch = 0.82, lined = 0, goal = 0, run = !still, seen = true, raf = 0, last = 0, hot = -1, drag: [number, number, number] | null = null, vy = 0;
   let ink = '', ice = '', mute = ''; const colors = () => { ink = css('--ink'); ice = css('--link'); mute = css('--mute'); }; colors();
   const rel = nodes.map((n) => (n.dataset.related ?? '').split(' ').map((id) => nodes.findIndex((m) => m.dataset.id === id)).filter((i) => i >= 0));
   const paint = () => {
-    const { g, w, h } = fit(c), R = Math.min(w, h) * 0.385, e = ease(lined), near = Math.round(yaw / (2 * Math.PI)) * 2 * Math.PI, y = yaw + (near - yaw) * e, p = pitch * (1 - e), pts = CORNERS.map((v) => project(turn(v, y, p), R, e)); g.translate(w / 2, h / 2);
+    const { g, w, h } = fit(c), R = Math.min(w, h) * 0.388, e = ease(lined), near = Math.round(yaw / (2 * Math.PI)) * 2 * Math.PI, y = yaw + (near - yaw) * e, p = pitch * (1 - e), pts = CORNERS.map((v) => project(turn(v, y, p), R, e)); g.translate(w / 2, h / 2);
     g.lineWidth = 1; g.strokeStyle = mute; for (const [i, j] of CHORDS) { const a = pts[i]!, b = pts[j]!; g.globalAlpha = 0.13 * (1 - e * 0.6); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
     g.strokeStyle = ink; for (const [i, j] of EDGES) { const a = pts[i]!, b = pts[j]!; g.globalAlpha = (0.34 + 0.22 * (a[2] + b[2])) * (1 - e * 0.75); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
     if (hot >= 0) { g.strokeStyle = ice; g.lineWidth = 2.5; g.globalAlpha = 0.95; for (const j of rel[hot]!) { g.beginPath(); g.moveTo(pts[hot]![0], pts[hot]![1]); g.lineTo(pts[j]![0], pts[j]![1]); g.stroke(); } }

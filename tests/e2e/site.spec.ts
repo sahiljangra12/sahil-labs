@@ -53,3 +53,11 @@ test('the structure turns, stops, lines up and leads to a lab', async ({ page}) 
 });
 test('public files are valid and carry no private fields', async ({ request }) => { for (const [f, n] of [['divisions', 8], ['research', 18], ['publications', 25], ['datasets', 17], ['latest', 20], ['public-status', 8]] as const) { const j = await (await request.get(`./api/${f}.json`)).json(); expect(j.count, f).toBe(n); expect(j.items).toHaveLength(n); } for (const f of ['feed.xml', 'atom.xml', 'sitemap.xml']) expect((await (await request.get('./' + f)).text()).startsWith('<?xml')).toBe(true); });
 test('pages are readable without JavaScript', async ({ browser }) => { const c = await browser.newContext({ javaScriptEnabled: false }), p = await c.newPage(); await p.goto('http://localhost:4322/sahil-labs/'); await expect(p.locator('h1')).toBeVisible(); await expect(p.locator('#intro')).toBeHidden(); await p.goto('http://localhost:4322/sahil-labs/research/'); await expect(p.locator('#rlist > li')).toHaveCount(24); await p.goto('http://localhost:4322/sahil-labs/calendar/'); await expect(p.locator('.fallback > li')).toHaveCount(98); await c.close(); });
+
+test('no lab logo covers another while the structure turns', async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('sl-intro', '1')); await page.goto('./'); await page.waitForSelector('.ready .node');
+  for (let i = 0; i < 6; i++) {
+    const worst = await page.evaluate(() => { const b = [...document.querySelectorAll('.stage .node')].map((n) => n.getBoundingClientRect()), s = document.querySelector('.stage')!.getBoundingClientRect(); let d = 9; b.forEach((p, i) => b.slice(i + 1).forEach((q) => { d = Math.min(d, Math.hypot(p.x + p.width / 2 - q.x - q.width / 2, p.y + p.height / 2 - q.y - q.height / 2) / ((p.width + q.width) / 2)); })); return [d, Math.max(...b.map((p) => Math.max(s.left - p.left, p.right - s.right))), b.length]; });
+    expect(worst[2]).toBe(8); expect(worst[0]).toBeGreaterThan(0.9); expect(worst[1]).toBeLessThan(6); await page.waitForTimeout(700);
+  }
+});
