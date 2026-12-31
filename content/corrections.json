@@ -1,5 +1,13 @@
 {
  "schema": 1,
  "note": "Corrections to pages on this website. Each division keeps its own log for its own studies.",
- "entries": []
+ "entries": [
+  {
+   "date": "2026-12-31",
+   "page": "The poverty and heat link in Baltimore depends on how you draw the neighborhoods",
+   "url": "https://sahillab.com/sahil-labs/research/sd-002/",
+   "what": "An earlier version said the correlation between poverty and heat \"runs from 0.14 to 0.55\" across 1,000 random zonings. Those numbers mark the middle 95% of the zonings. All of them run from 0.05 to 0.66.",
+   "why": "Our check compared only the width of the range, so it could not catch a wrong label. It now compares each end with the 1,000 results. The calculation and the conclusion are unchanged."
+  }
+ ]
 }

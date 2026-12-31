@@ -96,3 +96,15 @@ class TestSchedule:
     def test_late_evening_is_still_the_same_new_york_day(self): assert "weekly-directory" in plan.plan("", "41 17 * * *", self.at(2027, 1, 5, 3, 0))
     def test_freshness(self): assert freshness.old(date(2026, 12, 30)) == [] and len(freshness.old(date(2027, 12, 30))) == 3
     def test_link_verdicts(self): assert [links.verdict(c) for c in (200, 404, 999, "TimeoutError", 503)] == ["ok", "broken", "refused", "unclear", "unclear"]
+
+
+def test_a_correct_width_in_the_wrong_place_fails(monkeypatch):
+    """SD-002 once passed because only the width of its interval was compared. Moving both ends by the same amount must fail."""
+    import csv, os, pytest
+    from scripts.verification import recompute as V
+    if not os.environ.get("SOURCES_DIR"): pytest.skip("needs local copies of the division repositories")
+    real = V.repo_csv
+    def moved(repo, path): return [dict(r, rho_poverty_heat=float(r["rho_poverty_heat"]) + .03) for r in real(repo, path)] if path.endswith("SD-002-draws.csv") else real(repo, path)
+    ends = lambda: {c["text"]: c["passed"] for c in V.run()[0] if c["record"] == "SD-002" and "middle 95%" in c["text"]}
+    assert len(ends()) == 2 and all(ends().values())
+    monkeypatch.setattr(V, "repo_csv", moved); assert not any(ends().values())

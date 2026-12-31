@@ -94,5 +94,5 @@
  "license": "US public domain",
  "method": "Tracts were merged at random into 55 connected zones, 1,000 times, and the correlation was worked out each time.",
  "limits": "Ground temperature at one time of day. It is not air temperature, exposure or health, and a correlation does not show a cause.",
- "uncertainty": "The spread shows how much the choice of boundaries matters. Survey error in poverty is not carried through."
+ "uncertainty": "The spread shows how much the choice of boundaries matters. The middle 95% lie between 0.14 and 0.55. This is not a confidence interval. Survey error in poverty is not carried through."
 }

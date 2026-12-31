@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "verified": "2026-12-29",
+ "verified": "2026-12-31",
  "note": "Automated recalculation from published files. Not peer review.",
  "claims": [
   {
@@ -281,15 +281,51 @@
   },
   {
    "record": "SD-002",
-   "text": "Across 1,000 random zonings the correlation runs from 0.14 to 0.55",
-   "kind": "consistency",
-   "computed": 0.41,
-   "stated": 0.41,
-   "tolerance": 0.001,
-   "unit": "width of the range",
-   "source": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/research/SD-002.json",
+   "text": "Across 1,000 random zonings, the lower end of the middle 95% is 0.14",
+   "kind": "recomputed",
+   "computed": 0.138368,
+   "stated": 0.14,
+   "tolerance": 0.005,
+   "unit": "rank correlation",
+   "source": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/research/SD-002-draws.csv",
    "passed": true,
    "id": "SD-002-C2"
+  },
+  {
+   "record": "SD-002",
+   "text": "Across 1,000 random zonings, the upper end of the middle 95% is 0.55",
+   "kind": "recomputed",
+   "computed": 0.549733,
+   "stated": 0.55,
+   "tolerance": 0.005,
+   "unit": "rank correlation",
+   "source": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/research/SD-002-draws.csv",
+   "passed": true,
+   "id": "SD-002-C3"
+  },
+  {
+   "record": "SD-002",
+   "text": "Across 1,000 random zonings, the lowest correlation is 0.05",
+   "kind": "recomputed",
+   "computed": 0.0516604,
+   "stated": 0.05,
+   "tolerance": 0.005,
+   "unit": "rank correlation",
+   "source": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/research/SD-002-draws.csv",
+   "passed": true,
+   "id": "SD-002-C4"
+  },
+  {
+   "record": "SD-002",
+   "text": "Across 1,000 random zonings, the highest correlation is 0.66",
+   "kind": "recomputed",
+   "computed": 0.657287,
+   "stated": 0.66,
+   "tolerance": 0.005,
+   "unit": "rank correlation",
+   "source": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/research/SD-002-draws.csv",
+   "passed": true,
+   "id": "SD-002-C5"
   },
   {
    "record": "SD-002",
@@ -301,7 +337,7 @@
    "unit": "zonings",
    "source": "https://github.com/sahiljangra12/strata-dynamo/blob/main/public/data/research/SD-002.json",
    "passed": true,
-   "id": "SD-002-C3"
+   "id": "SD-002-C6"
   },
   {
    "record": "SD-003",
