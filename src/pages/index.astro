@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Opening from '../components/Opening.astro';
 import Lab from '../components/Lab.astro';
+import IntroFilm from '../components/IntroFilm.astro';
 import Mark from '../../kit/Mark.astro';
 import Chart from '../components/Chart.astro';
 import { abs, charts, claimsFor, dashboards, datasets, day, discoveries, divisions, education, isUp, media, mins, nb, research, slug, software, u } from '../lib/data';
@@ -9,7 +10,7 @@ const feat = ['SD-001', 'AO-2026-001', 'TI-2026-001'].map((id) => research.find(
 const latest = research.filter((r) => !feat.includes(r)).slice(0, 4);
 const films = media.filter((m) => m.poster), learn = ['datawise', 'bodh-courses', 'theorem-laboratories', 'ai-lab'].map((id) => education.find((e) => e.id === id)!);
 const principles = [['Evidence', 'A number is published only when it can be traced to its source and worked out again.'], ['Transparency', 'Every study shows its method, its limits and what was not checked.'], ['Reproducibility', 'Data and code are public wherever the source allows it, with the command that reruns them.'], ['Intellectual honesty', 'Automated checks are called automated checks. Nothing here is described as peer reviewed unless it was.'], ['Open communication', 'Findings are written for people outside the field, with the uncertainty left in.'], ['Responsible technology', 'Tools run in your browser where they can, and visitors are not tracked by this site.']];
-const ld = [{ '@type': 'Organization', '@id': abs('/#org'), name: 'Sahil Labs', url: abs('/'), logo: abs('/icon-512.png'), description: 'An independent research initiative with eight divisions in science, mathematics, artificial intelligence, open data, education and media.', founder: { '@type': 'Person', name: 'Sahil', url: abs('/founder/') }, sameAs: ['https://github.com/sahiljangra12'] }, { '@type': 'WebSite', name: 'Sahil Labs', url: abs('/'), publisher: { '@id': abs('/#org') } }];
+const ld = [{ '@type': 'Organization', '@id': abs('/#org'), name: 'Sahil Labs', url: abs('/'), logo: abs('/icon-512.png'), description: 'An independent research initiative with eight divisions in science, mathematics, artificial intelligence, open data, education and media.', founder: { '@type': 'Person', name: 'Sahil', url: abs('/founder/') }, sameAs: ['https://github.com/sahiljangra12'] }, { '@type': 'VideoObject', name: 'Meet the eight labs of Sahil Labs', description: 'A two and a half minute introduction to the eight labs, filmed on their real pages.', thumbnailUrl: abs('/images/films/introduction.webp'), contentUrl: abs('/media/introduction.mp4'), uploadDate: '2026-12-31', duration: 'PT2M28S', publisher: { '@id': abs('/#org') } }, { '@type': 'WebSite', name: 'Sahil Labs', url: abs('/'), publisher: { '@id': abs('/#org') } }];
 const panels: [id: string, title: string, text: string, credit?: string][] = [
   ['asankh-orbit', 'The world, in numbers you can check', 'Public data on 217 economies, easy to find, compare and question.', 'People under umbrellas in Shibuya, Tokyo. Image: Alex Knight, CC0'],
   ['strata-dynamo', 'A living planet.|A changing world.', 'Climate, air, land, water and energy, from satellites and ground stations.', 'NASA Blue Marble and city lights, drawn by StrataDynamo'],
@@ -30,6 +31,7 @@ const panels: [id: string, title: string, text: string, credit?: string][] = [
       <div class="row"><a class="btn main" href={u('/labs/')}>Explore our labs</a><a class="btn" href={u('/research/')}>Discover research</a></div></div>
     <p class="credit">The Very Large Telescope, Chile. Image: <a href="https://commons.wikimedia.org/wiki/File:Guide_star_in_the_Milky_Way_(_D5D0687-CC).jpg">G. Hüdepohl (atacamaphoto.com)/ESO</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
   </section>
+  <IntroFilm />
   <section aria-labelledby="h-labs"><h2 id="h-labs" class="sr">Our eight labs</h2>
     {panels.map(([id, title, text, credit]) => { const d = divisions.find((x) => x.id === id)!; return <article class:list={['panel', 'night', id]}>
       <picture><source media="(max-aspect-ratio: 4/5)" srcset={u(`/images/panels/${id}-p.webp`)} /><source media="(max-width: 1200px)" srcset={u(`/images/panels/${id}-m.webp`)} /><img src={u(`/images/panels/${id}.webp`)} width="2400" height="1350" alt="" loading="lazy" decoding="async" /></picture>

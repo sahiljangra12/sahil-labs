@@ -1,5 +1,9 @@
 # Changelog
 
+## 31 December 2026
+
+The home page has an introduction film with captions and a transcript. Nothing but its still picture downloads until someone presses play.
+
 ## 30 December 2026
 
 The light and dark switch is now in the header. The opening takes about two and a half seconds. The shared kit has a search box that covers every page of a site and forgives a typing slip, and a header that fits small laptops.
