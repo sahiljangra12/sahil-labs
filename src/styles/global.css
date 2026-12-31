@@ -15,7 +15,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 100%; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; background: var(--bg); overflow-x: clip; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Mona Sans', 'Mona Fallback', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; font-weight: 400; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Mona Sans', 'Mona Fallback', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; font-weight: 400; min-height: 100vh; min-height:100svh; display: flex; flex-direction: column; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 main { flex: 1; }
 h1, h2, h3, h4 { color: var(--ink); margin: 0; font-weight: 620; text-wrap: balance; }
 h1 { font-stretch: 118%; font-size: clamp(2.1rem, 4.6vw, 3.9rem); line-height: 1.06; letter-spacing: -.022em; }
