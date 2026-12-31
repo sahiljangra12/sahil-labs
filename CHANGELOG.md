@@ -2,7 +2,7 @@
 
 ## 31 December 2026
 
-The home page has an introduction film with captions and a transcript. Nothing but its still picture downloads until someone presses play.
+The home page has an introduction film with captions and a transcript. It runs at 60 frames a second. The page loads only its still picture, and the film itself downloads when someone presses play.
 
 ## 30 December 2026
 

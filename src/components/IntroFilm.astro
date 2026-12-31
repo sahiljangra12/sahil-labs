@@ -1,16 +1,15 @@
 ---
-// The introduction film. Nothing but the still picture is downloaded until someone presses play.
+// The introduction film, 60 frames a second. The page loads only the still picture; when the film comes into view the browser reads its index, so play starts at once.
 import { u } from '../lib/data';
 const said = ["Every discovery begins the same way. Someone asks a question. Then comes the hard part. Finding an answer you can trust. So we built eight labs, each with one job. Let me introduce them.", "First, AsankhOrbit. Open data on the whole world. Ask in plain words, and it answers with the number, the year, and the source. Two hundred and seventeen countries and economies, across more than sixty years.", "BodhFoundry. This is where you learn. Move a slider, and watch an idea prove itself. Thirty interactive labs, and lessons that start from zero.", "TheoremDrive. Mathematics and statistics. Drag a vector, and the algebra follows your hand. Change what causes what, and see which numbers you can still trust.", "TensorIgnition. Artificial intelligence you can look inside. Draw a digit. A small network that we trained reads it, and tells you how sure it is. Or train one yourself, right in the browser, and watch it learn.", "ProofGravity. The lab that asks, is it true? Paste a result from a paper. Change one digit, and the verdict changes with it. It checks the numbers, the data and the code, and shows you its working.", "VitalParallax. The health of whole populations. How long people live, across the world, year after year. And who can reach care without financial hardship.", "StrataDynamo. Our changing Earth. One hundred and forty-six years of temperature, in a few seconds. Then down to a single city, and the ground that heats up the most.", "And NaadForge. Because a finding only matters if people understand it. Short films, with every claim listed and sourced. And stories you can move with your own hands.", "Eight labs. One way of working. Show the data. Show the method. Let anyone check. Everything you just saw is live, and free to explore. So. What will you ask?"];
 ---
 <section class="sec wrap intro-film" id="introduction" aria-labelledby="h-intro">
   <div class="words"><h2 id="h-intro">Meet the eight labs in two and a half minutes</h2>
     <p class="lead">One chapter for each lab, filmed on its real pages. Ask a question, move a slider, change one digit, and see what happens.</p>
-    <details class="more"><summary>Read the transcript</summary><div class="said" tabindex="0" role="region" aria-label="Transcript">{said.map((p) => <p>{p}</p>)}</div></details>
-    <p class="small mute">2 minutes 28 seconds, 15 MB, with sound. The narrator is a synthetic voice.</p></div>
+    <details class="more"><summary>Read the transcript</summary><div class="said" tabindex="0" role="region" aria-label="Transcript">{said.map((p) => <p>{p}</p>)}<p class="mute">The narrator is a synthetic voice.</p></div></details></div>
   <div class="frame">
     <video controls playsinline preload="none" width="720" height="900" poster={u('/images/films/introduction.webp')} aria-label="Sahil Labs introduction film">
-      <source src={u('/media/introduction.mp4')} type="video/mp4" /><track kind="captions" srclang="en" label="English" src={u('/media/introduction.en.vtt')} />
+      <source src={u('/media/introduction-60.mp4')} type="video/mp4" /><track kind="captions" srclang="en" label="English" src={u('/media/introduction.en.vtt')} />
     </video>
     <button type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 4.2v15.6a.8.8 0 0 0 1.2.7l12.6-7.8a.8.8 0 0 0 0-1.4L8.2 3.5A.8.8 0 0 0 7 4.2z" /></svg>Watch the film</button>
   </div>
@@ -19,6 +18,7 @@ const said = ["Every discovery begins the same way. Someone asks a question. The
   const box = document.querySelector<HTMLElement>('.intro-film .frame'), video = box?.querySelector('video'), play = box?.querySelector('button');
   if (video && play) {
     video.controls = false; play.hidden = false;
+    const near = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { near.disconnect(); if (video.paused) video.preload = 'metadata'; } }); near.observe(video);
     video.addEventListener('click', () => { if (!play.hidden) play.click(); });
     play.addEventListener('click', () => { play.hidden = true; video.controls = true; video.focus({ preventScroll: true }); video.play().catch(() => {}); });
     video.addEventListener('ended', () => { video.controls = false; video.load(); play.hidden = false; });
@@ -26,7 +26,7 @@ const said = ["Every discovery begins the same way. Someone asks a question. The
 </script>
 <style>
   .intro-film { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 32px clamp(32px, 6vw, 96px); align-items: center; }
-  .words .lead { margin-top: 18px; max-width: 34em; } .words .small { margin-top: 18px; } .words details { margin-top: 18px; }
+  .words .lead { margin-top: 18px; max-width: 34em; } .words details { margin-top: 18px; }
   .words summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); }
   .said { max-height: 320px; overflow-y: auto; max-width: 38em; padding-right: 12px; } .said p + p { margin-top: 12px; }
   .frame { position: relative; } video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #000; border-radius: 20px; }
