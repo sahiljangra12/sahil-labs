@@ -1,5 +1,14 @@
 {
  "schema": 1,
  "note": "Found automatically, not published. Decision is waiting, listed or declined.",
- "items": []
+ "items": [
+  {
+   "url": "https://sahillab.com/strata-dynamo/research/sd-004/",
+   "title": "",
+   "source": "strata-dynamo-sitemap",
+   "found": "2027-01-01",
+   "decision": "waiting",
+   "reason": "Not in the registry. A person must check source, method, limits and license before it can be listed."
+  }
+ ]
 }
