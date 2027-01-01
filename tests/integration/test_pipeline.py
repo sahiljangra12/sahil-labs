@@ -58,7 +58,7 @@ class TestSync:
     def test_first_run_then_nothing(self, sandbox):
         a = sync.run(True, world()); assert a["sourcesFailed"] == {} and a["waiting"] == [] and a["missingPages"] == []; b = sync.run(True, world()); assert b["changed"] == [], "a second run on the same day must change nothing"
     def test_new_work_waits_for_a_person(self, sandbox):
-        u = "https://sahillab.com/strata-dynamo/research/sd-004/"; r = sync.run(True, world(extra=[u])); assert r["new"] == [u]; q = load(sandbox / "review/queue.json")["items"]; assert q[0]["decision"] == "waiting" and q[0]["reason"]; assert not any("sd-004" in x["url"] for x in records("research")); assert sync.run(True, world(extra=[u]))["new"] == []
+        u = "https://sahillab.com/strata-dynamo/research/sd-made-up-for-this-test/"; r = sync.run(True, world(extra=[u])); assert r["new"] == [u]; q = load(sandbox / "review/queue.json")["items"]; assert q[0]["decision"] == "waiting" and q[0]["reason"]; assert not any("sd-made-up-for-this-test" in x["url"] for x in records("research")); assert sync.run(True, world(extra=[u]))["new"] == []
     def test_one_lab_down(self, sandbox):
         sync.run(True, world()); before = load(sandbox / "snapshots/sources.json"); r = sync.run(True, world(broken=["/vital-parallax/"])); assert r["divisions"]["vital-parallax"] == "Temporarily unavailable" and r["divisions"]["asankh-orbit"] == "Operational"; assert load(sandbox / "snapshots/sources.json") == before and "vital-parallax-sitemap" in r["sourcesFailed"]
     def test_total_outage_keeps_everything(self, sandbox):
